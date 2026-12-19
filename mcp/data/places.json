@@ -1,0 +1,105 @@
+{
+ "chain": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  9,
+  6,
+  7,
+  15,
+  10,
+  11,
+  8,
+  12,
+  13,
+  14,
+  16
+ ],
+ "owners": [
+  "self",
+  "vendor",
+  "agency"
+ ],
+ "checks": [
+  {
+   "id": "rto_still_counted_as_sales",
+   "link": 1,
+   "fix_owner": "self",
+   "priority": "P0"
+  },
+  {
+   "id": "outcome_event_missing",
+   "link": 2,
+   "fix_owner": "agency",
+   "priority": "P0"
+  },
+  {
+   "id": "meta_counts_refused_cod",
+   "link": 3,
+   "fix_owner": "vendor",
+   "priority": "P0"
+  },
+  {
+   "id": "orders_missing_from_shipping",
+   "link": 1,
+   "fix_owner": "self",
+   "priority": "P1"
+  },
+  {
+   "id": "parcels_no_end_status",
+   "link": 1,
+   "fix_owner": "vendor",
+   "priority": "P1"
+  },
+  {
+   "id": "shopify_no_meta_tags_on_orders",
+   "link": 9,
+   "fix_owner": "self",
+   "priority": "P0"
+  },
+  {
+   "id": "purchase_tracking_collapse",
+   "link": 6,
+   "fix_owner": "vendor",
+   "priority": "P0"
+  },
+  {
+   "id": "meta_purchase_unheard",
+   "link": 6,
+   "fix_owner": "vendor",
+   "priority": "P0"
+  },
+  {
+   "id": "google_purchase_unseen",
+   "link": 6,
+   "fix_owner": "vendor",
+   "priority": "P0"
+  },
+  {
+   "id": "google_ads_browsing_goals",
+   "link": 15,
+   "fix_owner": "self",
+   "priority": "P1"
+  },
+  {
+   "id": "google_ads_no_purchase_goal",
+   "link": 15,
+   "fix_owner": "self",
+   "priority": "P0"
+  },
+  {
+   "id": "shopify_platforms_claim_more",
+   "link": 10,
+   "fix_owner": "agency",
+   "priority": "P1"
+  },
+  {
+   "id": "two_tools_one_job",
+   "link": 13,
+   "fix_owner": "self",
+   "priority": "P1"
+  }
+ ]
+}

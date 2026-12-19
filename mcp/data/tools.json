@@ -1,0 +1,105 @@
+[
+ {
+  "name": "leak_findr_read_store",
+  "description": "Leak Findr: reads the person's own store. Shopify orders are read live in the person's own Chrome, through the Leak Findr panel, only after they click Read my store: this tool shows a code for them to paste into the panel, opens a connection on their own computer while pairing and reading, and waits for that read. Their shipping parcels and their Meta Ads numbers come only from files they have put in their Leak Findr drop folder: a Shiprocket shipping file and a Meta Ads Manager export. Google Ads numbers are not read. When the person wants to add a shipping file or a Meta Ads Manager export and has not given its name, call this tool with sources [\"courier\"] and no courier_file_path, or sources [\"meta_ads\"] and no meta_file_path: every time, it returns the folder to open; then wait for the person to give the file's name. If the result says it is waiting for the person to click Read my store, call this tool again: the code stays the same until it is used, locked after 3 wrong tries, or 2 minutes old, and only then does a call show a new one. The connection closes after 5 minutes with no activity, and then a new code is needed. If the result says Leak Findr did not get a read from Chrome, stop calling it and tell the person what it says. Use it when the person wants to know whether their tools are talking to each other: whether shipping returns reach Shopify, whether orders can be traced back to ads, why ad dashboards do not match Shopify orders, or what is broken in their setup. Returns status only: what was read, with counts, and what still needs the person, such as pasting the code or clicking Read my store. It never returns findings; call leak_findr_get_report for those. Your shop data stays on your computer. Aftrclick never sees it, though your AI app may keep the report, depending on its settings. Leak Findr changes nothing in the store. Do not use it for questions about what Leak Findr or Aftrclick is, for writing ads, for changing campaigns, or for stores the person does not run.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sources": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "shopify",
+       "meta_ads",
+       "google_ads",
+       "courier"
+      ]
+     },
+     "description": "Which sources to read. Leave out to read the sources Leak Findr can read here. Use a shorter list only to re-read a source that failed, or to read sources the person skipped earlier."
+    },
+    "skip": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "shopify",
+       "meta_ads",
+       "google_ads",
+       "courier"
+      ]
+     },
+     "description": "Sources the person chooses to leave out for now. The report lists them under places it could not look at, and nothing is counted for them."
+    },
+    "not_used": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "meta_ads",
+       "google_ads"
+      ]
+     },
+     "description": "Ad platforms the person says they do not use at all. Do not use this for a platform they use but cannot give a file for; use skip."
+    },
+    "courier_file_path": {
+     "type": "string",
+     "description": "The name of a Shiprocket shipping file (CSV) in the person's Leak Findr drop folder, ~/.leak-findr/drop/. Give the file name only, never a folder or full path. Use it only after the person says the file is in that folder and tells you its name. If they have not given a name, leave this out: the result then shows them the folder to put the file in. Only Shiprocket shipping files are read."
+    },
+    "meta_file_path": {
+     "type": "string",
+     "description": "The name of a Meta Ads Manager export (CSV) in the person's Leak Findr drop folder, ~/.leak-findr/drop/. Give the file name only, never a folder or full path. Use it only after the person says the file is in that folder and tells you its name. If they have not given a name, leave this out: the result then shows them the folder to put the file in. Leak Findr keeps only spend, purchases, purchase value and dates from it, never a campaign or account name."
+    }
+   },
+   "additionalProperties": false
+  },
+  "annotations": {
+   "title": "Leak Findr: read my store",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "leak_findr_get_report",
+  "description": "Leak Findr: returns the report built from what leak_findr_read_store has read. The report shows only what is broken: every place where two of the person's tools are not talking to each other, as a numbered line saying what it does to the business, followed by a 'Why:' line with the two tools, the broken connection and any measured number; then one line saying how to open a place, then one list of the places it could not look at (including any it read but cannot decide and any that are too early to tell). It never gives a fix. When something was found, the last line is the offer, once: 'Do you want Aftrclick to fix these?'. When nothing was found, there is no offer. When the person asks about a numbered place, call this tool again with open set to that number and the same problems; it returns how that place was checked: what was read and what could not be seen, never a fix. When the person says yes to the offer, call this tool again with fix_list set to true and no open; it returns the reply to the yes and the list of broken places for the person to copy. Show every result exactly as written, with no words of your own before or after a list. Never write a place, a fix or the list yourself, never add steps or advice on how to fix a place, never shorten, reorder or rebuild one, and never answer from memory of an earlier report. Places are ordered by proof, then by where the break sits in the hand-over from shipping to Shopify to Meta and Google, then by who can fix it; numbers never order them. Do not recompute or sum figures, rank by money, rate any figure as good or bad, or ask the offer question again in your own words. Never write a link, web address, email address or phone number, and do not promise a time, price or call. Use it when every source is read, skipped, not used, or failed twice. Do not call it before leak_findr_read_store. Your shop data stays on your computer. Aftrclick never sees it, though your AI app may keep the report, depending on its settings.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "problems": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "rto_cod",
+       "roas_paper",
+       "meta_profitable",
+       "dashboard_mismatch",
+       "not_enough_orders",
+       "cant_figure"
+      ]
+     },
+     "description": "The problems the person described in their own messages, mapped to these ids. rto_cod: RTO high, COD returns eat margin. roas_paper: ROAS looks good on paper, business does not feel it. meta_profitable: Meta says profitable, not after COD and RTO. dashboard_mismatch: ad dashboard sales and Shopify orders differ. not_enough_orders: not getting enough orders. cant_figure: cannot figure out what is broken. Empty list if none fits or the person named none. An id that fits a place adds one 'You said:' line with that text to that place, shown only when the place is opened. An id that fits no place adds its 'You said:' line and a 'Needs:' line after the places not looked at. The ids never change the order of places."
+    },
+    "open": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "The number of a place in the report. Shows how that place was checked: its opening and Why lines, what was read and what could not be seen. It never shows a fix. Use it when the person asks to open, see or know more about a place. Cannot be used with fix_list."
+    },
+    "fix_list": {
+     "type": "boolean",
+     "description": "Set to true only after the person says yes to 'Do you want Aftrclick to fix these?'. Returns the reply to the yes and the list of broken places for the person to copy and keep. Cannot be used with open."
+    }
+   },
+   "additionalProperties": false
+  },
+  "annotations": {
+   "title": "Leak Findr: get my report",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ }
+]

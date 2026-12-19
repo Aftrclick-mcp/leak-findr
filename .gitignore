@@ -1,0 +1,10 @@
+node_modules/
+chrome-read/dist/
+chrome-read/dist-test/
+chrome-read/release/
+*.mcpb
+*.zip
+.DS_Store
+.env
+*.pem
+tests/

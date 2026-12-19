@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "shiprocket-orders",
+  "vendor": "shiprocket",
+  "label": "Shiprocket orders",
+  "version": 2,
+  "status": "live",
+  "notes": "Built 8 Dec 2026 from a recorded page of a live store (7 Dec): GET api.shiprocket.co/v1/orders, rows in data, total in meta.pagination.total, 15 per page, page URL dates YYYY-Mon-DD. Recorded page fixtures/recorded/shiprocket-orders.example.json is rebuilt from that guide (masked), not a raw capture. Unchecked until a store that ships with Shiprocket couriers is read: courier, shipment status codes, delivered/RTO dates (a store may self-fulfil). per_page=100 is tried and falls back to the page's own size if refused.",
+  "jobs": ["shipping", "rto-scoring"],
+  "hosts": ["app.shiprocket.in"],
+  "page": {
+    "url": "https://app.shiprocket.in/seller/orders/all?from={from}&to={to}&date_type=date_created_at",
+    "days": 60,
+    "dateFormat": "YYYY-Mon-DD",
+    "hint": "Sign in to Shiprocket if asked. All Orders opens for the last 60 days. When the list shows, press Read."
+  },
+  "capture": {
+    "urlContains": "/v1/orders?",
+    "method": "GET",
+    "rowsPath": "data",
+    "pageParam": "page",
+    "totalPath": "meta.pagination.total",
+    "perPageParam": "per_page",
+    "perPage": 100,
+    "maxPages": 300
+  },
+  "fields": [
+    { "name": "order_id", "path": "channel_order_id", "type": "orderId" },
+    { "name": "status", "path": "status", "type": "string" },
+    { "name": "status_code", "path": "status_code", "type": "number" },
+    { "name": "payment", "path": "payment_method", "type": "enum", "values": ["cod", "prepaid"] },
+    { "name": "payment_status", "path": "payment_status", "type": "string" },
+    { "name": "amount", "path": "total", "type": "number" },
+    { "name": "created", "path": "channel_created_at", "type": "date" },
+    { "name": "courier", "path": "shipments[0].courier", "type": "string" },
+    { "name": "last_mile_courier", "path": "last_mile_courier_name", "type": "string" },
+    { "name": "shipment_status", "path": "shipments[0].status", "type": "number" },
+    { "name": "delivered", "path": "delivered_date", "type": "date" },
+    { "name": "rto_initiated", "path": "shipments[0].rto_initiated_date", "type": "date" },
+    { "name": "rto_delivered", "path": "shipments[0].rto_delivered_date", "type": "date" },
+    { "name": "rto_prediction", "path": "rto_prediction", "type": "string" },
+    { "name": "cancelled", "path": "others.cancelled_at", "type": "date" },
+    { "name": "tags", "path": "order_tag", "type": "string" }
+  ],
+  "sanity": { "minRows": 1, "maxRows": 200000, "required": ["order_id", "status", "created"] },
+  "export": {
+    "columns": {
+      "order_id": ["Channel Order ID", "Order ID", "Order Number"],
+      "status": ["Status", "Shipment Status", "Order Status"],
+      "payment": ["Payment Method", "Payment Mode"],
+      "amount": ["Order Total", "Product Price", "Total"],
+      "created": ["Channel Created At", "Created At", "Order Date"],
+      "courier": ["Courier Company", "Courier Name", "Courier"]
+    }
+  }
+}

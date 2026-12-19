@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "id": "gokwik-orders",
+  "vendor": "gokwik",
+  "label": "GoKwik orders",
+  "version": 1,
+  "status": "draft",
+  "notes": "DRAFT 8 Dec: host, page, capture path, field paths and export headings are placeholders until checked against a real recorded page or export. Drafts are never served to founders.",
+  "jobs": [
+    "checkout",
+    "rto-scoring",
+    "cod-confirmation"
+  ],
+  "hosts": [
+    "dashboard.gokwik.co"
+  ],
+  "page": {
+    "url": "https://dashboard.gokwik.co/orders?from={from}&to={to}",
+    "days": 60,
+    "dateFormat": "YYYY-MM-DD"
+  },
+  "capture": {
+    "urlContains": "/orders",
+    "method": "GET",
+    "rowsPath": "data.orders"
+  },
+  "fields": [
+    {
+      "name": "order_id",
+      "path": "merchant_order_id",
+      "type": "orderId"
+    },
+    {
+      "name": "payment",
+      "path": "payment_method",
+      "type": "enum",
+      "values": [
+        "cod",
+        "prepaid",
+        "partial-cod"
+      ]
+    },
+    {
+      "name": "rto_risk",
+      "path": "risk_flag",
+      "type": "string"
+    },
+    {
+      "name": "cod_confirmed",
+      "path": "cod_confirmation_status",
+      "type": "string"
+    },
+    {
+      "name": "amount",
+      "path": "order_value",
+      "type": "number"
+    },
+    {
+      "name": "created",
+      "path": "created_at",
+      "type": "date"
+    }
+  ],
+  "sanity": {
+    "minRows": 1,
+    "maxRows": 200000,
+    "required": [
+      "order_id"
+    ]
+  },
+  "export": {
+    "columns": {
+      "order_id": [
+        "Merchant Order ID",
+        "Order ID"
+      ],
+      "payment": [
+        "Payment Method"
+      ],
+      "rto_risk": [
+        "Risk Flag",
+        "RTO Risk"
+      ],
+      "cod_confirmed": [
+        "COD Confirmation",
+        "Confirmation Status"
+      ],
+      "amount": [
+        "Order Value"
+      ],
+      "created": [
+        "Order Date",
+        "Created At"
+      ]
+    }
+  }
+}

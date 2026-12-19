@@ -1,0 +1,380 @@
+{
+ "checks": {
+  "rto_still_counted_as_sales": {
+   "link": 1,
+   "fix_owner": "self",
+   "priority": "P0",
+   "opening": "Part of what Shopify shows as sold has come back or is coming back.",
+   "cause": "returns have not reached your orders",
+   "problem": "Shopify still counts {stillCounted} orders as sales that came back or are on their way back.",
+   "from": "{tool}",
+   "to": "Shopify",
+   "read": [
+    "{tool} shows {cameBack} parcels came back and {headingBack} are on their way back."
+   ],
+   "read_zero_heading": [
+    "{tool} shows {cameBack} parcels came back."
+   ],
+   "read_more": "Shopify still has {stillCounted} of these orders open.",
+   "not_read": "whether {tool}'s order status sync is turned on",
+   "affects": {
+    "platform_side": true,
+    "unread": null,
+    "read": "Meta and Google learn from a sale at order time, so they cannot tell which buyers stayed."
+   },
+   "number": "{stillCounted} parcels, {window}, ₹{stillCountedValue} order value with GST"
+  },
+  "outcome_event_missing": {
+   "link": 2,
+   "fix_owner": "agency",
+   "priority": "P0",
+   "opening": {
+    "platform_side": true,
+    "unread": "Some of your sales ended as returns or cancellations.",
+    "meta": "Meta hears an order as a purchase when it is placed and holds no event for one that came back or was cancelled.",
+    "google": "Google Ads hears an order as a sale when it is placed and holds no conversion for one that came back or was cancelled.",
+    "both": "Meta and Google hear an order as a sale when it is placed and hold no event for one that came back or was cancelled."
+   },
+   "cause": "how they ended is recorded in Shopify and {tool}",
+   "problem": "Shopify holds {returned} orders that came back or are on their way back and {codCancelled} cancelled COD orders.",
+   "problem_more": {
+    "platform_side": true,
+    "unread": null,
+    "meta": "Meta holds no returned, delivered or refunded event.",
+    "google": "Google Ads holds no outcome conversion.",
+    "both": "Meta and Google are not told which orders came back or were cancelled."
+   },
+   "from": {
+    "platform_side": true,
+    "unread": "{tool} and Shopify",
+    "meta": "Shopify and {tool}",
+    "google": "Shopify and {tool}",
+    "both": "Shopify and {tool}"
+   },
+   "to": {
+    "platform_side": true,
+    "unread": "your ad platforms",
+    "meta": "Meta",
+    "google": "Google Ads",
+    "both": "Meta and Google"
+   },
+   "read": [
+    "{returned} parcels came back or are on their way back, and {codCancelled} COD orders were cancelled ({tool} file and Shopify, {window})."
+   ],
+   "read_platform": {
+    "platform_side": true,
+    "meta": "No returned, delivered or refunded event in Meta.",
+    "google": "No outcome conversion in Google Ads.",
+    "both": "No returned, delivered or refunded event in Meta. No outcome conversion in Google Ads."
+   },
+   "not_read": null,
+   "affects": null,
+   "number": "{returned} parcels and {codCancelled} cancelled COD orders, {window}"
+  },
+  "meta_counts_refused_cod": {
+   "link": 3,
+   "fix_owner": "vendor",
+   "priority": "P0",
+   "opening": {
+    "platform_side": true,
+    "unread": "Some of your COD orders were cancelled, so sales you counted at order time did not stay sales.",
+    "read": "Meta hears an order as a purchase when it is placed and holds no event that takes it back."
+   },
+   "cause": "the cancellations are recorded in Shopify",
+   "problem": "{codCancelled} of your {cod} COD orders were cancelled.",
+   "problem_more": {
+    "platform_side": true,
+    "unread": null,
+    "read": "Meta holds no cancelled, returned or refunded event."
+   },
+   "from": "Shopify",
+   "to": "Meta",
+   "read": [
+    "{cod} COD orders, {codCancelled} cancelled (Shopify, {window})."
+   ],
+   "read_pixel": "Meta pixel stats, {window}: {metaBrowser} browser purchases against {liveOrders} Shopify orders not cancelled.",
+   "not_read": null,
+   "affects": null,
+   "number": "{codCancelled} orders, ₹{codRefusedValue} order value, {window}"
+  },
+  "orders_missing_from_shipping": {
+   "link": 1,
+   "fix_owner": "self",
+   "priority": "P1",
+   "opening": "Some of your paid orders do not show as delivered or returned, so you cannot tell how they ended.",
+   "cause": "{toolsRead} has no row for them",
+   "problem": "{missing} paid orders older than a week are not in {toolsRead}.",
+   "from": "Shopify",
+   "to": "{toolsRead}",
+   "read": [
+    "{dueOrders} paid orders older than a week (Shopify).",
+    "{missing} of them have no row ({tool} file)."
+   ],
+   "not_read": "why they are missing: the store's channel list in {tool}",
+   "affects": null,
+   "number": "{missing} of {dueOrders} orders, {window}"
+  },
+  "parcels_no_end_status": {
+   "link": 1,
+   "fix_owner": "vendor",
+   "priority": "P1",
+   "opening": "For some parcels you shipped over a month ago you cannot tell how the order ended, so you cannot tell which orders you kept.",
+   "cause": "{tool} still shows them as {statusSample}",
+   "problem": "{noEnd} parcels shipped over 30 days ago have no end status in your shipping data.",
+   "from": "{tool}",
+   "to": "Shopify",
+   "read": [
+    "{noEnd} of {old} parcels shipped over 30 days ago still show {statusSample} ({tool} file)."
+   ],
+   "not_read": "where these parcels stand: check them in {tool}",
+   "affects": null,
+   "number": "{noEnd} parcels shipped over 30 days before {readDate}"
+  },
+  "shopify_no_meta_tags_on_orders": {
+   "link": 9,
+   "fix_owner": "self",
+   "priority": "P0",
+   "opening": "You cannot tell which of your Meta ads bring orders that stay and which bring orders that come back.",
+   "cause": "no order from Meta in Shopify's record says which ad it came from",
+   "problem": "None of the {metaOrders} orders that came from Meta can be traced back to the ad that brought them.",
+   "from": "Meta ads",
+   "to": "Shopify orders",
+   "read": [
+    "You spent ₹{metaSpend} on Meta in those days."
+   ],
+   "not_read": "how your Meta ads' links are set up",
+   "affects": null,
+   "number": "{metaOrders} of {orders} orders, {window}"
+  },
+  "purchase_tracking_collapse": {
+   "link": 6,
+   "fix_owner": "vendor",
+   "priority": "P0",
+   "opening": "Your Google Analytics sales reports are missing your latest orders.",
+   "cause": "orders stopped reaching Google Analytics from checkout",
+   "problem": "Google Analytics stopped hearing most orders in the last 3 days.",
+   "from": "Shopify checkout",
+   "to": "Google Analytics",
+   "read": [
+    "{purchasesLast3} purchases heard of {ordersLast3} orders in the last 3 days; before that {purchasesPrior} of {ordersPrior} (daily, {dailyWindow})."
+   ],
+   "not_read": "what changed: Google Tag Manager versions and your checkout vendor's settings",
+   "affects": null,
+   "number": "{unheard} orders unheard, {last3Dates}"
+  },
+  "meta_purchase_unheard": {
+   "link": 6,
+   "fix_owner": "vendor",
+   "priority": "P0",
+   "opening": "Meta has no sale of yours to learn from.",
+   "cause": "Meta shows no purchase from your checkout",
+   "problem": "Meta has heard no purchase.",
+   "from": "Shopify checkout",
+   "to": "Meta",
+   "read": [
+    "0 purchases in Meta pixel stats; {orders} orders in Shopify ({window})."
+   ],
+   "not_read": "whether the pixel or server event is installed: Events Manager, your dataset, Test events",
+   "affects": null,
+   "number": "0 of {orders} orders heard (cancelled orders included), {window}"
+  },
+  "google_purchase_unseen": {
+   "link": 6,
+   "fix_owner": "vendor",
+   "priority": "P0",
+   "opening": "Your Google Analytics sales reports miss some of your orders.",
+   "cause": "Google Analytics recorded purchases for only part of your Shopify orders",
+   "problem": "Google Analytics has not heard {unheard} of your {orders} orders.",
+   "from": "Shopify checkout",
+   "to": "Google Analytics",
+   "read": [
+    "{googleHeard} purchases in Google Analytics, {orders} orders in Shopify ({window})."
+   ],
+   "not_read": "the purchase tag: Google Tag Manager, Tags",
+   "affects": null,
+   "number": "{googleHeard} of {orders} orders heard (cancelled orders included), {window}"
+  },
+  "google_ads_browsing_goals": {
+   "link": 15,
+   "fix_owner": "self",
+   "priority": "P1",
+   "opening": "Some of the conversions Google Ads shows you are not sales.",
+   "cause": "Google Ads is set to count {goalActions} next to purchases",
+   "problem": "Google Ads is told that {goalActions} {countVerb} as goals, next to purchases.",
+   "from": "Shopify purchases",
+   "to": "what Google Ads counts",
+   "fix_to": "Google Ads goals",
+   "read": [
+    "We read the list of conversions Google Ads counts for you, {window}."
+   ],
+   "not_read": "which of your campaigns use them",
+   "affects": null,
+   "number": "{goalNumbers}"
+  },
+  "google_ads_no_purchase_goal": {
+   "link": 15,
+   "fix_owner": "self",
+   "priority": "P0",
+   "opening": "Google Ads has no sale of yours to learn from.",
+   "cause": "Google Ads is not set to aim for purchases",
+   "problem": "Google Ads has no purchase goal to bid on.",
+   "from": "your orders",
+   "to": "Google Ads bidding",
+   "read": [
+    "No primary goal is a purchase; primary goals are {primary} (Google Ads, {window})."
+   ],
+   "not_read": null,
+   "affects": null,
+   "number": null
+  },
+  "shopify_platforms_claim_more": {
+   "link": 10,
+   "fix_owner": "agency",
+   "priority": "P1",
+   "never_finding": true
+  },
+  "two_tools_one_job": {
+   "link": 13,
+   "fix_owner": "self",
+   "priority": "P1",
+   "opening": "Nothing says which of two tools is right about the same orders.",
+   "cause": "{tools} both do {job}",
+   "problem": "{tools} both do {job} on {pairOrders} of your orders.",
+   "from": "{toolA}",
+   "to": "{toolB}",
+   "read": [
+    "{toolA} and {toolB} both do {job} on {pairOrders} orders ({window})."
+   ],
+   "not_read": "which one you keep: your call",
+   "affects": null,
+   "number": "{pairOrders} orders, {window}"
+  }
+ },
+ "you_said_fits": {
+  "rto_cod": [
+   "rto_still_counted_as_sales",
+   "outcome_event_missing",
+   "meta_counts_refused_cod",
+   "parcels_no_end_status"
+  ],
+  "roas_paper": [
+   "shopify_no_meta_tags_on_orders",
+   "google_ads_browsing_goals",
+   "google_ads_no_purchase_goal"
+  ],
+  "meta_profitable": [
+   "meta_counts_refused_cod",
+   "rto_still_counted_as_sales"
+  ],
+  "dashboard_mismatch": [
+   "meta_purchase_unheard",
+   "google_purchase_unseen",
+   "purchase_tracking_collapse"
+  ],
+  "not_enough_orders": [],
+  "cant_figure": []
+ },
+ "needs_fixed": {
+  "dashboard_mismatch": "a read of which orders each platform counts, which Leak Findr cannot do yet",
+  "not_enough_orders": "your Google Analytics visits and purchases, which Leak Findr cannot read yet",
+  "cant_figure": "one source read first"
+ },
+ "needs_sources": {
+  "rto_cod": [
+   "courier"
+  ],
+  "roas_paper": [
+   "shopify",
+   "meta_ads"
+  ],
+  "meta_profitable": [
+   "shopify",
+   "meta_ads",
+   "courier"
+  ]
+ },
+ "texts": {
+  "offer": "Do you want Aftrclick to fix these?",
+  "not_read_yet": "Nothing has been read yet. Leak Findr keeps reads only in its memory, and a restart clears them, so tell the person their store needs to be read. Then call leak_findr_read_store. Do not call leak_findr_get_report again until every source is read, skipped, not used, or failed twice.",
+  "no_broken": "There are no broken places in this report.",
+  "refuse_both": "Use open to see one place or fix_list to get the list to send, not both. Call it again with only one of them.",
+  "nothing_read": "Nothing was read yet.",
+  "read_line": "✓ {sources} read",
+  "pending_line": "Pending for full analysis: {apps}.",
+  "meta_row_nofile": "Meta Ads: not read. To add your Meta Ads numbers, put your Meta Ads Manager export in the Leak Findr drop folder and tell Claude its name.",
+  "example_row": "{name}: not read. {name} is not in the example store's data.",
+  "example_missing": "{name} is not in the example store's data. The report lists it under places it could not look at. {read}.",
+  "checked": "Leak Findr checked {k} {places} and found nothing broken in them. The places it could not look at are below.",
+  "no_place": "There is no place {n} in this report. The report has {N} broken {places}, numbered {numbers}. {hint}",
+  "headline_many": "{N} places in your setup are broken{partly}.",
+  "headline_one": "1 place in your setup is broken.",
+  "headline_one_partly": "1 place in your setup is broken, and it is partly proven.",
+  "limit": "We could not look at what {who} {verb} told.",
+  "label_partly": "partly proven",
+  "label_setting": "setting seen, no number",
+  "source_row_budget": "Shopify: not read. Your store has more orders in the last 60 days than Leak Findr can read in one go. This version cannot read a store this size.",
+  "places_heading": "Places we could not look at",
+  "claims_both": "Meta and Google sales against your orders: read, cannot decide. We read the sales count each one shows and your Shopify orders, not which of your orders each one counts. Leak Findr cannot read that yet.",
+  "claims_one": "{who} sales against your orders: read, cannot decide. We read the sales count {who} shows and your Shopify orders, not which of your orders it counts. Leak Findr cannot read that yet.",
+  "second_tool": "A second shipping tool: not read. Its file shows whether both handle the same orders. What opens it: that tool's file.",
+  "normalised": "Parcels that never got a final status: not read. Your shipping file gives only a summary status for each parcel, so Leak Findr cannot tell where these parcels stand.",
+  "too_early": "Parcels that never got a final status: too early to tell. Nothing in your shipping data is over 30 days old yet. Run Leak Findr again on or after {date}.",
+  "courier_row": "Your shipping file: not read. {reason}. What opens it: a shipping file from Shiprocket.",
+  "courier_reasons": {
+   "skipped": "You skipped it",
+   "failed": "Your shipping file could not be read twice",
+   "nofile": "No shipping file or rows were given"
+  },
+  "source_reasons": {
+   "skipped": "You skipped it",
+   "not_used": "You said you do not use it",
+    "failed": "The {name} page did not load twice",
+   "not_asked": "You have not asked for it yet"
+  },
+  "source_reasons_many": {
+   "skipped": "You skipped them",
+   "not_asked": "You have not asked for them yet"
+  },
+  "opens": {
+   "skipped": "read {name}",
+   "not_asked": "read {name}",
+   "not_used": "read {name} if you do use it",
+    "failed": "read {name} again"
+  },
+  "opens_many": "read them",
+  "dead_prefix": "Leak Findr cannot read these yet: ",
+  "dead_ga": {
+   "none": "your Google Analytics visits and purchases",
+   "daily_only": "your Google Analytics purchase counts",
+   "counts_only": "your Google Analytics daily purchase counts"
+  },
+  "dead_told": "what {who} {verb} told when an order comes back or is cancelled",
+  "dead_settings": "your settings inside {tool}",
+  "dead_fixed": [
+   "your Google Tag Manager tags",
+   "your WhatsApp and email tools"
+  ],
+  "said": "You said: {text}.",
+  "needs": "Needs: {x}.",
+  "needs_none": "nothing more; what was read showed nothing broken",
+  "fix_intro": "You decide whether to send this list to anyone. You can copy this list and share it with whoever looks after your setup.",
+  "fix_head": "Leak Findr found these broken connections in my store, {window}:",
+  "fix_claims": "Read, cannot decide: {who} sales against my orders.",
+  "fix_not_looked": "Leak Findr could not look at: {items}.",
+  "fix_early": "Too early to tell: whether every parcel ends with a final status in {tool}.",
+  "fix_end": "Please fix these.",
+  "hint_tail": "to see how we checked it.",
+  "hint_tail_one": "to see one.",
+  "oversize": "MCP error -32602: Input validation error: Invalid arguments for tool {tool}: {what}",
+  "courier_unjoined_row": "Your shipping file: read, but none of its order numbers match your Shopify orders, so nothing in it could be checked. What opens it: a shipping file from Shiprocket that shows your Shopify order numbers.",
+  "courier_row_refused_not_found": "Your shipping file: not read. Leak Findr could not find or open the file you gave. What opens it: a shipping file from Shiprocket.",
+  "courier_row_refused_unreadable": "Your shipping file: not read. The file you gave is not a shipping file Leak Findr can read. What opens it: a shipping file from Shiprocket.",
+  "courier_row_refused_personal": "Your shipping file: not read. The file you gave has buyers' phone numbers or email addresses, which Leak Findr does not read. What opens it: a shipping file from Shiprocket that has no buyer phone numbers or email addresses.",
+  "bridge_code": "Open Leak Findr in Chrome and paste this code: {code}. It works for 2 minutes, once.",
+  "bridge_waiting": "Waiting for you to click Read my store in Chrome. Read so far: {read}.",
+  "bridge_gave_up": "Leak Findr did not get a read from Chrome. Ask Claude to check your store again, then click Read my store in Chrome.",
+  "bridge_reuse_notice": "A code that was already used was tried again. If that was not you, ask Claude for a new code.",
+  "live_not_read_permission": "{source}: not read. Chrome did not let Leak Findr read this site. What opens it: click Read my store again and allow Leak Findr when Chrome asks.",
+  "live_not_read_other": "{source}: not read. Leak Findr could not finish reading it, or its page did not look the way Leak Findr expects. What opens it: click Read my store again; if this line comes back, Leak Findr needs an update for this page."
+ }
+}

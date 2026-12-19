@@ -1,0 +1,10 @@
+{
+ "you_said": {
+  "rto_cod": "RTO high, COD returns eat margin",
+  "roas_paper": "ROAS looks good on paper, business does not feel it",
+  "meta_profitable": "Meta says profitable, not after COD and RTO",
+  "dashboard_mismatch": "ad dashboard sales and Shopify orders differ",
+  "not_enough_orders": "not getting enough orders",
+  "cant_figure": "cannot figure out what is broken"
+ }
+}

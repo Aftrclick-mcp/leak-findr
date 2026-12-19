@@ -1,0 +1,20 @@
+{
+  "name": "leak-findr",
+  "private": true,
+  "type": "module",
+  "description": "Leak Findr: the Chrome live-read extension (chrome-read/) and the MCP server (mcp/).",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "build": "node chrome-read/build.mjs",
+    "build:test": "node chrome-read/build.mjs test",
+    "pack": "node chrome-read/pack.mjs",
+    "test:private": "node chrome-read/build.mjs test && node chrome-read/build.mjs && node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "playwright": "1.64.1"
+  }
+}

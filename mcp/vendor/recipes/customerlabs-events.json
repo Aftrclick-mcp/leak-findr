@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "customerlabs-events",
+  "vendor": "customerlabs",
+  "label": "CustomerLabs purchase events",
+  "version": 1,
+  "status": "draft",
+  "notes": "DRAFT 8 Dec: host, page, capture path, field paths and export headings are placeholders until checked against a real recorded page or export. Drafts are never served to founders.",
+  "jobs": [
+    "tracking"
+  ],
+  "hosts": [
+    "app.customerlabs.com"
+  ],
+  "page": {
+    "url": "https://app.customerlabs.com/events?from={from}&to={to}",
+    "days": 60,
+    "dateFormat": "YYYY-MM-DD"
+  },
+  "capture": {
+    "urlContains": "/events",
+    "method": "GET",
+    "rowsPath": "data"
+  },
+  "fields": [
+    {
+      "name": "order_id",
+      "path": "properties.order_id",
+      "type": "orderId"
+    },
+    {
+      "name": "action",
+      "path": "event_name",
+      "type": "string"
+    },
+    {
+      "name": "destination",
+      "path": "destination",
+      "type": "string"
+    },
+    {
+      "name": "sent",
+      "path": "timestamp",
+      "type": "date"
+    }
+  ],
+  "sanity": {
+    "minRows": 1,
+    "maxRows": 200000,
+    "required": [
+      "order_id",
+      "action"
+    ]
+  },
+  "export": {
+    "columns": {
+      "order_id": [
+        "Order ID"
+      ],
+      "action": [
+        "Event",
+        "Event Name"
+      ],
+      "destination": [
+        "Destination"
+      ],
+      "sent": [
+        "Timestamp",
+        "Date"
+      ]
+    }
+  }
+}

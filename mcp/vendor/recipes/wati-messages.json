@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "id": "wati-messages",
+  "vendor": "wati",
+  "label": "WATI order messages",
+  "version": 1,
+  "status": "draft",
+  "notes": "DRAFT 8 Dec: host, page, capture path, field paths and export headings are placeholders until checked against a real recorded page or export. Drafts are never served to founders.",
+  "jobs": [
+    "messaging",
+    "cart-recovery",
+    "cod-confirmation"
+  ],
+  "hosts": [
+    "live.wati.io"
+  ],
+  "page": {
+    "url": "https://live.wati.io/broadcast-history?from={from}&to={to}",
+    "days": 60,
+    "dateFormat": "YYYY-MM-DD"
+  },
+  "capture": {
+    "urlContains": "/api/v1/getMessages",
+    "method": "GET",
+    "rowsPath": "data.items"
+  },
+  "fields": [
+    {
+      "name": "order_id",
+      "path": "order_ref",
+      "type": "orderId"
+    },
+    {
+      "name": "action",
+      "path": "template_category",
+      "type": "string"
+    },
+    {
+      "name": "delivery",
+      "path": "status",
+      "type": "string"
+    },
+    {
+      "name": "sent",
+      "path": "created",
+      "type": "date"
+    }
+  ],
+  "sanity": {
+    "minRows": 1,
+    "maxRows": 200000,
+    "required": [
+      "order_id",
+      "action"
+    ]
+  },
+  "export": {
+    "columns": {
+      "order_id": [
+        "Order ID",
+        "Order Ref"
+      ],
+      "action": [
+        "Template",
+        "Template Name"
+      ],
+      "delivery": [
+        "Status"
+      ],
+      "sent": [
+        "Sent At",
+        "Created"
+      ]
+    }
+  }
+}

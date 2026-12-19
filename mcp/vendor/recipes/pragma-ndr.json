@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "id": "pragma-ndr",
+  "vendor": "pragma",
+  "label": "Pragma failed deliveries",
+  "version": 1,
+  "status": "draft",
+  "notes": "DRAFT 8 Dec: host, page, capture path, field paths and export headings are placeholders until checked against a real recorded page or export. Drafts are never served to founders.",
+  "jobs": [
+    "ndr"
+  ],
+  "hosts": [
+    "app.pragmaworld.com"
+  ],
+  "page": {
+    "url": "https://app.pragmaworld.com/ndr?from={from}&to={to}",
+    "days": 60,
+    "dateFormat": "YYYY-MM-DD"
+  },
+  "capture": {
+    "urlContains": "/ndr",
+    "method": "GET",
+    "rowsPath": "data"
+  },
+  "fields": [
+    {
+      "name": "order_id",
+      "path": "order_id",
+      "type": "orderId"
+    },
+    {
+      "name": "status",
+      "path": "ndr_status",
+      "type": "string"
+    },
+    {
+      "name": "action",
+      "path": "action_taken",
+      "type": "string"
+    },
+    {
+      "name": "attempts",
+      "path": "attempts",
+      "type": "number"
+    },
+    {
+      "name": "courier",
+      "path": "courier",
+      "type": "string"
+    },
+    {
+      "name": "created",
+      "path": "created_at",
+      "type": "date"
+    }
+  ],
+  "sanity": {
+    "minRows": 1,
+    "maxRows": 200000,
+    "required": [
+      "order_id",
+      "status"
+    ]
+  },
+  "export": {
+    "columns": {
+      "order_id": [
+        "Order ID"
+      ],
+      "status": [
+        "NDR Status",
+        "Status"
+      ],
+      "action": [
+        "Action Taken",
+        "Action"
+      ],
+      "attempts": [
+        "Attempts"
+      ],
+      "courier": [
+        "Courier"
+      ],
+      "created": [
+        "NDR Date",
+        "Created At"
+      ]
+    }
+  }
+}
