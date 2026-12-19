@@ -1,17 +1,38 @@
 {
   "name": "leak-findr-mcp",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Leak Findr MCP server: reads a store's connected tools and reports what is broken between them. Example store included.",
+  "author": {
+    "name": "aftrclick",
+    "url": "https://aftrclick.com"
+  },
+  "homepage": "https://github.com/Aftrclick-mcp/leak-findr",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aftrclick-mcp/leak-findr.git"
+  },
   "type": "module",
-  "bin": { "leak-findr-mcp": "src/server.js" },
+  "bin": {
+    "leak-findr-mcp": "src/server.js"
+  },
   "main": "src/server.js",
-  "files": ["src", "data", "vendor", "fixtures/example-store", "README.md"],
-  "engines": { "node": ">=22.5" },
+  "files": [
+    "src",
+    "data",
+    "vendor",
+    "fixtures/example-store",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.5"
+  },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
     "zod": "3.25.76"
   },
   "private": true,
   "license": "Apache-2.0",
-  "scripts": { "start": "node src/server.js" }
+  "scripts": {
+    "start": "node src/server.js"
+  }
 }

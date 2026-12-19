@@ -2,8 +2,20 @@
   "name": "leak-findr",
   "private": true,
   "type": "module",
-  "description": "Leak Findr: the Chrome live-read extension (chrome-read/) and the MCP server (mcp/).",
-  "engines": { "node": ">=22.5" },
+  "description": "Leak Findr by aftrclick: the Chrome live-read extension (chrome-read/) and the MCP server (mcp/).",
+  "author": {
+    "name": "aftrclick",
+    "url": "https://aftrclick.com"
+  },
+  "homepage": "https://github.com/Aftrclick-mcp/leak-findr",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aftrclick-mcp/leak-findr.git"
+  },
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.5"
+  },
   "scripts": {
     "build": "node chrome-read/build.mjs",
     "build:test": "node chrome-read/build.mjs test",

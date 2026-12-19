@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Leak Findr Live Read",
-  "version": "0.4.0",
+  "name": "Leak Findr by aftrclick",
+  "version": "0.4.1",
+  "homepage_url": "https://github.com/Aftrclick-mcp/leak-findr",
   "description": "Reads your Shopify orders in your Chrome, after you click Read, and hands them to the Leak Findr tool on your computer.",
   "minimum_chrome_version": "116",
   "permissions": [

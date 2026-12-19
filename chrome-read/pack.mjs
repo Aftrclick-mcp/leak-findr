@@ -56,10 +56,10 @@ function take(name) {
 for (const d of Object.keys(mcpPkg.dependencies || {})) take(d);
 const tools = JSON.parse(readFileSync(join(mcpDir, 'data', 'tools.json'), 'utf8'));
 const manifest = {
-  manifest_version: '0.4', name: 'leak-findr-live-read', display_name: 'Leak Findr', version: ext.version,
+  manifest_version: '0.4', name: 'leak-findr-live-read', display_name: 'Leak Findr by aftrclick', version: ext.version,
   description: 'Reads your Shopify orders in your Chrome, after you click Read, and hands them to the Leak Findr tool on your computer.',
-  author: { name: 'Aftrclick' },
-  // The licence and the public repo URL are added here once they are chosen. None is set on purpose.
+  author: { name: 'aftrclick', url: 'https://aftrclick.com' }, homepage: 'https://github.com/Aftrclick-mcp/leak-findr',
+  repository: { type: 'git', url: 'https://github.com/Aftrclick-mcp/leak-findr' }, license: 'Apache-2.0',
   server: { type: 'node', entry_point: 'src/server.js', mcp_config: { command: 'node', args: ['${__dirname}/src/server.js'], env: { LEAK_FINDR_BRIDGE: '1' } } },
   tools: (tools.tools || tools).map(t => ({ name: t.name, description: (d => { const c = d.slice(0, 200); return d.length <= 200 ? d : c.slice(0, c.lastIndexOf('. ') + 1); })(String(t.description).split('\n')[0]) }))
 };

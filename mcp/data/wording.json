@@ -294,7 +294,7 @@
   ]
  },
  "texts": {
-  "offer": "Do you want Aftrclick to fix these?",
+  "offer": "Do you want aftrclick to fix these?",
   "not_read_yet": "Nothing has been read yet. Leak Findr keeps reads only in its memory, and a restart clears them, so tell the person their store needs to be read. Then call leak_findr_read_store. Do not call leak_findr_get_report again until every source is read, skipped, not used, or failed twice.",
   "no_broken": "There are no broken places in this report.",
   "refuse_both": "Use open to see one place or fix_list to get the list to send, not both. Call it again with only one of them.",

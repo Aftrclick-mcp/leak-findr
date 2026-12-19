@@ -1,6 +1,6 @@
-# Leak Findr
+# Leak Findr by aftrclick
 
-Leak Findr reads your Shopify orders in your own Chrome, only after you click a button, and shows you in your Claude chat where your store's tools are not passing information to each other. Your Shiprocket shipping file, and your Meta Ads Manager export if you have one, are read from a folder on your Mac. With Shopify alone, the report shows a tick for Shopify and lists Meta, Google and other apps as pending for full analysis. Shopify alone is not enough to find broken places.
+Leak Findr by [aftrclick](https://aftrclick.com) reads your Shopify orders in your own Chrome, only after you click a button, and shows you in your Claude chat where your store's tools are not passing information to each other. Your Shiprocket shipping file, and your Meta Ads Manager export if you have one, are read from a folder on your Mac. With Shopify alone, the report shows a tick for Shopify and lists Meta, Google and other apps as pending for full analysis. Shopify alone is not enough to find broken places.
 
 It reads. It does not change anything in your store, your ad accounts or your shipping tool.
 
@@ -28,14 +28,14 @@ It reads. It does not change anything in your store, your ad accounts or your sh
 About fourteen short steps, in Chrome on a Mac with Claude Desktop.
 
 1. In Chrome, sign in to your Shopify admin.
-2. Download two files from https://github.com/Aftrclick-mcp/leak-findr/releases/latest: leak-findr-live-read-0.4.0.zip (for Chrome) and leak-findr-mcp-0.4.0.mcpb (for Claude). Not "Source code".
+2. Download two files from https://github.com/Aftrclick-mcp/leak-findr/releases/latest: leak-findr-live-read-0.4.1.zip (for Chrome) and leak-findr-mcp-0.4.1.mcpb (for Claude). Not "Source code".
 3. Double-click the zip file. It opens into a folder. This is your Leak Findr extension folder.
 4. Move your Leak Findr extension folder to Documents and leave it there. Chrome uses it from that place, so do not move or delete it later.
-5. In Chrome, type chrome://extensions in the address bar and press Enter. If you used Leak Findr before and it is listed there, click Remove on it.
+5. In Chrome, type chrome://extensions in the address bar and press Enter. If "Leak Findr" or "Leak Findr Live Read" is listed, click Remove on it.
 6. Turn on the switch at the top right called "Developer mode".
 7. Click "Load unpacked" and choose your Leak Findr extension folder in Documents.
 8. Click the puzzle piece next to the address bar and pin Leak Findr. This is the icon you click to open Leak Findr.
-9. In Claude Desktop, open Settings, then Extensions, then Advanced settings, choose Install Extension, and pick leak-findr-mcp-0.4.0.mcpb.
+9. In Claude Desktop, open Settings, then Extensions, then Advanced settings, choose Install Extension, and pick leak-findr-mcp-0.4.1.mcpb.
 10. If Claude Desktop asks you to restart, restart it.
 11. In a new Claude chat, type: Check my store with Leak Findr. Claude shows a code like 51873-48291537.
 12. Copy that code, click the Leak Findr icon in Chrome, and paste it into "Code from Claude". Keep the Leak Findr panel open until the read is done. Keep your Shopify admin as the open tab.
@@ -63,7 +63,7 @@ To check your downloads: the release also holds a file called `SHA256SUMS`. Put 
 
 A numbered list of the places where two of your tools are not talking to each other. Each place says what it does to your business, then a "Why" line with the two tools and the broken connection. You can ask to open a place to see how it was checked. The report gives no fix steps, no verdict on any rate and no figure added up across places.
 
-When it finds something, it ends with one question: "Do you want Aftrclick to fix these?" If you say yes, you get a list to copy and keep. You decide whether to send this list to anyone. You can copy this list and share it with whoever looks after your setup.
+When it finds something, it ends with one question: "Do you want aftrclick to fix these?" If you say yes, you get a list to copy and keep. You decide whether to send this list to anyone. You can copy this list and share it with whoever looks after your setup.
 
 ## Where your data goes
 
@@ -99,4 +99,4 @@ Node.js 22.5 or later. The tool is `src/server.js` and speaks MCP over standard 
 
 ## Licence
 
-Apache-2.0. Source: https://github.com/Aftrclick-mcp/leak-findr. Published by Aftrclick (aftrclick.com).
+Apache-2.0. Source: https://github.com/Aftrclick-mcp/leak-findr. Published by [aftrclick](https://aftrclick.com).
