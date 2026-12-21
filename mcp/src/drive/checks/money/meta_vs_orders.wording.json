@@ -1,0 +1,6 @@
+{
+ "proposed": true,
+ "id": "n_meta_vs_orders",
+ "note": "PROPOSED wording, hers to approve (H2(e)). Not served while data/checks-flags.json has served:false.",
+ "fired": "Meta says it got more purchases than your store has orders."
+}

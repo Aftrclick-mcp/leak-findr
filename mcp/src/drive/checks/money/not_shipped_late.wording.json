@@ -1,0 +1,6 @@
+{
+ "proposed": true,
+ "id": "n_not_shipped_late",
+ "note": "PROPOSED wording, hers to approve (H2(e)). Not served while data/checks-flags.json has served:false.",
+ "fired": "Some orders have not been shipped by the day you promised."
+}

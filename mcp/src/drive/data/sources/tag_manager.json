@@ -1,0 +1,231 @@
+{
+ "schema": 1,
+ "source": "tag_manager",
+ "label": "Google Tag Manager",
+ "status": "built-by-C",
+ "notes": "Workspace screen: V (Version n is Live, 4 tags, Workspace Changes). The container export JSON is parsed by code only: tag type, paused, trigger count, mention flags and the destination of each tag. Tag code and IDs are never kept. The source passes only when the screen live version equals the file's.",
+ "account": {
+  "label": "Tag Manager container"
+ },
+ "pages": {
+  "workspace": {
+   "kind": "figures",
+   "window": "none",
+   "figures": {
+    "live_version": {
+     "type": "count",
+     "second_read": {
+      "kind": "file_figure",
+      "figure": "file_version"
+     }
+    },
+    "tag_count": {
+     "type": "count",
+     "second_read": {
+      "kind": "file_figure",
+      "figure": "file_tag_count"
+     }
+    },
+    "unpublished_changes": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "screen_tags_ga4": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "screen_tags_ads": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "screen_tags_meta": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "screen_tags_other": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "containers_in_account": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "orphan_container": {
+     "type": "flag",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "trigger_cart": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "trigger_checkout": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "trigger_purchase": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    }
+   },
+   "feeds": [
+    "n_tag_coverage"
+   ]
+  },
+  "versions": {
+   "kind": "list",
+   "window": "none",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "version": {
+     "type": "count"
+    },
+    "published": {
+     "type": "day",
+     "optional": true
+    }
+   },
+   "note": "Version history dates. Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "ids_in_html": {
+   "kind": "list",
+   "window": "none",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "id_tail": {
+     "type": "id"
+    },
+    "kind": {
+     "type": "enum",
+     "enum": "id_kind"
+    }
+   },
+   "note": "Only the last four characters of an ID found in a Custom HTML tag (a full ID is a long run of digits and is never kept). Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  }
+ },
+ "file": {
+  "kind": "tag_manager_container_json",
+  "figures": {
+   "file_version": {
+    "type": "count"
+   },
+   "file_tag_count": {
+    "type": "count"
+   },
+   "tags_paused": {
+    "type": "count"
+   },
+   "tags_other": {
+    "type": "count"
+   },
+   "tags_ga4": {
+    "type": "count"
+   },
+   "tags_meta": {
+    "type": "count"
+   },
+   "tags_ads": {
+    "type": "count"
+   },
+   "purchase_ga4": {
+    "type": "count"
+   },
+   "purchase_meta": {
+    "type": "count"
+   },
+   "purchase_ads": {
+    "type": "count"
+   },
+   "checkout_ga4": {
+    "type": "count"
+   },
+   "checkout_meta": {
+    "type": "count"
+   },
+   "checkout_ads": {
+    "type": "count"
+   },
+   "cart_ga4": {
+    "type": "count"
+   },
+   "cart_meta": {
+    "type": "count"
+   },
+   "cart_ads": {
+    "type": "count"
+   },
+   "purchase_dupes": {
+    "type": "count"
+   }
+  },
+  "detect": {
+   "ga4_types": [
+    "gaawc",
+    "gaawe",
+    "googtag"
+   ],
+   "ads_types": [
+    "awct",
+    "awcr",
+    "sp",
+    "gclidw"
+   ],
+   "meta_types": [],
+   "custom_types": [
+    "html"
+   ],
+   "purchase": [
+    "purchase",
+    "order-placed",
+    "order_placed"
+   ],
+   "checkout": [
+    "begin_checkout",
+    "initiate_checkout",
+    "initiate-checkout",
+    "checkout"
+   ],
+   "cart": [
+    "add_to_cart",
+    "add-to-cart",
+    "addtocart"
+   ]
+  }
+ },
+ "headline": {
+  "figure": "live_version"
+ },
+ "enums": {
+  "id_kind": [
+   "GA4 measurement",
+   "Google Ads",
+   "Meta pixel",
+   "Other"
+  ]
+ }
+}

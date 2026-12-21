@@ -64,10 +64,13 @@ export function summarizeShopify(rows, info = {}) {
   for (const o of live) if (o.createdAt) { const d = istDay(o.createdAt), x = daily.get(d) || daily.set(d, { date: d, orders: 0, revenue: 0 }).get(d); x.orders++; x.revenue += o.total; }
 
   const codRate = pct(codCancelled.length, cod.length);
+  // payment method not visible (an export with no payment column, or the orders list on screen): no cash-on-delivery or prepaid number is made, never a guess
+  const blind = !!info.paymentUnknown;
 
   return { shop: info.shop || null, currency: info.currency || orders.find(o => o.currency)?.currency || 'INR', timezone: info.timezone || null, plan: info.plan || null,
     orders: orders.length, testOrders: test.length, cancelled: orders.length - live.length, revenue: r2(revenue), refunded: r2(refunded), net: r2(revenue - refunded),
-    cod: cod.length, codCancelled: codCancelled.length, codRefusedValue: r2(codCancelled.reduce((t, o) => t + o.total, 0)), codRate, prepaid: orders.length - cod.length,
+    paymentKnown: !blind,
+    cod: blind ? null : cod.length, codCancelled: blind ? null : codCancelled.length, codRefusedValue: blind ? null : r2(codCancelled.reduce((t, o) => t + o.total, 0)), codRate: blind ? null : codRate, prepaid: blind ? null : orders.length - cod.length,
     buyers, journeyKnown: pct(journeyKnown, live.length), bySource, sourceNames, products, margin,
     codes: [...codes.values()].sort((a, b) => b.orders - a.orders).slice(0, 15).map(c => ({ ...c, revenue: r2(c.revenue) })),
     daily: [...daily.values()].sort((a, b) => a.date.localeCompare(b.date)).map(d => ({ ...d, revenue: r2(d.revenue) })) };

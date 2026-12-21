@@ -4,6 +4,7 @@
 
 import { settleDeep } from './connected-deep.js';
 import { summarizeShopify, settleShopify } from './shopify.js';
+import { loadThresholds } from '../src/drive/engine/flags.js';      // the 80% and 50% lines of check 9 live in data/thresholds.json (addendum 4, section 6); the values are unchanged
 export { summarizeShopify };
 
 const num = v => (v == null || v === '' ? 0 : Number(v));
@@ -56,6 +57,7 @@ export function summarizeGoogleAds(batches, customerId) {
 // acct = { window: {from, to}, meta?, ga4?, gads?, shopify? } (summaries above). Mutates out/works like settleByOrder.
 export function settleByAccounts(out, works, acct) {
   const { meta, ga4, gads, shopify } = acct;
+  const T = acct.thresholds || loadThresholds();      // run.js hands each check its numbers; a caller that does not gets the packaged file
   settleDeep(out, works, acct); // campaign, ad set and ad detail (only present when CONNECT_DEEP=1 read it)
   const drop = id => { const i = out.findIndex(l => l.id === id); if (i >= 0) out.splice(i, 1); };
   const find = id => out.find(l => l.id === id);
@@ -89,8 +91,8 @@ export function settleByAccounts(out, works, acct) {
   // Google Analytics vs the reference count
   if (ga4 && ref?.count) {
     const share = ga4.purchases / ref.count, facts = { ...base, googleHeard: ga4.purchases, comparedTo: ref };
-    if (share < 0.5) set('google_purchase_unseen', { sev: 'critical', proof: 'proven', service: 'New customer orders and CAC', stop: 0 }, facts);
-    else if (share < 0.8) set('google_purchase_unseen', { sev: 'high', proof: 'proven-partial', service: 'New customer orders and CAC', stop: 0 }, facts);
+    if (share < T.ga4_orders_critical) set('google_purchase_unseen', { sev: 'critical', proof: 'proven', service: 'New customer orders and CAC', stop: 0 }, facts);
+    else if (share < T.ga4_orders_share) set('google_purchase_unseen', { sev: 'high', proof: 'proven-partial', service: 'New customer orders and CAC', stop: 0 }, facts);
     else { drop('google_purchase_unseen'); works.push({ id: 'google_heard_purchase', heard: ga4.purchases, of: ref }); }
   }
 

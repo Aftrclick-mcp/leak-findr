@@ -1,0 +1,18 @@
+{
+ "checks-flags.json": "02d5ade4680c11a8c277f820fd175d6cbfbc132cdccb23f3b63fe81ca182de34",
+ "thresholds.json": "db04f6807b927d09211d296425b2bfe75a4c50b4276040a9e72865b4415a9a09",
+ "sources/google_ads.json": "7ab578a49adcfdfd12e087e556839c3ff254a874458af25f4d33d3b63a2d63cb",
+ "sources/google_analytics.json": "ef9301378c385c382092e8988cbe451757d1ea1c9a5d05d2a201face04e4124a",
+ "sources/meta_ads.json": "65da08c216d38ca1a0d43c828d2f0828c3d2edd555ecf3da299b53c41ec4e700",
+ "sources/meta_events.json": "110eb700998d6a001e8725f32f4ddb8408be8ee3b8fe21cf30e175f9f5921e40",
+ "sources/search_console.json": "878bcf77fd6ce528dc9e594e7a1913ecd20e1b01d627ec114dd0e0375947ed4e",
+ "sources/shipping.json": "ae0a8db85a9d12884b1d283d1f1254cd8016a1534298e3ac717eba81fbe27b44",
+ "sources/shopify.json": "c946b76b458952790f5f066a347231a7d7359c9a2537b37b8fa1bc75dc005993",
+ "sources/store_walk.json": "fb9740d14205f401fe943010694d2380f4e4ab4a573cfb44f02ce7beaac5697b",
+ "sources/tag_manager.json": "540267d58dd92ed9d06d24325fcb5f0570dc3b2952913d4054aa8d0cef190da6",
+ "problems.json": "eb3a216304e9b5a421164e20ac08bdf902a892b543e44f4ab34ab9e2356837c3",
+ "findings.json": "6ca9e9cd46eb96d88cb4dc64f72cf7ca0aae46fc5cb29a676047cdd2a64d7433",
+ "pre-read-questions.json": "78eabf3051028000209c8d563c6190bcd74fb509f955013cb69d4ace37a2b70f",
+ "../partners/pragma.json": "e68c28b6da677912272ab3ae3fb23a9984025d929f4d7ea1b271fd4db505e25a",
+ "../partners/shiprocket.json": "34dc40cc063f56d040ad1ed45f193cf3c16c1c322f3c6e8eac17fa6b42c5e766"
+}

@@ -1,0 +1,158 @@
+{
+ "partner": "shiprocket",
+ "label": "Shiprocket",
+ "status": "headings A: confirm against a real export; no Shiprocket capture exists (recipe notes)",
+ "detect": {
+  "all": [
+   "order_id",
+   "status"
+  ],
+  "any": [
+   "courier_name",
+   "delivered",
+   "rto_initiated",
+   "ndr"
+  ],
+  "marker_headings": [
+   "AWB Code",
+   "Courier Company",
+   "Pickup Location"
+  ]
+ },
+ "columns": {
+  "order_id": [
+   "Channel Order ID",
+   "Order ID",
+   "Order Number"
+  ],
+  "status": [
+   "Status",
+   "Shipment Status",
+   "Order Status"
+  ],
+  "payment_type": [
+   "Payment Method",
+   "Payment Mode",
+   "Payment Type"
+  ],
+  "amount": [
+   "Order Total",
+   "Product Price",
+   "Total"
+  ],
+  "created": [
+   "Channel Created At",
+   "Created At",
+   "Order Date"
+  ],
+  "courier_name": [
+   "Courier Company",
+   "Courier Name",
+   "Courier"
+  ],
+  "delivered": [
+   "Delivered Date"
+  ],
+  "rto_initiated": [
+   "RTO Initiated Date"
+  ],
+  "rto_delivered": [
+   "RTO Delivered Date"
+  ],
+  "ndr": [
+   "NDR Status"
+  ],
+  "cod_remittance": [
+   "COD Remitted Amount"
+  ],
+  "weight_discrepancy": [
+   "Weight Discrepancy"
+  ]
+ },
+ "never_read": [
+  "Customer Name",
+  "Customer Mobile",
+  "Customer Phone",
+  "Phone",
+  "Mobile",
+  "Address",
+  "Customer Address",
+  "Email",
+  "Customer Email",
+  "Pincode",
+  "City"
+ ],
+ "status_order": [
+  "rto",
+  "cancelled",
+  "lost",
+  "delivered",
+  "ndr",
+  "new",
+  "in_transit"
+ ],
+ "status_map": {
+  "rto": [
+   "rto",
+   "return to origin",
+   "returned to origin",
+   "rto initiated",
+   "rto in transit",
+   "rto delivered"
+  ],
+  "cancelled": [
+   "cancelled",
+   "canceled"
+  ],
+  "lost": [
+   "lost",
+   "damaged",
+   "destroyed"
+  ],
+  "delivered": [
+   "delivered"
+  ],
+  "ndr": [
+   "ndr",
+   "undelivered",
+   "delivery attempt failed",
+   "out for delivery failed"
+  ],
+  "new": [
+   "new",
+   "ready to ship",
+   "pickup scheduled",
+   "pickup generated",
+   "awb assigned",
+   "manifest generated",
+   "order placed"
+  ],
+  "in_transit": [
+   "in transit",
+   "shipped",
+   "out for delivery",
+   "out for pickup",
+   "picked up",
+   "reached destination hub",
+   "dispatched"
+  ]
+ },
+ "payment_map": {
+  "cod": [
+   "cod",
+   "cash on delivery"
+  ],
+  "prepaid": [
+   "prepaid",
+   "online",
+   "paid",
+   "upi",
+   "card"
+  ]
+ },
+ "ndr_open": [
+  "ndr",
+  "undelivered",
+  "delivery attempt failed"
+ ]
+}

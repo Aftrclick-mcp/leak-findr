@@ -1,0 +1,527 @@
+{
+ "schema": 1,
+ "source": "shopify",
+ "label": "Shopify",
+ "status": "built-by-B",
+ "notes": "Builder B, 21 Dec 2026. Labels are A (assumption, confirm live) unless seen: payment_status labels V on the dev store for Paid, Payment pending, Unfulfilled; filter labels and the live Orders list filters are NOT confirmed. Headings of the standard Shopify Orders export are A. The simplified headings are V (the reduced copy in the 20 Dec client sample).",
+ "account": {
+  "label": "Shopify store"
+ },
+ "enums": {
+  "payment_status": [
+   "Paid",
+   "Payment pending",
+   "Authorized",
+   "Partially paid",
+   "Refunded",
+   "Partially refunded",
+   "Voided",
+   "Unpaid",
+   "Expired",
+   "Pending",
+   "Failed"
+  ],
+  "fulfilment_status": [
+   "Unfulfilled",
+   "Fulfilled",
+   "Partially fulfilled",
+   "Scheduled",
+   "On hold",
+   "Returned",
+   "In progress",
+   "Request declined",
+   "Pending fulfillment",
+   "Fulfillment not required",
+   "Return in progress",
+   "Return requested",
+   "Return declined",
+   "Return failed",
+   "Restocked",
+   "Open",
+   "Closed"
+  ],
+  "payment_method": [
+   "cash_on_delivery",
+   "other"
+  ],
+  "yes_no": [
+   "yes",
+   "no"
+  ],
+  "carrier": [
+   "Delhivery",
+   "Blue Dart",
+   "Xpressbees",
+   "Ecom Express",
+   "DTDC",
+   "Shadowfax",
+   "Ekart",
+   "Amazon Shipping",
+   "India Post",
+   "Shiprocket",
+   "Other"
+  ],
+  "payment_kind": [
+   "Cash on delivery",
+   "Online payment"
+  ],
+  "app_kind": [
+   "Pixel or tracking",
+   "Checkout",
+   "Payments",
+   "Shipping",
+   "Reviews",
+   "Other"
+  ]
+ },
+ "pages": {
+  "orders": {
+   "kind": "list",
+   "window": "asked",
+   "total": {
+    "label": "Orders",
+    "required": true
+   },
+   "fields": {
+    "order": {
+     "type": "order_no"
+    },
+    "date": {
+     "type": "day"
+    },
+    "total": {
+     "type": "money"
+    },
+    "payment_status": {
+     "type": "enum",
+     "enum": "payment_status"
+    },
+    "fulfilment_status": {
+     "type": "enum",
+     "enum": "fulfilment_status"
+    },
+    "payment_method": {
+     "type": "enum",
+     "enum": "payment_method",
+     "optional": true
+    },
+    "cancelled": {
+     "type": "flag",
+     "optional": true
+    },
+    "rto_tag": {
+     "type": "enum",
+     "enum": "yes_no",
+     "optional": true
+    },
+    "carrier": {
+     "type": "enum",
+     "enum": "carrier",
+     "optional": true
+    },
+    "fulfill_by": {
+     "type": "day",
+     "optional": true
+    }
+   },
+   "feeds": [
+    "n_cod_split",
+    "n_not_shipped_late",
+    "n_carrier_found",
+    "n_rto_by_payment",
+    "n_meta_vs_orders"
+   ],
+   "note": "A: Shopify's own count at the foot of the Orders list is `of` (L148)."
+  },
+  "products": {
+   "kind": "figures",
+   "window": "none",
+   "figures": {
+    "product_count": {
+     "type": "count",
+     "second_read": {
+      "kind": "owner"
+     }
+    }
+   },
+   "feeds": [
+    "n_catalog"
+   ]
+  },
+  "payment_filters": {
+   "kind": "figures",
+   "window": "asked",
+   "figures": {
+    "filter_cod_count": {
+     "type": "count",
+     "second_read": {
+      "kind": "file_figure",
+      "figure": "file_cod_orders"
+     }
+    },
+    "filter_prepaid_count": {
+     "type": "count",
+     "second_read": {
+      "kind": "file_figure",
+      "figure": "file_prepaid_orders"
+     }
+    },
+    "filter_partly_paid_count": {
+     "type": "count",
+     "second_read": {
+      "kind": "file_figure",
+      "figure": "file_partly_paid_orders"
+     }
+    }
+   },
+   "feeds": [
+    "n_cod_split"
+   ],
+   "note": "A: the count each Orders payment filter shows. The second read is the same count taken from the Orders export; until that export is read through the engine the count is seen once on screen and never opens a finding."
+  },
+  "store_settings": {
+   "kind": "figures",
+   "window": "none",
+   "figures": {
+    "cod_enabled": {
+     "type": "flag",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "cod_fee": {
+     "type": "money",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "shop_capi_on": {
+     "type": "flag",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "shop_pixel_on": {
+     "type": "flag",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    }
+   },
+   "note": "Cash on delivery setting and fee, and the store's own Meta settings. Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "store_counts": {
+   "kind": "figures",
+   "window": "asked",
+   "figures": {
+    "abandoned_checkouts": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "repeat_buyers": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "cancelled_orders": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "sessions_total": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "sessions_added_to_cart": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "sessions_reached_checkout": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "sessions_completed": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "dispatch_days_average": {
+     "type": "num2",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "dispatch_days_slowest": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "customer_count": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "refunded_orders": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "orders_waiting_to_ship": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "partly_paid_cod_count": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "partly_paid_prepaid_count": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    }
+   },
+   "note": "Abandoned checkouts, repeat buyers and the Shopify conversion breakdown (counts only). Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "orders_by_state": {
+   "kind": "list",
+   "window": "asked",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "state": {
+     "type": "id"
+    },
+    "orders": {
+     "type": "count"
+    }
+   },
+   "note": "Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "installed_apps": {
+   "kind": "list",
+   "window": "none",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "app": {
+     "type": "id"
+    },
+    "kind": {
+     "type": "enum",
+     "enum": "app_kind"
+    }
+   },
+   "note": "Installed apps by name and kind (checkout, tracking, payments). Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  }
+ },
+ "filters": {
+  "cod_filter": {
+   "label": "Cash on Delivery (COD)",
+   "page": "payment_filters",
+   "maps_to": "cod"
+  },
+  "prepaid_filter": {
+   "label": "Paid",
+   "page": "payment_filters",
+   "maps_to": "prepaid"
+  },
+  "partly_paid_filter": {
+   "label": "Partially paid",
+   "page": "payment_filters",
+   "maps_to": "partly_paid"
+  }
+ },
+ "cod": {
+  "counts_as_cod": [
+   "Cash on delivery"
+  ],
+  "partly_paid_counts": null,
+  "note": "partly_paid_counts null = not confirmed. Only the host prompt sets it (spec 3.3). A yes gives a lower bound."
+ },
+ "file": {
+  "kind": "shopify_orders_export",
+  "figures": {
+   "file_cod_orders": {
+    "type": "count"
+   },
+   "file_prepaid_orders": {
+    "type": "count"
+   },
+   "file_partly_paid_orders": {
+    "type": "count"
+   }
+  },
+  "columns": {
+   "order": [
+    "Name",
+    "order_id"
+   ],
+   "financial": [
+    "Financial Status",
+    "financial"
+   ],
+   "fulfillment": [
+    "Fulfillment Status",
+    "fulfillment"
+   ],
+   "created": [
+    "Created at",
+    "created"
+   ],
+   "total": [
+    "Total",
+    "total"
+   ],
+   "refunded": [
+    "Refunded Amount",
+    "refunded"
+   ],
+   "payment": [
+    "Payment Method",
+    "Payment Gateway",
+    "payment"
+   ],
+   "cancelled": [
+    "Cancelled at",
+    "cancelled"
+   ],
+   "test": [
+    "test"
+   ],
+   "tags": [
+    "Tags"
+   ],
+   "shipping_method": [
+    "Shipping Method",
+    "carrier"
+   ]
+  },
+  "detect": {
+   "all": [
+    "order",
+    "created",
+    "total",
+    "financial"
+   ],
+   "any": [
+    "fulfillment",
+    "shipping_method",
+    "payment"
+   ],
+   "or_heading": [
+    "Lineitem name",
+    "Subtotal"
+   ]
+  },
+  "payment_map": {
+   "Cash on delivery": [
+    "cash on delivery",
+    "cod",
+    "cash"
+   ],
+   "Online payment": [
+    "razorpay",
+    "paytm",
+    "phonepe",
+    "payu",
+    "cashfree",
+    "stripe",
+    "paypal",
+    "gokwik",
+    "juspay",
+    "ccavenue",
+    "billdesk",
+    "simpl",
+    "upi",
+    "card",
+    "credit card",
+    "debit card",
+    "net banking",
+    "netbanking",
+    "wallet",
+    "prepaid",
+    "online",
+    "amazon pay",
+    "shopify payments"
+   ]
+  },
+  "known_unknown": [
+   "unknown"
+  ],
+  "carrier_map": {
+   "Delhivery": [
+    "delhivery"
+   ],
+   "Blue Dart": [
+    "blue dart",
+    "bluedart"
+   ],
+   "Xpressbees": [
+    "xpressbees",
+    "express bees"
+   ],
+   "Ecom Express": [
+    "ecom express",
+    "ecomexpress"
+   ],
+   "DTDC": [
+    "dtdc"
+   ],
+   "Shadowfax": [
+    "shadowfax"
+   ],
+   "Ekart": [
+    "ekart"
+   ],
+   "Amazon Shipping": [
+    "amazon shipping"
+   ],
+   "India Post": [
+    "india post",
+    "speed post"
+   ],
+   "Shiprocket": [
+    "shiprocket"
+   ]
+  },
+  "rto_tags": [
+   "rto",
+   "return to origin",
+   "returned",
+   "return"
+  ],
+  "cancelled_false": [
+   "false",
+   "0",
+   "no",
+   "null",
+   "nan"
+  ]
+ },
+ "headline": {
+  "list": "orders"
+ }
+}

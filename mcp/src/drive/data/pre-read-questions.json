@@ -1,0 +1,135 @@
+{
+ "schema": 1,
+ "notes": "one short question for a tool, asked just BEFORE that tool is read, in the owner's words. This file is the whole list: adding a tool (GoKwik, Shopflo, WATI or WhatsApp, Unicommerce) later is one entry here (key = the source's journey key, a question, pick one or pick any, the choices and what each does), not new code. Those tools are NOT added in this version. Actions: read (read it), read_framed (read it, and say in the report it is as the owner described, for example a paused or old account), skip (the owner does not use it: left out, said plainly, not a failure), note (not read in this version; one sentence in What we saw, not a failure, no card), stop (this version cannot go on without it).",
+ "ask": {
+  "head": "Before reading {name}, ask the owner this, in these words, and wait for the answer. Never answer it for them.",
+  "question": "{question}",
+  "pick_one": "Pick one: {list}.",
+  "pick_any": "Pick any that apply: {list}.",
+  "after": "When they have answered, call leak_findr_steps again with the same source, answer (the ids of what they picked: {ids}) and answer_code {code}.",
+  "wrong": "That answer was not accepted: send the ids of the owner's choices, from this list, with the answer_code from the question. Ask the question again if you are not sure what they said."
+ },
+ "tools": {
+  "courier": {
+   "name": "Shipping",
+   "question": "Do you ship with Shiprocket, or another partner?",
+   "pick": "any",
+   "choices": [
+    {
+     "id": "shiprocket",
+     "label": "Shiprocket",
+     "action": "read"
+    },
+    {
+     "id": "other",
+     "label": "Another partner",
+     "action": "note",
+     "note": "You ship with another partner; we read only Shiprocket in this version."
+    },
+    {
+     "id": "none",
+     "label": "I do not use a shipping tool",
+     "action": "skip",
+     "note": "You said you do not use a shipping tool, so shipping was not read."
+    }
+   ]
+  },
+  "meta_ads": {
+   "name": "Meta Ads",
+   "question": "Do you run Meta ads, and should we read your Meta Ads Manager?",
+   "pick": "one",
+   "choices": [
+    {
+     "id": "yes",
+     "label": "Yes, read it",
+     "action": "read"
+    },
+    {
+     "id": "no",
+     "label": "No, leave it out",
+     "action": "skip",
+     "note": "You said you do not use Meta Ads, so it was not read."
+    }
+   ]
+  },
+  "meta_events": {
+   "name": "Meta Events Manager",
+   "question": "Do you use Meta's pixel or Conversions API, and should we read your Events Manager?",
+   "pick": "one",
+   "choices": [
+    {
+     "id": "yes",
+     "label": "Yes, read it",
+     "action": "read"
+    },
+    {
+     "id": "no",
+     "label": "No, leave it out",
+     "action": "skip",
+     "note": "You said you do not use Meta's pixel or Events Manager, so it was not read."
+    }
+   ]
+  },
+  "google_ads": {
+   "name": "Google Ads",
+   "question": "Are you running Google Ads now, or is it paused or old?",
+   "pick": "one",
+   "choices": [
+    {
+     "id": "running",
+     "label": "Running now",
+     "action": "read"
+    },
+    {
+     "id": "paused",
+     "label": "Paused or old",
+     "action": "read_framed",
+     "frame": "paused",
+     "note": "You told us this Google Ads account is paused or old, so what we saw there is background, not a live problem."
+    },
+    {
+     "id": "no",
+     "label": "I do not use Google Ads",
+     "action": "skip",
+     "note": "You said you do not use Google Ads, so it was not read."
+    }
+   ]
+  },
+  "google_analytics": {
+   "name": "Google Analytics",
+   "question": "Do you use Google Analytics, and should we read it?",
+   "pick": "one",
+   "choices": [
+    {
+     "id": "yes",
+     "label": "Yes, read it",
+     "action": "read"
+    },
+    {
+     "id": "no",
+     "label": "No, leave it out",
+     "action": "skip",
+     "note": "You said you do not use Google Analytics, so it was not read."
+    }
+   ]
+  },
+  "tag_manager": {
+   "name": "Google Tag Manager",
+   "question": "Do you use Google Tag Manager, and should we read it?",
+   "pick": "one",
+   "choices": [
+    {
+     "id": "yes",
+     "label": "Yes, read it",
+     "action": "read"
+    },
+    {
+     "id": "no",
+     "label": "No, leave it out",
+     "action": "skip",
+     "note": "You said you do not use Google Tag Manager, so it was not read."
+    }
+   ]
+  }
+ }
+}

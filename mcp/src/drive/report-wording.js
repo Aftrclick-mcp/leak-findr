@@ -1,0 +1,48 @@
+// The report page's own words (the layout approved 21 Dec 2026). PROPOSED wording, short, owner's words, no fix steps, no client brand names.
+// Kept in code, not in a data file, so the packaged build prints the same page. Findings, "What we saw" lines and export lines come from the data layer, not from here.
+export const RW = {
+  title: 'Your Leak Findr report',
+  with: 'audit for',
+  kicker: 'Your report',
+  cta: 'Get aftrclick to fix this',
+  cta_all: 'Get aftrclick to fix all of these',
+  cta_all_head: 'Want all of this fixed?',
+  cta_all_lead: 'aftrclick fixes the connections in this report and checks them again.',
+  email: 'hello@aftrclick.com',
+  or_email: 'or email hello@aftrclick.com',
+  reasons_one: '1 reason behind it',
+  reasons: '{n} reasons behind it',
+  found_one: 'What we found',
+  found_many: 'What we found',
+  cards_hint: 'Each card: what is wrong, in one line. Open "How we know" for the evidence.',
+  how: 'How we know',
+  reason_for: 'Reason for: {title}',
+  finding: 'FINDING {n}',
+  where: 'Where:',
+  how_checked: 'How checked:',
+  saw_head: 'What we saw',
+  saw_hint: 'What each tool showed us, read-only. Nothing was changed in any account.',
+  saw_unconfirmed: 'not confirmed as your account',
+  not_read_head: 'Not read yet',
+  not_read_hint: 'These were not read. Each line says the export that would read it: make it, then give the file to your AI tool.',
+  more_checks: 'More checks',
+  cod_answer_chat: 'Cash on delivery: answered in chat, not verified by Leak Findr.',
+  cod_answer_host: 'Cash on delivery: answered by you in the question box, not verified by Leak Findr.',
+  nothing_found: 'We read what is shown below. Nothing was found broken between the tools we could read.',
+  none_headline: 'Here is what we could read.',
+  partial_report: 'Some tools were not read. What each one showed is below, and the exact export for each one that was not read.',
+  limit_note: 'This audit shows what changed and where. It does not prove which change cost the orders.',
+  held_shipping: 'Shipping: not checked, held for your privacy word.',
+  export_generic: 'Make the export from this tool for the same dates, then give the file to your AI tool.',
+  export_walk: 'The store walk was not done. Your own phone screenshots of each step (home, product, cart, checkout to the payment step) also work.',
+  footer: 'How this was made. Everything here was read from a file you gave or from the page on screen, read-only. Nothing was changed in any account. Personal details of customers were not read. Figures are counts and amounts only.',
+  returns_courier: 'Parcels came back: {hi} sent back {hr} of its parcels, {lo} {lr}. The cash on delivery and prepaid counts were not read.',
+  returns_state: 'Parcels came back: {r} of the parcels read were returned. The cash on delivery and prepaid counts were not read.',
+  returns_read: 'Your shipping returns were read. The cash on delivery and prepaid counts were not read, so no rate is shown.',
+  findings_unavailable: 'The reasons behind this could not be built for this report, so none are listed. What each tool showed is below.',
+  privacy_foot: "This audit ran completely on your computer. We don't hold your data. To delete what Leak Findr kept, ask your AI app.",
+  copy: 'Copy my list'
+};
+
+export const SOURCE_LABEL = { shopify: 'Shopify', shipping: 'Shiprocket', meta_ads: 'Meta Ads', meta_events: 'Meta pixel and events', google_ads: 'Google Ads', google_analytics: 'Google Analytics', tag_manager: 'Tag Manager', search_console: 'Search Console', store_walk: 'Store walk' };
+export const SOURCE_ORDER = ['store_walk', 'shopify', 'shipping', 'meta_ads', 'meta_events', 'google_ads', 'google_analytics', 'tag_manager', 'search_console'];

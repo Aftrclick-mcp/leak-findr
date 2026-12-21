@@ -1,0 +1,6 @@
+{
+ "proposed": true,
+ "id": "n_catalog",
+ "fired": "Your Meta catalogue does not match the products in your shop.",
+ "note": "PROPOSED wording (H2(e)): hers to approve. Not served while checks-flags.json has served:false."
+}

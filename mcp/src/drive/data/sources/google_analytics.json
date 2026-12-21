@@ -1,0 +1,282 @@
+{
+ "schema": 1,
+ "source": "google_analytics",
+ "label": "Google Analytics",
+ "status": "built-by-A, extended-by-C",
+ "notes": "Reference data file, written by Builder A on the engine. Builder C may extend it within the frozen page ids. Labels are A until read live.",
+ "account": {
+  "label": "Analytics property"
+ },
+ "enums": {
+  "event": [
+   "purchase",
+   "add_to_cart",
+   "begin_checkout",
+   "view_item",
+   "view_item_list",
+   "add_payment_info",
+   "add_shipping_info",
+   "page_view",
+   "first_visit",
+   "session_start",
+   "user_engagement",
+   "scroll",
+   "click",
+   "other"
+  ],
+  "channel": [
+   "Direct",
+   "Organic Search",
+   "Paid Search",
+   "Paid Social",
+   "Organic Social",
+   "Email",
+   "Referral",
+   "Cross-network",
+   "Display",
+   "Unassigned",
+   "Other"
+  ],
+  "device": [
+   "Mobile",
+   "Desktop",
+   "Tablet"
+  ],
+  "ifilter": [
+   "Active",
+   "Testing",
+   "Inactive",
+   "Not set up"
+  ]
+ },
+ "pages": {
+  "purchases_by_day": {
+   "kind": "list",
+   "window": "asked",
+   "total": {
+    "label": "Total purchases",
+    "required": false
+   },
+   "fields": {
+    "date": {
+     "type": "day"
+    },
+    "purchases": {
+     "type": "count"
+    }
+   },
+   "sum_equals": {
+    "field": "purchases",
+    "figure": "purchases"
+   },
+   "feeds": [
+    "google_purchase_unseen",
+    "purchase_tracking_collapse"
+   ]
+  },
+  "key_events": {
+   "kind": "list",
+   "window": "none",
+   "total": {
+    "label": "Key events listed",
+    "required": false
+   },
+   "fields": {
+    "event": {
+     "type": "enum",
+     "enum": "event"
+    },
+    "key_event": {
+     "type": "flag"
+    }
+   },
+   "feeds": [
+    "n_purchase_key_event"
+   ]
+  },
+  "ads_links": {
+   "kind": "figures",
+   "window": "none",
+   "figures": {
+    "linked": {
+     "type": "flag",
+     "second_read": {
+      "kind": "owner"
+     }
+    },
+    "purchase_key_event": {
+     "type": "flag",
+     "second_read": {
+      "kind": "owner"
+     }
+    },
+    "search_console_linked": {
+     "type": "flag",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "merchant_linked": {
+     "type": "flag",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    }
+   },
+   "feeds": [
+    "n_ga4_link",
+    "n_purchase_key_event"
+   ]
+  },
+  "purchases_by_channel": {
+   "kind": "list",
+   "window": "asked",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "channel": {
+     "type": "enum",
+     "enum": "channel"
+    },
+    "sessions": {
+     "type": "count"
+    },
+    "purchases": {
+     "type": "count",
+     "optional": true
+    },
+    "revenue": {
+     "type": "money",
+     "optional": true
+    }
+   },
+   "note": "Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "by_device": {
+   "kind": "list",
+   "window": "asked",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "device": {
+     "type": "enum",
+     "enum": "device"
+    },
+    "sessions": {
+     "type": "count"
+    },
+    "purchases": {
+     "type": "count",
+     "optional": true
+    },
+    "revenue": {
+     "type": "money",
+     "optional": true
+    }
+   },
+   "note": "Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "landing_pages": {
+   "kind": "list",
+   "window": "asked",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "page": {
+     "type": "id"
+    },
+    "sessions": {
+     "type": "count"
+    },
+    "purchases": {
+     "type": "count",
+     "optional": true
+    }
+   },
+   "note": "Landing page names as Analytics shows them, letters and digits only. Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "funnel": {
+   "kind": "figures",
+   "window": "asked",
+   "figures": {
+    "funnel_sessions": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "funnel_view_item": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "funnel_add_to_cart": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "funnel_begin_checkout": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "funnel_purchase": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    }
+   },
+   "note": "Checkout funnel counts. Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "stream": {
+   "kind": "figures",
+   "window": "none",
+   "figures": {
+    "enhanced_measurement_on": {
+     "type": "flag",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "google_signals_on": {
+     "type": "flag",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "internal_traffic_filter": {
+     "type": "enum",
+     "second_read": {
+      "kind": "seen_once"
+     },
+     "enum": "ifilter"
+    }
+   },
+   "note": "Data stream settings. Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  }
+ },
+ "file": {
+  "kind": "ga4_events_export",
+  "figures": {
+   "purchases": {
+    "type": "count"
+   },
+   "purchase_revenue": {
+    "type": "money"
+   }
+  }
+ },
+ "headline": {
+  "figure": "purchases"
+ }
+}

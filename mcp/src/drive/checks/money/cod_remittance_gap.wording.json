@@ -1,0 +1,6 @@
+{
+ "proposed": true,
+ "id": "n_cod_remittance_gap",
+ "note": "PROPOSED wording, hers to approve (H2(e)). Not served while data/checks-flags.json has served:false.",
+ "fired": "Your courier is holding cash it collected for you."
+}

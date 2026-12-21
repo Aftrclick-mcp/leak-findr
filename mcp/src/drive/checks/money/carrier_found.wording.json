@@ -1,0 +1,6 @@
+{
+ "proposed": true,
+ "id": "n_carrier_found",
+ "note": "PROPOSED wording, hers to approve (H2(e)). Not served while data/checks-flags.json has served:false.",
+ "fired": "We could not tell who ships your orders."
+}

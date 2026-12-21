@@ -1,0 +1,127 @@
+{
+ "schema": 1,
+ "source": "store_walk",
+ "label": "Store walk",
+ "status": "built-step-2",
+ "notes": "The AI walks the owner's own store in the owner's Chrome like a buyer: home, a collection, a product, add to cart, cart, checkout, and STOPS at the payment step. Phone size and desktop size. Nothing is bought and nothing personal is typed. Text values come from closed lists; tracking IDs are kept as the kind plus the last four characters (a full pixel or Ads ID is a long run of digits and is refused anywhere); GA4 and Tag Manager IDs may be kept whole. Every page window is none. A walk that stops early is kept: send the rows seen, with the failing step marked.",
+ "account": {
+  "label": "Store"
+ },
+ "pages": {
+  "steps": {
+   "kind": "list",
+   "window": "none",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "step_device": { "type": "enum", "enum": "step_device" },
+    "outcome": { "type": "enum", "enum": "outcome" },
+    "load_seconds": { "type": "num2", "optional": true },
+    "price_shown": { "type": "money", "optional": true },
+    "shipping_cost": { "type": "money", "optional": true },
+    "stock": { "type": "enum", "enum": "stock", "optional": true },
+    "reviews_shown": { "type": "flag", "optional": true },
+    "trust_signals": { "type": "count", "optional": true },
+    "cod_offered": { "type": "flag", "optional": true },
+    "prepaid_offered": { "type": "flag", "optional": true },
+    "cod_fee": { "type": "money", "optional": true },
+    "advance_amount": { "type": "money", "optional": true },
+    "broken_links": { "type": "count", "optional": true },
+    "refund_policy_link": { "type": "flag", "optional": true },
+    "shipping_policy_link": { "type": "flag", "optional": true },
+    "visible_errors": { "type": "count", "optional": true },
+    "add_to_cart_visible": { "type": "flag", "optional": true },
+    "checkout_button_visible": { "type": "flag", "optional": true }
+   },
+   "note": "One row per step and size, for example product_phone. price_shown is the price the page shows for the item, so product, cart and checkout can be compared; shipping_cost is the shipping amount the page shows (0 if it says free); cod_fee and advance_amount (for example Pay 100 now) are the amounts the checkout shows. Leave a field out when the page does not show it. A step that failed has its outcome and nothing else. Step 2 build (21 Dec). To confirm on a live run."
+  },
+  "tracking_ids": {
+   "kind": "list",
+   "window": "none",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "id_tail": { "type": "id" },
+    "kind": { "type": "enum", "enum": "id_kind" },
+    "id_value": { "type": "id", "optional": true },
+    "seen_on_phone": { "type": "flag", "optional": true },
+    "seen_on_desktop": { "type": "flag", "optional": true }
+   },
+   "note": "The tracking IDs the store's pages load, read from the page by the AI (page scripts or network requests), IDs only. id_tail is the last four characters of the ID (unique on every row). id_value is the whole ID only for GA4 and Tag Manager, never for a Meta pixel or a Google Ads ID (a run of 10 or more digits is refused). Step 2 build (21 Dec)."
+  },
+  "events": {
+   "kind": "list",
+   "window": "none",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "event": { "type": "enum", "enum": "event_name" },
+    "meta_phone": { "type": "count", "optional": true },
+    "meta_desktop": { "type": "count", "optional": true },
+    "ga4_phone": { "type": "count", "optional": true },
+    "ga4_desktop": { "type": "count", "optional": true },
+    "ads_phone": { "type": "count", "optional": true },
+    "ads_desktop": { "type": "count", "optional": true }
+   },
+   "note": "One row per event name. Each number is how many times that event was sent to that tool during the step where it belongs (0 = not seen, 2 = twice). Meta names map to these: ViewContent = view_item, AddToCart = add_to_cart, InitiateCheckout = begin_checkout, AddPaymentInfo = add_payment_info, PageView = page_view. Event names only, never a value or a parameter. Step 2 build (21 Dec)."
+  },
+  "store": {
+   "kind": "figures",
+   "window": "none",
+   "figures": {
+    "platform": { "type": "enum", "enum": "platform", "second_read": { "kind": "seen_once" } },
+    "payment_step_reached": { "type": "flag", "second_read": { "kind": "seen_once" } },
+    "logo_found": { "type": "flag", "second_read": { "kind": "seen_once" } },
+    "store_domain": {
+      "type": "domain",
+      "second_read": {
+        "kind": "seen_once"
+      }
+    },
+    "logo_host": { "type": "domain", "second_read": { "kind": "seen_once" } },
+    "refund_policy_present": { "type": "flag", "second_read": { "kind": "seen_once" } },
+    "shipping_policy_present": { "type": "flag", "second_read": { "kind": "seen_once" } },
+    "reviews_on_product": { "type": "flag", "second_read": { "kind": "seen_once" } },
+    "currency": { "type": "enum", "enum": "currency", "second_read": { "kind": "seen_once" } },
+    "phone_view": { "type": "enum", "enum": "phone_view", "second_read": { "kind": "seen_once" } },
+    "phone_width": { "type": "count", "second_read": { "kind": "seen_once" } }
+   },
+   "note": "Facts about the whole store. store_domain is the address you walked, as a plain domain (for example yourstore.com, no https, no path); the owner is asked whether it is their store. logo_host is the address the logo image is served from (the full address cannot be kept: the data file has no URL type). Step 2 build (21 Dec)."
+  }
+ },
+ "headline": {
+  "list": "steps"
+ },
+ "enums": {
+  "step_device": [
+   "home_phone", "home_desktop", "collection_phone", "collection_desktop", "product_phone", "product_desktop", "cart_phone", "cart_desktop", "checkout_phone", "checkout_desktop"
+  ],
+  "outcome": [
+   "ok", "link_broken", "page_error", "out_of_stock", "blocked", "not_reached", "asks_phone", "asks_contact"
+  ],
+  "stock": [
+   "in_stock", "out_of_stock", "not_shown"
+  ],
+  "id_kind": [
+   "GA4 measurement", "Google Ads", "Meta pixel", "Google Tag Manager", "Other"
+  ],
+  "event_name": [
+   "page_view", "view_item_list", "view_item", "add_to_cart", "view_cart", "begin_checkout", "add_payment_info", "Other"
+  ],
+  "platform": [
+   "Shopify", "Other"
+  ],
+  "currency": [
+   "INR", "USD", "Other"
+  ],
+  "phone_view": [
+   "emulated_phone", "resized_window", "not_phone"
+  ]
+ }
+}

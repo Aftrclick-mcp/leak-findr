@@ -1,0 +1,6 @@
+{
+ "proposed": true,
+ "_note": "PROPOSED, not served and not in the package files list. Fuller per-source sentences for the report page; needs approval before code reads it. The report page today uses only the source label and the existing 'not checked' shape, plus the reason code.",
+ "read": "{name}: read.",
+ "not_checked": "{name}: not checked. {reason}"
+}

@@ -39,7 +39,7 @@ function scrubDeep(v, key = '') {
   return v;
 }
 // Only the fields the checks use are kept (allowlist), so no name, email, phone or address can be kept in memory.
-const SHOPIFY_FIELDS = ['order_id', 'alt_id', 'created', 'test', 'cancelled', 'financial', 'fulfillment', 'payment', 'total', 'refunded'];
+const SHOPIFY_FIELDS = ['order_id', 'alt_id', 'created', 'test', 'cancelled', 'financial', 'fulfillment', 'payment', 'total', 'refunded', 'src', 'carrier', 'rto_tag', 'fulfill_by'];
 const PARCEL_FIELDS = ['order_id', 'alt_id', 'status', 'payment', 'amount', 'created', 'courier', 'action', 'rto_initiated', 'rto_delivered', 'delivered'];
 const pickFields = (row, fields) => Object.fromEntries(fields.filter(f => row[f] !== undefined).map(f => [f, row[f]]));
 
@@ -107,17 +107,20 @@ export function fixtureFor(env) {
 }
 
 const BAD = (what, code, arg = 'courier_file_path') => new Refused(`MCP error -32602: Input validation error: Invalid arguments for tool leak_findr_read_store: ${arg} ${what}`, code);
-export const dropDir = env => { if (!env.HOME) throw BAD('cannot be used because this server was started without a HOME setting', 'not_found'); return path.join(env.HOME, '.leak-findr', 'drop'); };
+// On Windows the home folder is USERPROFILE. Windows has no unix owner or mode bits, so those two checks are skipped there; the link, plain-file, size and folder checks stay (README: Windows built, not yet tested).
+const WIN = process.platform === 'win32';
+export const homeDir = env => env.HOME || (WIN ? env.USERPROFILE : null) || null;
+export const dropDir = env => { const h = homeDir(env); if (!h) throw BAD('cannot be used because this server was started without a HOME setting', 'not_found'); return path.join(h, '.leak-findr', 'drop'); };
 // A file argument is a bare file name that exists inside ~/.leak-findr/drop/ (nothing is created automatically). No separator, "..", absolute path or symlink escape.
 // Test seam only: a hook that runs after the folder checks and before the file is opened (a test swaps the file or folder here, as a hostile process could).
 export const __drop = { afterCheck: null, afterStat: null, afterRead: null };
 const OWNER = typeof process.getuid === 'function' ? process.getuid() : null;
-const realOwnedDir = d => { let st = null; try { st = fs.lstatSync(d); } catch { return null; } return !st.isSymbolicLink() && st.isDirectory() && (OWNER === null || st.uid === OWNER) && !(st.mode & 0o022) ? st : null; };
-function openDrop(name, env, arg) {
+const realOwnedDir = d => { let st = null; try { st = fs.lstatSync(d); } catch { return null; } return !st.isSymbolicLink() && st.isDirectory() && (OWNER === null || st.uid === OWNER) && (WIN || !(st.mode & 0o022)) ? st : null; };
+export function openDrop(name, env, arg, opt = {}) {
   if (typeof name !== 'string' || !name || name.length > 255) throw BAD('is not a file name', 'refused_name', arg);
   if (/[\\/\0]/.test(name) || name === '.' || name.includes('..') || path.isAbsolute(name)) throw BAD('must be a bare file name inside the Leak Findr drop folder', 'refused_name', arg);
-  if (!/\.(csv|txt)$/i.test(name)) throw BAD('must be a .csv or .txt file', 'refused_name', arg);
-  const dir = dropDir(env), parent = path.dirname(dir), file = path.join(dir, name);
+  if (!(opt.allow || /\.(csv|txt)$/i).test(name)) throw BAD(opt.allow ? 'is not a file type Leak Findr reads' : 'must be a .csv or .txt file', 'refused_name', arg);
+  const dir = opt.dir || dropDir(env), parent = path.dirname(dir), file = path.join(dir, name);
   // nothing outside the real drop folder is read: both folders must be real folders of this user that no one else can write to (a link is refused, not followed)
   const p0 = realOwnedDir(parent), d0 = realOwnedDir(dir);
   if (!p0 || !d0) { let there = true; try { fs.lstatSync(dir); } catch { there = false; } throw there ? BAD('is not inside a real Leak Findr drop folder', 'not_plain', arg) : BAD('was not found in the Leak Findr drop folder', 'not_found', arg); }
@@ -154,9 +157,9 @@ export function prepareDrop(env) {
     let created = false;
     for (const d of [path.dirname(dir), dir]) {
       let st = null; try { st = fs.lstatSync(d); } catch { st = null; }
-      if (st) { if (st.isSymbolicLink() || !st.isDirectory() || (OWNER !== null && st.uid !== OWNER) || (st.mode & 0o022)) return { state: 'unavailable', path: dir }; continue; }   // a folder the owner made is left as it is, unless someone else could write to it
+      if (st) { if (st.isSymbolicLink() || !st.isDirectory() || (OWNER !== null && st.uid !== OWNER) || (!WIN && (st.mode & 0o022))) return { state: 'unavailable', path: dir }; continue; }   // a folder the owner made is left as it is, unless someone else could write to it
       fs.mkdirSync(d, { mode: 0o700 });                                   // made 0700 from the start (the umask can only tighten it)
-      const made = fs.lstatSync(d); if (made.isSymbolicLink() || !made.isDirectory() || (made.mode & 0o077) || (OWNER !== null && made.uid !== OWNER)) return { state: 'unavailable', path: dir };
+      const made = fs.lstatSync(d); if (made.isSymbolicLink() || !made.isDirectory() || (!WIN && (made.mode & 0o077)) || (OWNER !== null && made.uid !== OWNER)) return { state: 'unavailable', path: dir };
       if (d === dir) created = true;
     }
     return { state: created ? 'created' : 'ready', path: dir };
@@ -174,9 +177,9 @@ function metaOf(text, name, size) {
   return { metaFile: { spend: n(m.summary.spend), purchases: n(m.summary.purchases), value: n(m.summary.value), window: { from: day(m.window.from), to: day(m.window.to) } }, file: { name, bytes: size } };
 }
 // meta_file_path: the Meta Ads Manager export route (offered in tools.json).
-export function metaFromFile(name, env) { const { text, size } = openDrop(name, env, 'meta_file_path'); return metaOf(text, name, size); }
-export function courierFromFile(name, env) {
-  const { text, size } = openDrop(name, env, 'courier_file_path');
+export function metaFromFile(name, env, opt = {}) { const { text, size } = openDrop(name, env, 'meta_file_path', opt); return metaOf(text, name, size); }
+export function courierFromFile(name, env, opt = {}) {
+  const { text, size } = openDrop(name, env, 'courier_file_path', opt);
   // An Ads Manager export given as the shipping file is read as Meta's file (her answer 13). With META_BY_FILE off it falls through and is refused as not a shipping file.
   if (META_BY_FILE && /amount spent/i.test(text.slice(0, 4000).split('\n')[0] || '')) return metaOf(text, name, size);
   const parsed = parseCsv(text);
@@ -211,7 +214,7 @@ export async function readSource(st, id, fx, opts) {
   const key = auditKey(opts.env || {});
   if (id === 'courier' && opts.courierFile) {
     try {
-      const v = courierFromFile(opts.courierFile, opts.env || {});
+      const v = courierFromFile(opts.courierFile, opts.env || {}, { dir: opts.dir });
       if (v.metaFile) {     // the file is Meta's: it fills Meta Ads, and the shipping file stays "not given"
         clearSource(st, 'meta_ads'); st.data.metaAds = { purchases: v.metaFile.purchases, value: v.metaFile.value, spend: v.metaFile.spend };
         st.sources.meta_ads = { state: 'read', file: v.file.bytes, forStore: st.liveStore ?? null, window: v.metaFile.window }; delete st.sources.courier;
@@ -229,7 +232,7 @@ export async function readSource(st, id, fx, opts) {
   }
   if (META_BY_FILE && id === 'meta_ads' && opts.metaFile) {
     let v;
-    try { v = metaFromFile(opts.metaFile, opts.env || {}); }     // a refusal propagates as an error text, like the courier file
+    try { v = metaFromFile(opts.metaFile, opts.env || {}, { dir: opts.dir }); }     // a refusal propagates as an error text, like the courier file
     catch (e) { if (!(e instanceof Refused)) throw e; st.sources.meta_ads = { state: 'none', fileReason: e.code || 'not_a_known_export' }; if (e.code === 'not_a_known_export') return { ok: false }; throw e; }
     st.data.metaAds = { purchases: v.metaFile.purchases, value: v.metaFile.value, spend: v.metaFile.spend };
     st.sources.meta_ads = { state: 'read', file: v.file.bytes, forStore: st.liveStore ?? null, window: v.metaFile.window };
@@ -267,14 +270,22 @@ export function setStore(st, fx) {
 }
 
 // A live read that arrived through the local connection (already cut down to allowed fields inside Chrome). Order numbers are scrambled like any other read.
-export async function applyLive(st, id, b, env) {
+export async function applyLive(st, id, b, env, opt = {}) {
+  if (opt.keep && (!b || b.failed) && st.sources[id]?.state === 'read') return false;      // L86: a failed or refused re-read never wipes an earlier read
+  // L86: the new rows are made first (the only await); the old rows are replaced after it with no await in between, so a reader never sees the source empty
+  const scrambled = (b && !b.failed && id === 'shopify') ? await scrambleRows(b.rows.map(r => pickFields(r, SHOPIFY_FIELDS)), auditKey(env || {})) : null;
+  // F2 (T-21): everything derived from the new rows is made before anything held is touched, so a read that fails half-way leaves the old read exactly as it was.
+  let acct = null;
+  if (b && !b.failed && id === 'shopify') {
+    const rest = b.rows.map(r => ({ id: r.alt_id || r.order_id, created_at: r.created + 'T06:30:00Z', test: r.test, cancelled_at: r.cancelled ? r.created + 'T06:30:00Z' : null,
+      payment_gateway_names: [r.payment === 'cod' ? 'Cash on Delivery (COD)' : r.payment === 'unknown' ? 'Not checked' : 'Online'], financial_status: r.financial, total_price: String(r.total), current_total_price: String(Math.max(0, r.total - r.refunded)) }));
+    acct = summarizeShopify(rest, { source: 'Shopify admin', paymentUnknown: b.rows.some(r => r.payment === 'unknown') });
+  }
   clearSource(st, id);
   if (!b || b.failed) { st.sources[id] = { state: 'none', reason: b?.failed || 'other' }; return false; }
   if (id === 'shopify') {
-    st.data.shopifyRows = await scrambleRows(b.rows.map(r => pickFields(r, SHOPIFY_FIELDS)), auditKey(env || {})); // the account summary the checks read (counts, COD, cancelled) is made from the same rows; the page gives no visit sources, so journeyKnown is 0 and no source check can fire
-    const rest = b.rows.map(r => ({ id: r.alt_id || r.order_id, created_at: r.created + 'T06:30:00Z', test: r.test, cancelled_at: r.cancelled ? r.created + 'T06:30:00Z' : null,
-      payment_gateway_names: [r.payment === 'cod' ? 'Cash on Delivery (COD)' : 'Online'], financial_status: r.financial, total_price: String(r.total), current_total_price: String(Math.max(0, r.total - r.refunded)) }));
-    st.data.shopifyAcct = summarizeShopify(rest, { source: 'Shopify admin' }); st.data.ga4 = null;
+    st.data.shopifyRows = scrambled; // the account summary the checks read (counts, COD, cancelled) is made from the same rows; the page gives no visit sources, so journeyKnown is 0 and no source check can fire
+    st.data.shopifyAcct = acct; st.data.ga4 = st.extra?.ga4 ?? null;
     // a file given before this store was read, or for another store, is not joined to this store's orders (F2): sources are tied to the store they were given for
     for (const f of ['courier', 'meta_ads']) {
       const x = st.sources[f];

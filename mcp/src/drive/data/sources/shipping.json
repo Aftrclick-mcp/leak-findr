@@ -1,0 +1,321 @@
+{
+ "schema": 1,
+ "source": "shipping",
+ "label": "Shipping",
+ "status": "built-by-B",
+ "notes": "Builder B, 21 Dec 2026. Screen pages give counts and amounts only (threat model T-44): no row page is read. Row-level figures come from the partner export parsed by code, phone and address columns dropped at pick-up. All headings and page labels are A. Amounts are owner figures until the export headings are confirmed live; then change the second_read to file_figure with one data edit.",
+ "account": {
+  "label": "Shipping account"
+ },
+ "enums": {
+  "courier": [
+   "Delhivery",
+   "Blue Dart",
+   "Xpressbees",
+   "Ecom Express",
+   "DTDC",
+   "Shadowfax",
+   "Ekart",
+   "Amazon Shipping",
+   "India Post",
+   "Shiprocket",
+   "Other"
+  ],
+  "ndr_reason": [
+   "Customer not available",
+   "Wrong or incomplete address",
+   "Customer refused",
+   "Customer asked to reschedule",
+   "Phone not reachable",
+   "Cash not ready",
+   "Other"
+  ]
+ },
+ "pages": {
+  "ndr": {
+   "kind": "figures",
+   "window": "none",
+   "figures": {
+    "ndr_open": {
+     "type": "count",
+     "second_read": {
+      "kind": "same_as",
+      "figure": "ndr_filter_count",
+      "page": "ndr"
+     }
+    },
+    "ndr_filter_count": {
+     "type": "count",
+     "second_read": {
+      "kind": "same_as",
+      "figure": "ndr_open",
+      "page": "ndr"
+     }
+    },
+    "ndr_cod_amount": {
+     "type": "money",
+     "second_read": {
+      "kind": "owner"
+     }
+    }
+   },
+   "feeds": [
+    "n_ndr_open"
+   ]
+  },
+  "rto": {
+   "kind": "figures",
+   "window": "asked",
+   "figures": {
+    "rto_cod": {
+     "type": "count",
+     "second_read": {
+      "kind": "file_figure",
+      "figure": "file_rto_cod"
+     }
+    },
+    "rto_prepaid": {
+     "type": "count",
+     "second_read": {
+      "kind": "file_figure",
+      "figure": "file_rto_prepaid"
+     }
+    }
+   },
+   "feeds": [
+    "n_rto_by_payment"
+   ]
+  },
+  "cod_remittance": {
+   "kind": "figures",
+   "window": "none",
+   "figures": {
+    "pending_amount": {
+     "type": "money",
+     "second_read": {
+      "kind": "owner"
+     }
+    }
+   },
+   "feeds": [
+    "n_cod_remittance_gap"
+   ]
+  },
+  "weight": {
+   "kind": "figures",
+   "window": "none",
+   "figures": {
+    "disputes_open": {
+     "type": "count",
+     "second_read": {
+      "kind": "file_figure",
+      "figure": "file_weight_disputes"
+     }
+    },
+    "disputed_amount": {
+     "type": "money",
+     "second_read": {
+      "kind": "owner"
+     }
+    }
+   },
+   "feeds": [
+    "n_weight_disputes"
+   ]
+  },
+  "courier_summary": {
+   "kind": "list",
+   "window": "none",
+   "total": {
+    "label": "Couriers in the export",
+    "required": false
+   },
+   "fields": {
+    "courier": {
+     "type": "enum",
+     "enum": "courier"
+    },
+    "parcels": {
+     "type": "count"
+    },
+    "delivered": {
+     "type": "count"
+    },
+    "rto": {
+     "type": "count"
+    },
+    "days_total": {
+     "type": "count"
+    }
+   },
+   "feeds": [
+    "n_courier"
+   ]
+  },
+  "returns_by_state": {
+   "kind": "list",
+   "window": "asked",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "state": {
+     "type": "id"
+    },
+    "returned": {
+     "type": "count"
+    },
+    "delivered": {
+     "type": "count"
+    },
+    "top_return_courier": {
+     "type": "enum",
+     "enum": "courier",
+     "optional": true
+    }
+   },
+   "note": "Returns and deliveries by state (counts only), with the courier that has most returns there. Courier by courier is on courier_summary. Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "ndr_reasons": {
+   "kind": "list",
+   "window": "none",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "reason": {
+     "type": "enum",
+     "enum": "ndr_reason"
+    },
+    "parcels": {
+     "type": "count"
+    }
+   },
+   "note": "Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "remittances": {
+   "kind": "list",
+   "window": "asked",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "date": {
+     "type": "day"
+    },
+    "amount": {
+     "type": "money"
+    }
+   },
+   "note": "Remittance dates and amounts. Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "settings": {
+   "kind": "figures",
+   "window": "none",
+   "figures": {
+    "cod_verification_on": {
+     "type": "flag",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "return_prediction_on": {
+     "type": "flag",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    }
+   },
+   "note": "COD verification and return-prediction settings. Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "shipping_amounts": {
+   "kind": "figures",
+   "window": "asked",
+   "note": "Amounts the courier dashboard shows for the window. Step round 2 (21 Dec): kept for the problem analysis; feeds no check. To confirm on screen.",
+   "figures": {
+    "return_freight_amount": {
+     "type": "money",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "cod_delivered_amount": {
+     "type": "money",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    }
+   }
+  },
+  "shipping_times": {
+   "kind": "figures",
+   "window": "asked",
+   "note": "Average days from order to dispatch, shown separately for delivered and returned parcels. Round 2 (21 Dec).",
+   "figures": {
+    "dispatch_days_delivered": {
+     "type": "num2",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "dispatch_days_returned": {
+     "type": "num2",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    }
+   }
+  }
+ },
+ "file": {
+  "kind": "shipping_partner_export",
+  "figures": {
+   "shipments": {
+    "type": "count"
+   },
+   "shipments_not_cancelled": {
+    "type": "count"
+   },
+   "file_cod_parcels": {
+    "type": "count"
+   },
+   "file_prepaid_parcels": {
+    "type": "count"
+   },
+   "file_delivered_cod": {
+    "type": "count"
+   },
+   "file_delivered_prepaid": {
+    "type": "count"
+   },
+   "file_rto_cod": {
+    "type": "count"
+   },
+   "file_rto_prepaid": {
+    "type": "count"
+   },
+   "file_ndr_open": {
+    "type": "count"
+   },
+   "file_cod_delivered_amount": {
+    "type": "money"
+   },
+   "file_cod_remitted_amount": {
+    "type": "money"
+   },
+   "file_weight_disputes": {
+    "type": "count"
+   },
+   "file_weight_disputed_amount": {
+    "type": "money"
+   }
+  },
+  "partners_dir": "partners"
+ },
+ "headline": {
+  "figure": "shipments"
+ }
+}

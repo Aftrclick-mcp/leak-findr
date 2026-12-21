@@ -1,0 +1,552 @@
+{
+ "schema": 1,
+ "source": "google_ads",
+ "label": "Google Ads",
+ "status": "built-by-C",
+ "notes": "Labels V from the 20 to 21 Dec on-screen sample (conversion statuses, Primary or Secondary, Every or One, Summary results, balance banner, Merchant counts, audience refresh warning). The Conversions column, a total on the conversion table, the settings label and the file route are A until read live.",
+ "account": {
+  "label": "Google Ads account"
+ },
+ "enums": {
+  "source": [
+   "Website",
+   "Website (Google Analytics (GA4))",
+   "Mobile App (Google Play)",
+   "Other"
+  ],
+  "status": [
+   "Active",
+   "Misconfigured",
+   "Needs attention",
+   "Awaiting conversions",
+   "Inactive",
+   "Other"
+  ],
+  "optimisation": [
+   "Primary",
+   "Secondary"
+  ],
+  "count_mode": [
+   "Every",
+   "One"
+  ],
+  "goal": [
+   "Purchases",
+   "Add to cart",
+   "Begin checkout",
+   "Page views",
+   "Downloads",
+   "Other"
+  ],
+  "enhanced": [
+   "Recording",
+   "Not recording",
+   "Not configured yet"
+  ],
+  "aud_kind": [
+   "Website visitors",
+   "Customer list",
+   "Lookalike",
+   "Other"
+  ],
+  "aud_status": [
+   "Open",
+   "Closed"
+  ],
+  "camp_status": [
+   "Eligible",
+   "Limited by bid strategy",
+   "Limited by budget",
+   "Limited by budget and bid strategy",
+   "Paused",
+   "Removed",
+   "Ended",
+   "Misconfigured",
+   "Other"
+  ],
+  "bid_strategy": [
+   "Maximize clicks",
+   "Maximize conversions",
+   "Maximize conversion value",
+   "Target CPA",
+   "Target ROAS",
+   "Manual CPC",
+   "Target impression share",
+   "Other"
+  ],
+  "aud_size": [
+   "Too small to serve",
+   "Ready to serve",
+   "Other"
+  ],
+  "billing": [
+   "Active",
+   "Balance exhausted",
+   "Payment overdue",
+   "Account suspended",
+   "Other"
+  ],
+  "change_kind": [
+   "Budget",
+   "Bid strategy",
+   "Campaign status",
+   "Conversion action",
+   "Audience",
+   "Ad or sitelink",
+   "Location",
+   "Other"
+  ],
+  "term_kind": [
+   "Brand",
+   "Competitor",
+   "Generic product",
+   "Unrelated",
+   "Other"
+  ]
+ },
+ "pages": {
+  "conversions": {
+   "kind": "list",
+   "window": "asked",
+   "total": {
+    "label": "Conversion actions",
+    "required": true
+   },
+   "fields": {
+    "name": {
+     "type": "id"
+    },
+    "goal": {
+     "type": "enum",
+     "enum": "goal",
+     "optional": true
+    },
+    "source": {
+     "type": "enum",
+     "enum": "source"
+    },
+    "status": {
+     "type": "enum",
+     "enum": "status"
+    },
+    "optimisation": {
+     "type": "enum",
+     "enum": "optimisation"
+    },
+    "count_mode": {
+     "type": "enum",
+     "enum": "count_mode"
+    },
+    "conversions": {
+     "type": "num2",
+     "optional": true,
+     "fallback_from": "all_conv"
+    },
+    "all_conv": {
+     "type": "num2",
+     "optional": true
+    },
+    "conv_value": {
+     "type": "money",
+     "optional": true
+    },
+    "click_window_days": {
+     "type": "count",
+     "optional": true
+    },
+    "view_window_days": {
+     "type": "count",
+     "optional": true
+    }
+   },
+   "sum_equals": {
+    "field": "conversions",
+    "figure": "file_conversions"
+   },
+   "feeds": [
+    "n_conversion_status",
+    "n_gads_vs_orders",
+    "n_ga4_link"
+   ],
+   "note": "Run 3 (21 Dec): when the table shows only one conversion column (for example All conv.), send it as all_conv; code uses it as the conversions column and marks the row 'all conversions column'. Never copy one column into the other."
+  },
+  "summary": {
+   "kind": "figures",
+   "window": "asked",
+   "figures": {
+    "purchases_results": {
+     "type": "num2",
+     "second_read": {
+      "kind": "list_sum",
+      "page": "conversions",
+      "field": "conversions",
+      "where": {
+       "field": "optimisation",
+       "equals": "Primary"
+      }
+     }
+    },
+    "balance_banner_summary": {
+     "type": "flag",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    }
+   },
+   "feeds": [
+    "n_gads_vs_orders"
+   ]
+  },
+  "account": {
+   "kind": "figures",
+   "window": "none",
+   "figures": {
+    "balance_exhausted": {
+     "type": "flag",
+     "second_read": {
+      "kind": "same_as",
+      "page": "summary",
+      "figure": "balance_banner_summary"
+     }
+    },
+    "billing_state": {
+     "type": "enum",
+     "second_read": {
+      "kind": "seen_once"
+     },
+     "enum": "billing"
+    }
+   }
+  },
+  "settings": {
+   "kind": "figures",
+   "window": "none",
+   "figures": {
+    "enhanced_conversions": {
+     "type": "enum",
+     "enum": "enhanced",
+     "second_read": {
+      "kind": "owner"
+     }
+    }
+   },
+   "feeds": [
+    "n_enhanced_conversions"
+   ]
+  },
+  "merchant": {
+   "kind": "figures",
+   "window": "none",
+   "figures": {
+    "merchant_not_eligible": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "merchant_eligible": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "merchant_limited": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "merchant_no_campaign": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "merchant_out_of_stock": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "merchant_disapproved": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    }
+   },
+   "note": "Feeds no check until H2 names one."
+  },
+  "audiences": {
+   "kind": "list",
+   "window": "none",
+   "total": {
+    "label": "Segments",
+    "required": false
+   },
+   "fields": {
+    "name": {
+     "type": "id"
+    },
+    "kind": {
+     "type": "enum",
+     "enum": "aud_kind"
+    },
+    "status": {
+     "type": "enum",
+     "enum": "aud_status"
+    },
+    "refresh_warning": {
+     "type": "flag"
+    },
+    "size_status": {
+     "type": "enum",
+     "enum": "aud_size",
+     "optional": true
+    },
+    "members": {
+     "type": "count",
+     "optional": true
+    }
+   },
+   "note": "Feeds no check until H2 names one."
+  },
+  "campaigns": {
+   "kind": "list",
+   "window": "asked",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "name": {
+     "type": "id"
+    },
+    "status_label": {
+     "type": "enum",
+     "enum": "camp_status"
+    },
+    "bid_strategy": {
+     "type": "enum",
+     "enum": "bid_strategy"
+    },
+    "goal": {
+     "type": "enum",
+     "enum": "goal",
+     "optional": true
+    },
+    "spend": {
+     "type": "money",
+     "optional": true
+    },
+    "clicks": {
+     "type": "count",
+     "optional": true
+    },
+    "conversions": {
+     "type": "num2",
+     "optional": true
+    },
+    "brand_terms_only": {
+     "type": "flag",
+     "optional": true
+    },
+    "one_region_only": {
+     "type": "flag",
+     "optional": true
+    }
+   },
+   "note": "Campaigns table and settings. Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "daily": {
+   "kind": "list",
+   "window": "asked",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "date": {
+     "type": "day"
+    },
+    "spend": {
+     "type": "money",
+     "optional": true
+    },
+    "clicks": {
+     "type": "count",
+     "optional": true
+    },
+    "conversions": {
+     "type": "num2",
+     "optional": true
+    }
+   },
+   "note": "Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "changes": {
+   "kind": "list",
+   "window": "asked",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "kind": {
+     "type": "enum",
+     "enum": "change_kind"
+    },
+    "changes": {
+     "type": "count"
+    },
+    "last_date": {
+     "type": "day",
+     "optional": true
+    }
+   },
+   "note": "Change history counted by kind. Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "locations": {
+   "kind": "list",
+   "window": "asked",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "place": {
+     "type": "id"
+    },
+    "spend": {
+     "type": "money",
+     "optional": true
+    },
+    "clicks": {
+     "type": "count",
+     "optional": true
+    },
+    "conversions": {
+     "type": "num2",
+     "optional": true
+    }
+   },
+   "note": "Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "search_terms": {
+   "kind": "list",
+   "window": "asked",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "kind": {
+     "type": "enum",
+     "enum": "term_kind"
+    },
+    "clicks": {
+     "type": "count"
+    },
+    "spend": {
+     "type": "money",
+     "optional": true
+    },
+    "conversions": {
+     "type": "num2",
+     "optional": true
+    }
+   },
+   "note": "Search terms grouped into the closed kinds; the term text is never kept. Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "ads_status": {
+   "kind": "figures",
+   "window": "none",
+   "figures": {
+    "ads_disapproved": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "ads_limited": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "sitelinks_disapproved": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    }
+   },
+   "note": "Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "change_log": {
+   "kind": "list",
+   "window": "asked",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "n": {
+     "type": "count"
+    },
+    "date": {
+     "type": "day"
+    },
+    "kind": {
+     "type": "enum",
+     "enum": "change_kind"
+    }
+   },
+   "note": "Every dated entry in Change history for the window, one row each (n counts 1, 2, 3 in the order shown). Round 2 (21 Dec): for the problem analysis; no editor names. To confirm on screen."
+  }
+ },
+ "file": {
+  "kind": "google_ads_conversions_download",
+  "figures": {
+   "file_conversions": {
+    "type": "num2"
+   }
+  },
+  "columns": {
+   "name": [
+    "Conversion action"
+   ],
+   "source": [
+    "Source"
+   ],
+   "status": [
+    "Tracking status",
+    "Status"
+   ],
+   "optimisation": [
+    "Optimization",
+    "Optimisation"
+   ],
+   "count_mode": [
+    "Count"
+   ],
+   "conversions": [
+    "Conversions",
+    "Conv."
+   ],
+   "all_conv": [
+    "All conv."
+   ],
+   "goal": [
+    "Conversion goal",
+    "Goal"
+   ]
+  },
+  "total_row": [
+   "Total"
+  ]
+ },
+ "headline": {
+  "figure": "purchases_results"
+ }
+}

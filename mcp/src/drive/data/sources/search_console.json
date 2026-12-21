@@ -1,0 +1,250 @@
+{
+ "schema": 1,
+ "source": "search_console",
+ "label": "Google Search Console",
+ "status": "built-by-C",
+ "notes": "V: Page indexing counts and the 8 reasons, Sitemaps status Success, Manual actions and Security issues text. A: the sitemap total and the other status labels. File route: the Pages export (CSV only, a zip means screen only). The export carries no property name: the module reads the bare domain of its URLs. Owner figures are asked once, on the first page read: manual_action and security_issue ride the manual page together; the security page is the second view of security_issue.",
+ "account": {
+  "label": "Search Console property"
+ },
+ "enums": {
+  "reason": [
+   "Alternate page with proper canonical tag",
+   "Not found (404)",
+   "Page with redirect",
+   "Blocked by robots.txt",
+   "Excluded by 'noindex' tag",
+   "Soft 404",
+   "Crawled - currently not indexed",
+   "Discovered - currently not indexed",
+   "Duplicate without user-selected canonical",
+   "Duplicate, Google chose different canonical than user",
+   "Blocked due to unauthorized request (401)",
+   "Blocked due to access forbidden (403)",
+   "Server error (5xx)",
+   "Redirect error",
+   "Blocked by page removal tool",
+   "Other"
+  ],
+  "sm_status": [
+   "Success",
+   "Has errors",
+   "Couldn't fetch",
+   "Pending",
+   "Other"
+  ],
+  "merchant_issue": [
+   "Missing price",
+   "Missing availability",
+   "Missing image",
+   "Missing or invalid identifier",
+   "Policy problem",
+   "Other"
+  ]
+ },
+ "pages": {
+  "indexing": {
+   "kind": "figures",
+   "window": "none",
+   "figures": {
+    "not_indexed": {
+     "type": "count",
+     "second_read": {
+      "kind": "list_sum",
+      "page": "reasons",
+      "field": "pages"
+     }
+    },
+    "indexed": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    }
+   }
+  },
+  "reasons": {
+   "kind": "list",
+   "window": "none",
+   "total": {
+    "label": "Reasons",
+    "required": true
+   },
+   "fields": {
+    "reason": {
+     "type": "enum",
+     "enum": "reason"
+    },
+    "pages": {
+     "type": "count"
+    }
+   },
+   "feeds": [
+    "n_product_pages_not_indexed"
+   ]
+  },
+  "sitemaps": {
+   "kind": "list",
+   "window": "none",
+   "total": {
+    "label": "Sitemaps",
+    "required": true
+   },
+   "fields": {
+    "status": {
+     "type": "enum",
+     "enum": "sm_status"
+    },
+    "discovered": {
+     "type": "count"
+    }
+   },
+   "feeds": [
+    "n_sitemap_errors"
+   ]
+  },
+  "manual": {
+   "kind": "figures",
+   "window": "none",
+   "figures": {
+    "manual_action": {
+     "type": "flag",
+     "second_read": {
+      "kind": "owner"
+     }
+    },
+    "security_issue": {
+     "type": "flag",
+     "second_read": {
+      "kind": "owner"
+     }
+    }
+   },
+   "feeds": [
+    "n_manual_security"
+   ]
+  },
+  "security": {
+   "kind": "figures",
+   "window": "none",
+   "figures": {
+    "security_screen": {
+     "type": "flag",
+     "second_read": {
+      "kind": "same_as",
+      "page": "manual",
+      "figure": "security_issue"
+     }
+    }
+   },
+   "feeds": [
+    "n_manual_security"
+   ]
+  },
+  "brand_clicks": {
+   "kind": "list",
+   "window": "none",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "week": {
+     "type": "day"
+    },
+    "clicks": {
+     "type": "count"
+    },
+    "impressions": {
+     "type": "count",
+     "optional": true
+    }
+   },
+   "note": "Clicks on brand-name searches, one row per week start. Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "product_coverage": {
+   "kind": "figures",
+   "window": "none",
+   "figures": {
+    "product_pages_indexed": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "product_pages_not_indexed_screen": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    }
+   },
+   "note": "Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "speed": {
+   "kind": "figures",
+   "window": "none",
+   "figures": {
+    "mobile_good_urls": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "mobile_needs_improvement_urls": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "mobile_poor_urls": {
+     "type": "count",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    }
+   },
+   "note": "Core Web Vitals, mobile. Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "merchant_issues": {
+   "kind": "list",
+   "window": "none",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "issue": {
+     "type": "enum",
+     "enum": "merchant_issue"
+    },
+    "items": {
+     "type": "count"
+    }
+   },
+   "note": "Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  }
+ },
+ "file": {
+  "kind": "search_console_pages_export",
+  "figures": {
+   "file_pages": {
+    "type": "count"
+   },
+   "product_pages_not_indexed": {
+    "type": "count"
+   }
+  },
+  "columns": {
+   "url": [
+    "URL"
+   ]
+  },
+  "product_marks": [
+   "/products/"
+  ]
+ },
+ "headline": {
+  "figure": "not_indexed"
+ }
+}

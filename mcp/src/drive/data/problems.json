@@ -1,0 +1,213 @@
+{
+ "schema": 1,
+ "notes": "Problem definitions for the nine business problems (approved proposal 21 Dec 2026, step 3). Data only: what each problem needs, what each measurement needs, and the export that supplies a missing input. problems.js computes the measurements. Refs are source.fig.name, source.list.page, or walk.* (the store walk). No wording for the report lives here: owner_words is the problem id sentence in the owner's words, PROPOSED until she approves the report design. No verdict on any rate: a measurement is a gap or a count.",
+ "headline": {
+  "lead_when_kept": { "problem": 1, "source": "shipping", "any_of": ["fig.rto_cod", "fig.rto_prepaid", "list.courier_summary", "list.returns_by_state"] },
+  "tie_gap": 0.3,
+  "tie_gap_note": "Strengths are shares on different bases, so problems within this gap of the strongest are treated as tied and the priority list decides (her open question: COD returns, then order drop). Change here when she decides.",
+  "priority": [1, 2, 3, 4, 5, 6, 7, 8, 9]
+ },
+ "exports": {
+  "shipping_returns": "Shiprocket: Orders export with status, payment mode, courier, delivery state, dispatch date, delivered or returned date and freight charges, for the same dates as the Shopify orders",
+  "shipping_remittance": "Shiprocket: COD remittance export (remittance date, amount) and the COD delivered report for the same dates",
+  "shopify_orders": "Shopify: Orders > Export, for the dates being audited",
+  "shopify_customers": "Shopify: Customers export, count of customers and of customers with 2 or more orders",
+  "shopify_refunds": "Shopify: Orders export with the refunded column, or Analytics > Reports > Sales > Refunds",
+  "meta_daily": "Meta Ads Manager: Reports export, breakdown by Day (amount spent, purchases), same dates",
+  "meta_region": "Meta Ads Manager: Reports export, breakdown by Region (amount spent, purchases)",
+  "meta_adsets": "Meta Ads Manager: Ad sets export with optimisation event, audience and exclusions",
+  "meta_activity": "Meta Ads Manager: Account activity history export with the date of each change",
+  "meta_events_days": "Meta Events Manager: dataset overview export, events per day by event name",
+  "meta_audiences": "Meta Ads Manager: Audiences export (type, size, status)",
+  "google_daily": "Google Ads: Reports > day-by-day export (cost, clicks, conversions)",
+  "google_changes": "Google Ads: Change history export with the date of each change",
+  "google_conversions": "Google Ads: Goals > Conversions export (action, source, counting, window, status)",
+  "google_terms": "Google Ads: Search terms export",
+  "google_billing": "Google Ads: Billing > Summary screen text (balance state)",
+  "ga4_days": "Google Analytics: Reports > Events export for purchase by day, and the funnel exploration export",
+  "ga4_events": "Google Analytics: Reports > Engagement > Events export (event name, count, users)",
+  "ga4_device": "Google Analytics: Reports > Tech > Tech details export by device category",
+  "gtm_versions": "Tag Manager: Versions list with publish dates",
+  "gtm_tags": "Tag Manager: container export (JSON), IDs only",
+  "walk": "The store walk (home, collection, product, cart, checkout to the payment step), or the owner's own phone screenshots of each step",
+  "gsc_pages": "Search Console: Page indexing export and the Product snippets and Merchant listings reports",
+  "merchant": "Google Merchant Center: Products > Diagnostics export"
+ },
+ "problems": [
+  {
+   "n": 1, "id": "cod_orders_come_back",
+   "owner_words": "Cash on delivery orders come back to me.",
+   "primary": "rto_cod_vs_prepaid", "strength_basis": "share of cash on delivery orders that came back",
+   "measurements": [
+    { "id": "rto_cod_vs_prepaid", "needs": [
+      { "ref": "shipping.fig.rto_cod", "req": true, "export": "shipping_returns" },
+      { "ref": "shipping.fig.rto_prepaid", "req": true, "export": "shipping_returns" },
+      { "ref": "shopify.fig.filter_cod_count", "export": "shopify_orders" },
+      { "ref": "shopify.fig.filter_prepaid_count", "export": "shopify_orders" },
+      { "ref": "shopify.list.orders", "export": "shopify_orders" } ] },
+    { "id": "returns_by_courier", "needs": [ { "ref": "shipping.list.courier_summary", "req": true, "export": "shipping_returns" } ] },
+    { "id": "returns_by_state", "needs": [ { "ref": "shipping.list.returns_by_state", "req": true, "export": "shipping_returns" } ] },
+    { "id": "ndr_unresolved", "needs": [
+      { "ref": "shipping.fig.ndr_open", "req": true, "export": "shipping_returns" },
+      { "ref": "shipping.fig.ndr_cod_amount", "export": "shipping_returns" },
+      { "ref": "shipping.list.ndr_reasons", "export": "shipping_returns" } ] },
+    { "id": "dispatch_days_returned_vs_delivered", "needs": [
+      { "ref": "shipping.fig.dispatch_days_returned", "req": true, "export": "shipping_returns" },
+      { "ref": "shipping.fig.dispatch_days_delivered", "req": true, "export": "shipping_returns" },
+      { "ref": "shopify.fig.dispatch_days_average", "export": "shopify_orders" } ] },
+    { "id": "meta_spend_in_return_states", "needs": [
+      { "ref": "shipping.list.returns_by_state", "req": true, "export": "shipping_returns" },
+      { "ref": "meta_ads.list.regions", "req": true, "export": "meta_region" } ] },
+    { "id": "two_way_shipping_charges", "needs": [ { "ref": "shipping.fig.return_freight_amount", "req": true, "export": "shipping_returns" } ] },
+    { "id": "cod_safeguards", "needs": [
+      { "ref": "shipping.fig.cod_verification_on", "export": "shipping_returns" },
+      { "ref": "shipping.fig.return_prediction_on", "export": "shipping_returns" },
+      { "ref": "shopify.fig.cod_enabled", "export": "shopify_orders" },
+      { "ref": "shopify.fig.cod_fee", "export": "shopify_orders" } ] }
+   ]
+  },
+  {
+   "n": 2, "id": "orders_dropped",
+   "owner_words": "My orders dropped.",
+   "primary": "orders_timeline", "strength_basis": "fall in orders per day, before the split date against after",
+   "measurements": [
+    { "id": "orders_timeline", "needs": [
+      { "ref": "shopify.list.orders", "req": true, "export": "shopify_orders" },
+      { "ref": "meta_ads.list.daily", "export": "meta_daily" },
+      { "ref": "google_ads.list.daily", "export": "google_daily" },
+      { "ref": "meta_events.list.event_days", "export": "meta_events_days" },
+      { "ref": "google_analytics.list.purchases_by_day", "export": "ga4_days" },
+      { "ref": "google_ads.fig.balance_exhausted", "export": "google_billing" },
+      { "ref": "google_ads.fig.billing_state", "export": "google_billing" } ] },
+    { "id": "change_log_before_drop", "needs": [
+      { "ref": "shopify.list.orders", "req": true, "export": "shopify_orders" },
+      { "ref": "meta_ads.list.activity", "export": "meta_activity" },
+      { "ref": "google_ads.list.changes", "export": "google_changes" },
+      { "ref": "tag_manager.list.versions", "export": "gtm_versions" } ] }
+   ]
+  },
+  {
+   "n": 3, "id": "ads_reach_wrong_people",
+   "owner_words": "My ads reach the wrong people.",
+   "primary": "spend_share_by_audience", "strength_basis": "share of Meta spend on people who have not visited or bought",
+   "measurements": [
+    { "id": "spend_share_by_audience", "needs": [ { "ref": "meta_ads.list.campaigns", "req": true, "export": "meta_daily" } ] },
+    { "id": "warm_off_while_audiences_exist", "needs": [
+      { "ref": "meta_ads.list.campaigns", "req": true, "export": "meta_daily" },
+      { "ref": "google_ads.list.audiences", "export": "google_conversions" },
+      { "ref": "meta_ads.list.audiences", "export": "meta_audiences" } ] },
+    { "id": "optimise_event", "needs": [ { "ref": "meta_ads.list.adsets", "req": true, "export": "meta_adsets" } ] },
+    { "id": "exclusions_frequency_window", "needs": [
+      { "ref": "meta_ads.list.adsets", "export": "meta_adsets" },
+      { "ref": "meta_ads.list.campaigns", "export": "meta_daily" } ] },
+    { "id": "google_bidding_and_terms", "needs": [
+      { "ref": "google_ads.list.campaigns", "req": true, "export": "google_conversions" },
+      { "ref": "google_ads.list.search_terms", "export": "google_terms" } ] }
+   ]
+  },
+  {
+   "n": 4, "id": "platforms_cannot_learn",
+   "owner_words": "My ad platforms are not told what my customers do.",
+   "primary": "step_reach", "strength_basis": "share of known step and destination cells where the event did not arrive",
+   "measurements": [
+    { "id": "step_reach", "needs": [
+      { "ref": "walk.list.walk_steps", "export": "walk" },
+      { "ref": "meta_events.list.events", "export": "meta_events_days" },
+      { "ref": "meta_events.list.event_days", "export": "meta_events_days" },
+      { "ref": "google_analytics.fig.funnel_view_item", "export": "ga4_events" },
+      { "ref": "google_ads.list.conversions", "export": "google_conversions" } ] },
+    { "id": "once_only", "needs": [
+      { "ref": "meta_events.list.events", "export": "meta_events_days" },
+      { "ref": "meta_events.fig.dedup_percent", "export": "meta_events_days" },
+      { "ref": "google_ads.list.conversions", "export": "google_conversions" } ] },
+    { "id": "tag_coverage", "needs": [
+      { "ref": "tag_manager.fig.tag_count", "req": true, "export": "gtm_tags" },
+      { "ref": "tag_manager.fig.screen_tags_ga4", "export": "gtm_tags" },
+      { "ref": "tag_manager.fig.screen_tags_ads", "export": "gtm_tags" },
+      { "ref": "tag_manager.fig.screen_tags_meta", "export": "gtm_tags" },
+      { "ref": "shopify.fig.shop_pixel_on", "export": "shopify_orders" },
+      { "ref": "shopify.fig.shop_capi_on", "export": "shopify_orders" },
+      { "ref": "meta_events.fig.shop_capi_on", "export": "meta_events_days" } ] }
+   ]
+  },
+  {
+   "n": 5, "id": "tool_numbers_not_real",
+   "owner_words": "The numbers in my ad tools do not match my orders.",
+   "primary": "tools_vs_shopify", "strength_basis": "largest gap between a tool's purchases and Shopify orders on the same days (capped at 1)",
+   "measurements": [
+    { "id": "tools_vs_shopify", "needs": [
+      { "ref": "shopify.list.orders", "req": true, "export": "shopify_orders" },
+      { "ref": "meta_ads.list.campaigns", "export": "meta_daily" },
+      { "ref": "meta_events.list.events", "export": "meta_events_days" },
+      { "ref": "google_analytics.list.purchases_by_day", "export": "ga4_days" },
+      { "ref": "google_analytics.fig.funnel_purchase", "export": "ga4_days" },
+      { "ref": "google_ads.list.conversions", "export": "google_conversions" } ] }
+   ]
+  },
+  {
+   "n": 6, "id": "delivered_cash_not_banked",
+   "owner_words": "Cash from delivered orders has not reached my bank.",
+   "primary": "remitted_vs_pending", "strength_basis": "share of COD cash (remitted plus pending) not yet remitted",
+   "measurements": [
+    { "id": "remitted_vs_pending", "needs": [
+      { "ref": "shipping.list.remittances", "req": true, "export": "shipping_remittance" },
+      { "ref": "shipping.fig.pending_amount", "req": true, "export": "shipping_remittance" },
+      { "ref": "shipping.fig.cod_delivered_amount", "export": "shipping_remittance" } ] },
+    { "id": "weight_disputes", "needs": [
+      { "ref": "shipping.fig.disputes_open", "req": true, "export": "shipping_remittance" },
+      { "ref": "shipping.fig.disputed_amount", "export": "shipping_remittance" } ] },
+    { "id": "shopify_refunds", "needs": [ { "ref": "shopify.fig.refunded_orders", "req": true, "export": "shopify_refunds" } ] }
+   ]
+  },
+  {
+   "n": 7, "id": "visit_but_do_not_buy",
+   "owner_words": "People visit my store but do not buy.",
+   "primary": "funnel_drop_step", "strength_basis": "share lost at the step with the lowest pass rate from add to cart onward",
+   "measurements": [
+    { "id": "funnel_drop_step", "needs": [
+      { "ref": "google_analytics.fig.funnel_add_to_cart", "export": "ga4_events" },
+      { "ref": "google_analytics.fig.funnel_begin_checkout", "export": "ga4_events" },
+      { "ref": "google_analytics.fig.funnel_purchase", "req": true, "export": "ga4_days" },
+      { "ref": "shopify.fig.sessions_added_to_cart", "export": "shopify_orders" },
+      { "ref": "walk.list.walk_findings", "export": "walk" } ] },
+    { "id": "abandoned_checkouts", "needs": [
+      { "ref": "shopify.fig.abandoned_checkouts", "req": true, "export": "shopify_orders" },
+      { "ref": "shopify.fig.sessions_reached_checkout", "export": "shopify_orders" } ] },
+    { "id": "phone_vs_desktop", "needs": [ { "ref": "google_analytics.list.by_device", "req": true, "export": "ga4_device" } ] }
+   ]
+  },
+  {
+   "n": 8, "id": "products_not_found",
+   "owner_words": "My products are not being found.",
+   "primary": "indexed_and_advertised", "strength_basis": "larger of: share of pages not in Google, share of products with no campaign",
+   "measurements": [
+    { "id": "indexed_and_advertised", "needs": [
+      { "ref": "search_console.fig.indexed", "export": "gsc_pages" },
+      { "ref": "search_console.fig.not_indexed", "export": "gsc_pages" },
+      { "ref": "search_console.fig.product_pages_indexed", "export": "gsc_pages" },
+      { "ref": "search_console.fig.product_pages_not_indexed_screen", "export": "gsc_pages" },
+      { "ref": "google_ads.fig.merchant_no_campaign", "export": "merchant" },
+      { "ref": "google_ads.fig.merchant_not_eligible", "export": "merchant" } ] },
+    { "id": "feed_and_stock_issues", "needs": [
+      { "ref": "google_ads.fig.merchant_disapproved", "export": "merchant" },
+      { "ref": "google_ads.fig.merchant_out_of_stock", "export": "merchant" },
+      { "ref": "meta_events.fig.catalog_errors", "export": "meta_events_days" },
+      { "ref": "meta_events.fig.catalog_items", "export": "meta_events_days" },
+      { "ref": "search_console.list.merchant_issues", "export": "gsc_pages" } ] }
+   ]
+  },
+  {
+   "n": 9, "id": "buyers_do_not_return",
+   "owner_words": "My buyers do not come back.",
+   "primary": "repeat_buyers", "strength_basis": "share of customers who bought only once",
+   "measurements": [
+    { "id": "repeat_buyers", "needs": [
+      { "ref": "shopify.fig.repeat_buyers", "req": true, "export": "shopify_customers" },
+      { "ref": "shopify.fig.customer_count", "export": "shopify_customers" } ] },
+    { "id": "repurchase_campaigns", "needs": [
+      { "ref": "meta_ads.list.campaigns", "req": true, "export": "meta_daily" },
+      { "ref": "google_ads.list.audiences", "export": "google_conversions" } ] }
+   ]
+  }
+ ]
+}

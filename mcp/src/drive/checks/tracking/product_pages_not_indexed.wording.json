@@ -1,0 +1,6 @@
+{
+ "proposed": true,
+ "id": "n_product_pages_not_indexed",
+ "fired": "Google has left some of your product pages out of search.",
+ "note": "PROPOSED wording (H2(e)): hers to approve. Not served while checks-flags.json has served:false."
+}

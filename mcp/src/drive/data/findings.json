@@ -1,0 +1,889 @@
+{
+ "schema": 1,
+ "notes": "Finding cards: the wording templates for every reason the report can state. Data only. findings.js computes the figures (the {names} in each template) from what the readers kept and from problems.js, and fills these templates. A template with a {name} that has no figure is left out, so a card never prints a blank or a guess. No store, brand or tool name of one store lives here. No fix steps. Wording is PROPOSED (her word of 21 Dec: proposed wording does not wait for approval).",
+ "stale_days": 3,
+ "match_quality_low": 6,
+ "check_covers": {
+  "meta_vs_orders": ["meta_vs_orders", "tools_disagree", "purchase_tracking_collapse", "meta_purchase_unheard", "meta_counts_refused_cod"],
+  "gads_vs_orders": ["tools_disagree", "google_purchase_unseen", "google_bid_and_actions"],
+  "conversion_status": ["google_bid_and_actions"],
+  "dedup": ["conversion_dedup", "meta_vs_orders"],
+  "match_quality": ["capi_and_match"],
+  "pixel_capi": ["capi_and_match"],
+  "tag_coverage": ["tag_coverage"],
+  "product_pages_not_indexed": ["pages_not_indexed"],
+  "optimise_not_purchase": ["optimise_event"],
+  "weight_disputes": ["weight_disputes"],
+  "ndr_open": ["ndr_unresolved"],
+  "cod_remittance_gap": ["remittance"],
+  "not_shipped_late": ["cod_share_and_unsent"],
+  "cod_split": ["cod_share_and_unsent"],
+  "courier": ["returns_by_courier"],
+  "catalog": ["feed_issues"]
+ },
+ "note_check_covers": "A 'More checks' line that says no problem was found is dropped when a finding card on the same subject states a problem. Keys are check names (without n_); values are finding ids.",
+ "problem_titles": {
+  "1": "Cash on delivery orders are coming back.",
+  "2": "Fewer people are buying.",
+  "3": "Your ads are reaching the wrong people.",
+  "4": "Your ad tools are not hearing about your shoppers.",
+  "5": "Your tools do not agree on how many sales you made.",
+  "6": "Money for delivered orders has not all reached your bank.",
+  "7": "People visit your store but do not buy.",
+  "8": "Your products are hard to find.",
+  "9": "Buyers are not coming back."
+ },
+ "label_words": {
+  "file": "a file you gave",
+  "seen_once": "read once on screen",
+  "matched": "read on screen and matched to its total",
+  "owner": "your answer",
+  "owner_unverified": "your answer, not verified",
+  "unconfirmed": "a read that was not confirmed",
+  "disagree": "two reads that disagree",
+  "mismatch": "two reads that do not match"
+ },
+ "label_tags": {
+  "file": "File",
+  "seen_once": "Seen once on screen",
+  "matched": "Seen on screen and matched",
+  "owner": "Your answer",
+  "owner_unverified": "Your answer, not verified",
+  "unconfirmed": "Not confirmed",
+  "disagree": "Two reads disagree",
+  "mismatch": "Two reads do not match",
+  "partial": "Partial read",
+  "computed": "Computed"
+ },
+ "pages": {
+  "meta_events.events": "event list",
+  "meta_events.event_days": "events per day",
+  "meta_events.purchase_detail": "purchase event detail",
+  "meta_events.catalog": "catalogue",
+  "meta_events.diagnostics": "diagnostics",
+  "meta_ads.campaigns": "campaign list",
+  "meta_ads.daily": "spend by day",
+  "meta_ads.adsets": "ad set list",
+  "meta_ads.regions": "spend by region",
+  "meta_ads.audiences": "audiences",
+  "meta_ads.activity": "account activity",
+  "google_ads.conversions": "conversion actions",
+  "google_ads.campaigns": "campaign list",
+  "google_ads.audiences": "audience lists",
+  "google_ads.account": "billing state",
+  "google_ads.merchant": "product diagnostics",
+  "google_ads.daily": "spend by day",
+  "google_ads.search_terms": "search terms",
+  "google_ads.changes": "change history",
+  "google_analytics.funnel": "shopper funnel",
+  "google_analytics.purchases_by_day": "purchases by day",
+  "google_analytics.by_device": "device report",
+  "tag_manager.workspace": "workspace",
+  "tag_manager.versions": "versions",
+  "search_console.indexing": "page indexing",
+  "search_console.product_coverage": "product pages",
+  "search_console.merchant_issues": "merchant listings",
+  "shopify.orders": "orders list",
+  "shopify.payment_filters": "payment filters",
+  "shopify.store_counts": "store counts",
+  "shopify.store_settings": "store settings",
+  "shipping.rto": "returns",
+  "shipping.courier_summary": "courier summary",
+  "shipping.returns_by_state": "returns by state",
+  "shipping.ndr": "undelivered orders",
+  "shipping.ndr_reasons": "failed delivery reasons",
+  "shipping.remittances": "COD payouts",
+  "shipping.cod_remittance": "COD payouts",
+  "shipping.weight": "weight disputes",
+  "shipping.settings": "settings",
+  "shipping.shipping_amounts": "amounts",
+  "shipping.shipping_times": "dispatch times",
+  "walk.walk_steps": "store walk",
+  "walk.walk_findings": "store walk"
+ },
+ "event_words": {
+  "pageview": "page views",
+  "viewcontent": "product views",
+  "addtocart": "add to cart",
+  "cartviewed": "cart views",
+  "search": "searches",
+  "initiatecheckout": "checkout starts",
+  "addpaymentinfo": "payment details added",
+  "purchase": "purchases",
+  "addtowishlist": "wishlist adds",
+  "lead": "leads",
+  "completeregistration": "sign-ups"
+ },
+ "step_words": {
+  "session": "Visited",
+  "view_item": "Looked at a product",
+  "add_to_cart": "Added to cart",
+  "begin_checkout": "Started checkout",
+  "purchase": "Bought"
+ },
+ "step_verbs": {
+  "session": "visited",
+  "view_item": "looked at a product",
+  "add_to_cart": "added to cart",
+  "begin_checkout": "started checkout",
+  "purchase": "bought"
+ },
+ "audience_words": {
+  "cold": "People who do not know you",
+  "warm": "People who visited",
+  "buyers": "Past buyers",
+  "mixed": "Mixed",
+  "other": "Other",
+  "unlabelled": "Not labelled"
+ },
+ "findings": [
+  {
+   "id": "events_stopped",
+   "problem": 4,
+   "measure": "step_reach",
+   "refs": [
+    "meta_events.list.events"
+   ],
+   "variants": [
+    {
+     "when": "dated_some_live",
+     "headline": "Meta stopped hearing about {stopped} around {since}.",
+     "line": "{stopped_cap} last reached Meta between {first} and {last}. {live_cap} still arrive.",
+     "evidence": [
+      "{stopped_n} of the {all_n} event types read have gone {days_min} days or more without arriving.",
+      "{stopped_full}"
+     ]
+    },
+    {
+     "when": "dated",
+     "headline": "Meta stopped hearing about {stopped} around {since}.",
+     "line": "{stopped_cap} last reached Meta between {first} and {last}.",
+     "evidence": [
+      "{stopped_full}"
+     ]
+    },
+    {
+     "headline": "Meta stopped hearing about {stopped}.",
+     "line": "These events show no recent activity in Meta.",
+     "evidence": [
+      "{stopped_full}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spend_and_balance",
+   "problem": 2,
+   "measure": "orders_timeline",
+   "variants": [
+    {
+     "when": "meta_and_google",
+     "headline": "Less money went into ads from {split}, and Google Ads ran out of money.",
+     "line": "Meta spend went from about {meta_before} to {meta_after} a day. Google Ads shows \"{google_state}\".",
+     "evidence": [
+      "Orders a day went from about {ord_before} to {ord_after} over the same split."
+     ]
+    },
+    {
+     "when": "meta",
+     "headline": "Less money went into Meta ads from {split}.",
+     "line": "Meta spend went from about {meta_before} to {meta_after} a day.",
+     "evidence": [
+      "Orders a day went from about {ord_before} to {ord_after} over the same split."
+     ]
+    },
+    {
+     "when": "google",
+     "headline": "Google Ads ran out of money.",
+     "line": "Google Ads shows \"{google_state}\".",
+     "evidence": [
+      "Google Ads spend a day went from about {g_before} to {g_after} around {split}."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "change_log",
+   "problem": 2,
+   "measure": "change_log_before_drop",
+   "variants": [
+    {
+     "when": "candidates",
+     "headline": "Something was changed in your ad accounts shortly before orders fell.",
+     "line": "{n} logged changes in the 14 days before {drop}, the first: {first_tool}, {first_kind}, on {first_date}.",
+     "evidence": [
+      "{cause}",
+      "{hidden}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cold_vs_warm",
+   "problem": 3,
+   "measure": "spend_share_by_audience",
+   "variants": [
+    {
+     "when": "majority_cold",
+     "headline": "Most of your Meta money goes to people who do not know you.",
+     "line": ["{cold_share} of Meta spend, {cold_spend} of {total}, went to campaigns aimed at new people. Campaigns for past visitors and buyers spent {warm_spend} and {buyers_spend}.", "{unlabelled_line}"],
+     "evidence": [
+      "{warm_off}",
+      "{from_name}"
+     ]
+    },
+    {
+     "headline": "Here is who your Meta money is aimed at.",
+     "line": ["{cold_share} of {total} went to campaigns aimed at new people. Past visitors {warm_spend}, past buyers {buyers_spend}.", "{unlabelled_line}"],
+     "evidence": [
+      "{warm_off}",
+      "{from_name}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "optimise_event",
+   "problem": 3,
+   "measure": "optimise_event",
+   "variants": [
+    {
+     "when": "some_not_purchases",
+     "headline": "Part of your Meta money is set to find people who do something other than buy.",
+     "line": "{buy_share} of Meta ad set spend is set to optimise for purchases. The rest: {others}."
+    }
+   ]
+  },
+  {
+   "id": "audience_limits",
+   "problem": 3,
+   "measure": "exclusions_frequency_window",
+   "variants": [
+    {
+     "when": "no_exclusions",
+     "headline": "Your running Meta ad sets do not keep buyers out of their audience.",
+     "line": "{without} of {delivering} delivering ad sets exclude nobody.",
+     "evidence": [
+      "Ads are shown {freq} times to each person on average, weighted by spend."
+     ]
+    },
+    {
+     "when": "freq",
+     "headline": "Your Meta ads reach each person {freq} times on average.",
+     "line": "Weighted by spend, across the campaigns read.",
+     "evidence": [
+      "{window}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "google_bid_and_actions",
+   "problem": 3,
+   "measure": "google_bidding_and_terms",
+   "refs": [
+    "google_ads.list.conversions"
+   ],
+   "variants": [
+    {
+     "when": "bid_and_actions",
+     "headline": "Google Ads pays for clicks, not purchases, and {mis_n} of its conversion actions are Misconfigured.",
+     "line": "{bid_n} campaign set to {bid} while its goal says {goal}, shown as \"{camp_status}\".",
+     "evidence": [
+      "Conversion actions: {mis_list}.",
+      "{brand}"
+     ]
+    },
+    {
+     "when": "bid",
+     "headline": "Google Ads pays for clicks, not purchases.",
+     "line": "{bid_n} campaign set to {bid} while its goal says {goal}, shown as \"{camp_status}\".",
+     "evidence": [
+      "{brand}"
+     ]
+    },
+    {
+     "when": "actions",
+     "headline": "{mis_n} of your Google Ads conversion actions are Misconfigured.",
+     "line": "Google Ads cannot count what happens on your store through these.",
+     "evidence": [
+      "Conversion actions: {mis_list}."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "conversion_dedup",
+   "problem": 4,
+   "measure": "once_only",
+   "variants": [
+    {
+     "when": "dedup",
+     "headline": "Meta may be counting the same purchase more than once.",
+     "line": "Meta shows {dedup}% of purchase events matched as one.",
+     "evidence": [
+      "{google_counting}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tag_coverage",
+   "problem": 4,
+   "measure": "tag_coverage",
+   "refs": [
+    "tag_manager.fig.orphan_container",
+    "tag_manager.fig.screen_tags_other"
+   ],
+   "variants": [
+    {
+     "when": "missing_all",
+     "headline": "Your Tag Manager does not send shopper data to Google Analytics, Google Ads or Meta.",
+     "line": "It holds {tag_count} tags: 0 for Google Analytics, 0 for Google Ads, 0 for Meta, {other} for other tools.",
+     "evidence": [
+      "{shopify_flags}"
+     ]
+    },
+    {
+     "when": "missing_some",
+     "headline": "Your Tag Manager has no tag for {missing}.",
+     "line": "It holds {tag_count} tags: {ga4_tags} for Google Analytics, {ads_tags} for Google Ads, {meta_tags} for Meta.",
+     "evidence": [
+      "{shopify_flags}"
+     ]
+    },
+    {
+     "when": "orphan_empty",
+     "headline": "The Tag Manager container we read holds no Google Analytics, Google Ads or Meta tag, and it is not the one on your store.",
+     "line": "It holds {tag_count} tags: 0 for Google Analytics, 0 for Google Ads, 0 for Meta, {other} for other tools. What your store itself sends was not read."
+    },
+    {
+     "when": "orphan_some",
+     "headline": "The Tag Manager container we read has no tag for {missing}, and it is not the one on your store.",
+     "line": "It holds {tag_count} tags: {ga4_tags} for Google Analytics, {ads_tags} for Google Ads, {meta_tags} for Meta. What your store itself sends was not read."
+    },
+    {
+     "when": "orphan",
+     "headline": "Your Tag Manager account holds a container that is not the one on your store.",
+     "line": "{orphan}"
+    }
+   ]
+  },
+  {
+   "id": "capi_and_match",
+   "problem": 4,
+   "measure": "tag_coverage",
+   "refs": [
+    "meta_events.list.events",
+    "meta_events.fig.fbc_missing",
+    "meta_events.fig.purchase_emq"
+   ],
+   "variants": [
+    {
+     "when": "conflict",
+     "headline": "Meta shows a Conversions API connection as on. Your store's Shopify flag for it is off.",
+     "line": "The server events Meta receives may come from another tool; which one was not read.",
+     "evidence": [
+      "{fbc}",
+      "Events Meta scores below {threshold} out of 10 on matching to a person: {emq}."
+     ]
+    },
+    {
+     "when": "fbc",
+     "headline": "Meta cannot always match your purchases to the ad click.",
+     "line": "{fbc}",
+     "evidence": [
+      "Events Meta scores below {threshold} out of 10 on matching to a person: {emq}."
+     ]
+    },
+    {
+     "when": "emq",
+     "headline": "Meta scores some of your shopper events low on matching them to a person.",
+     "line": "Events scored below {threshold} out of 10, as Meta shows it: {emq}."
+    }
+   ]
+  },
+  {
+   "id": "meta_vs_orders",
+   "problem": 5,
+   "measure": "tools_vs_shopify",
+   "replaces": [
+    "purchase_tracking_collapse",
+    "meta_purchase_unheard",
+    "google_purchase_unseen",
+    "meta_counts_refused_cod"
+   ],
+   "variants": [
+    {
+     "when": "many",
+     "headline": "Meta counts about {times} times more purchases than you got orders.",
+     "line": "{count} purchases in Meta against {orders} Shopify orders, {window}.",
+     "evidence": [
+      "Why: purchases may be counted twice, or an event fires for something that is not an order."
+     ]
+    },
+    {
+     "when": "fewer",
+     "headline": "Meta counts fewer purchases than you got orders.",
+     "line": "{count} purchases in Meta against {orders} Shopify orders, {window}."
+    },
+    {
+     "when": "comparable",
+     "headline": "Meta's purchase count and your Shopify orders for the same days.",
+     "line": "{count} purchases in Meta against {orders} Shopify orders, {window}."
+    },
+    {
+     "when": "windows_differ",
+     "headline": "Meta's purchase count cannot be set against your orders yet: the dates differ.",
+     "line": "Meta counted {count} purchases over {window}. Shopify has {all_orders} orders over {shop_window}. They are not compared until both cover the same days."
+    }
+   ]
+  },
+  {
+   "id": "tools_disagree",
+   "problem": 5,
+   "measure": "tools_vs_shopify",
+   "variants": [
+    {
+     "when": "ga4_share",
+     "headline": "Each tool counts your sales differently.",
+     "line": "{tool_list}.",
+     "evidence": [
+      "Google Analytics has {ga_share} of your Shopify orders for the same days.",
+      "{meta_vs_ga}"
+     ]
+    },
+    {
+     "when": "several",
+     "headline": "Each tool counts your sales differently.",
+     "line": "{tool_list}.",
+     "evidence": [
+      "{meta_vs_ga}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cod_share_and_unsent",
+   "problem": 1,
+   "measure": null,
+   "refs": [
+    "shopify.list.orders"
+   ],
+   "variants": [
+    {
+     "when": "part_and_unsent",
+     "headline": "{part_share} of your orders are part-paid, and {unsent} orders are still waiting to ship.",
+     "line": "{part} of {total} orders are part-paid.",
+     "evidence": [
+      "{cod}",
+      "{unsent_old}",
+      "{part_unsent}"
+     ]
+    },
+    {
+     "when": "part",
+     "headline": "{part_share} of your orders are part-paid.",
+     "line": "{part} of {total} orders are part-paid.",
+     "evidence": [
+      "{cod}"
+     ]
+    },
+    {
+     "when": "unsent",
+     "headline": "{unsent} orders are still waiting to ship.",
+     "line": "{unsent} of {total} orders show as not sent.",
+     "evidence": [
+      "{unsent_old}",
+      "{cod}"
+     ]
+    },
+    {
+     "when": "cod_only",
+     "headline": "{cod_share} of your orders are cash on delivery.",
+     "line": "{cod_n} of {total} orders."
+    }
+   ]
+  },
+  {
+   "id": "returns_by_courier",
+   "problem": 1,
+   "measure": "returns_by_courier",
+   "variants": [
+    {
+     "when": "spread",
+     "headline": "Returns differ by courier.",
+     "line": "{hi} had {hr} of its parcels come back, {lo} {lr}.",
+     "evidence": [
+      "Couriers with at least 20 parcels were compared."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "returns_by_state",
+   "problem": 1,
+   "measure": "returns_by_state",
+   "variants": [
+    {
+     "when": "top",
+     "headline": "Returns are highest in {s1}.",
+     "line": "{top_list} of parcels came back there; across all states {overall}."
+    }
+   ]
+  },
+  {
+   "id": "ndr_unresolved",
+   "problem": 1,
+   "measure": "ndr_unresolved",
+   "variants": [
+    {
+     "when": "open",
+     "headline": "{open} orders could not be delivered and are still open.",
+     "line": "{amount}",
+     "evidence": [
+      "{reasons}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dispatch_days",
+   "problem": 1,
+   "measure": "dispatch_days_returned_vs_delivered",
+   "variants": [
+    {
+     "when": "later",
+     "headline": "Orders that came back left your store {gap} days later than orders that were delivered.",
+     "line": "{ret} days on average to dispatch the returned ones, {del} days for the delivered ones."
+    },
+    {
+     "headline": "How fast orders leave your store, returned against delivered.",
+     "line": "{ret} days on average for the returned ones, {del} days for the delivered ones."
+    }
+   ]
+  },
+  {
+   "id": "meta_spend_in_return_states",
+   "problem": 1,
+   "measure": "meta_spend_in_return_states",
+   "variants": [
+    {
+     "when": "some",
+     "headline": "Part of your Meta money is spent in states where many orders come back.",
+     "line": "{amount} of {total} Meta spend ran in states with a return rate above the overall one ({matched} of {regions} regions matched)."
+    }
+   ]
+  },
+  {
+   "id": "return_freight",
+   "problem": 1,
+   "measure": "two_way_shipping_charges",
+   "variants": [
+    {
+     "when": "amount",
+     "headline": "Return shipping cost you {amount}.",
+     "line": "Return freight charged in the period read."
+    }
+   ]
+  },
+  {
+   "id": "cod_safeguards",
+   "problem": 1,
+   "measure": "cod_safeguards",
+   "variants": [
+    {
+     "when": "off",
+     "headline": "Cash on delivery orders go out without {off_list}.",
+     "line": "{state_list}."
+    }
+   ]
+  },
+  {
+   "id": "remittance",
+   "problem": 6,
+   "measure": "remitted_vs_pending",
+   "variants": [
+    {
+     "when": "pending",
+     "headline": "{pending} of cash from delivered orders has not reached your bank.",
+     "line": "{remitted} was paid out in {payouts} payouts.",
+     "evidence": [
+      "{delivered_not_remitted}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "weight_disputes",
+   "problem": 6,
+   "measure": "weight_disputes",
+   "variants": [
+    {
+     "when": "open",
+     "headline": "{open} weight disputes are open with your courier.",
+     "line": "{amount}"
+    }
+   ]
+  },
+  {
+   "id": "refunds",
+   "problem": 6,
+   "measure": "shopify_refunds",
+   "variants": [
+    {
+     "when": "some",
+     "headline": "{n} orders were refunded.",
+     "line": "Refunded orders in the Shopify store counts."
+    }
+   ]
+  },
+  {
+   "id": "funnel",
+   "problem": 7,
+   "measure": "funnel_drop_step",
+   "variants": [
+    {
+     "when": "walk",
+     "headline": "Shoppers drop out most between {from_word} and {to_word}.",
+     "line": "Of {a} who {from_verb}, {b} {to_verb}.",
+     "evidence": [
+      "At that step the store walk found: {walk}."
+     ]
+    },
+    {
+     "headline": "Shoppers drop out most between {from_word} and {to_word}.",
+     "line": "Of {a} who {from_verb}, {b} {to_verb}."
+    }
+   ]
+  },
+  {
+   "id": "abandoned_checkouts",
+   "problem": 7,
+   "measure": "abandoned_checkouts",
+   "variants": [
+    {
+     "when": "share",
+     "headline": "{abandoned} checkouts were started and not finished.",
+     "line": "{abandoned} against {reached} sessions that reached checkout ({share})."
+    },
+    {
+     "when": "n",
+     "headline": "{abandoned} checkouts were started and not finished.",
+     "line": "Checkouts that Shopify lists as abandoned."
+    }
+   ]
+  },
+  {
+   "id": "phone_vs_desktop",
+   "problem": 7,
+   "measure": "phone_vs_desktop",
+   "variants": [
+    {
+     "when": "two",
+     "headline": "Phone and computer visitors buy at different rates.",
+     "line": "{list} per 100 visits."
+    }
+   ]
+  },
+  {
+   "id": "pages_not_indexed",
+   "problem": 8,
+   "measure": "indexed_and_advertised",
+   "variants": [
+    {
+     "when": "pages",
+     "headline": "{not_indexed} of your {total} known pages are not in Google search.",
+     "line": "{indexed} pages are indexed.",
+     "evidence": [
+      "{products}",
+      "{reasons}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "products_not_advertised",
+   "problem": 8,
+   "measure": "indexed_and_advertised",
+   "refs": [
+    "google_ads.fig.merchant_out_of_stock"
+   ],
+   "variants": [
+    {
+     "when": "all",
+     "headline": "None of your {total} products is advertised on Google.",
+     "line": "{total} products are in Google's catalogue. {oos}"
+    },
+    {
+     "when": "some",
+     "headline": "{no_campaign} of your {total} products are not advertised on Google.",
+     "line": "{oos}"
+    }
+   ]
+  },
+  {
+   "id": "feed_issues",
+   "problem": 8,
+   "measure": "feed_and_stock_issues",
+   "variants": [
+    {
+     "when": "issues",
+     "headline": "Your product feeds have problems that keep products from being shown.",
+     "line": "{list}."
+    }
+   ]
+  },
+  {
+   "id": "repeat_buyers",
+   "problem": 9,
+   "measure": "repeat_buyers",
+   "variants": [
+    {
+     "when": "share",
+     "headline": "{once} of your customers bought only once.",
+     "line": "{repeat} of {customers} customers bought again."
+    },
+    {
+     "when": "n",
+     "headline": "{repeat} customers bought more than once.",
+     "line": "Repeat buyers as Shopify counts them."
+    }
+   ]
+  },
+  {
+   "id": "repurchase_campaigns",
+   "problem": 9,
+   "measure": "repurchase_campaigns",
+   "variants": [
+    {
+     "when": "none",
+     "headline": "No Meta campaign is aimed at people who already bought from you.",
+     "line": "{lists}"
+    },
+    {
+     "when": "off",
+     "headline": "Your {cw} for past buyers {be} switched off.",
+     "line": "{n} Meta {cw} for past buyers, {off} switched off, {spend} spent.",
+     "evidence": [
+      "{lists}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "audience_lists",
+   "problem": 3,
+   "measure": "warm_off_while_audiences_exist",
+   "variants": [
+    {
+     "when": "any",
+     "headline": "Some of your audience lists cannot be used for ads right now.",
+     "line": [
+      "{g_small}",
+      "{g_stale}",
+      "{m_terms}",
+      "{m_small}"
+     ],
+     "evidence": [
+      "{g_list}",
+      "{m_list}"
+     ]
+    }
+   ]
+  }
+ ],
+ "frags": {
+  "where": "Where: {list}.",
+  "how_checked": "How checked: {list}.",
+  "chart_last_received": "When each event last reached Meta",
+  "balance_exhausted": "Balance exhausted",
+  "chart_spend_orders": "Meta spend a day and orders a day, before and after the split",
+  "chart_meta_spend": "Meta spend a day",
+  "chart_before": "Before",
+  "chart_after": "After",
+  "chart_orders_day": "Orders a day",
+  "log_hidden": "A change log keeps only the latest change of each kind, so earlier changes may be hidden.",
+  "chart_meta_by_audience": "Meta spend by who the campaigns aim at",
+  "custom_only": "{n} custom events",
+  "custom_only_one": "1 custom event",
+  "and_custom": "{n} custom events",
+  "and_custom_one": "1 custom event",
+  "and_more": "{n} other events",
+  "and_more_one": "1 other event",
+  "stopped_full": "Events that have stopped arriving: {list}.",
+  "paused_headline": "For the record, on the Google Ads account you told us is paused or old: {text}",
+  "paused_part_note": "The Google Ads part of this comes from the account you told us is paused or old.",
+  "paused_note": "Read this as background, not as a live problem.",
+  "paused_tag": "Paused or old account (your answer)",
+  "at_least": "at least {n}",
+  "partial_note": "Only {n} of the {of} {page} were read, so any count here is at least that many; the rest were not read.",
+  "partial_note_unknown": "Only {n} {page} were read, so any count here is at least that many; the rest were not read.",
+  "aud_unlabelled": "{share} of the spend, {spend}, is in campaigns whose audience was not read, so it is in none of these groups.",
+  "aud_from_name": "For {n} campaigns the audience is from the campaign name, not from an audience column.",
+  "warm_off": "Campaigns for past visitors: {a}, switched off {b}. Campaigns for past buyers: {c}, switched off {d}.",
+  "chart_adset_spend": "Meta ad set spend by what it is set to find",
+  "attribution": "Meta counts a purchase over these windows: {list}.",
+  "no_status": "no status",
+  "mis_item": "{goal} action, {optimisation}, {status}, {conv} {conv_word}",
+  "conv_word": "conversions",
+  "conv_word_all": "all conversions (the All conv. column)",
+  "goal_other": "Other",
+  "brand_share": "{share} of the search term clicks listed are on your brand name.",
+  "google_counting": "Google Ads purchase actions: counting set to {modes}.",
+  "on": "on",
+  "off": "off",
+  "unknown_state": "not read",
+  "shopify_flags": "Shopify's own pixel flag is {pix}; its Conversions API flag is {capi}.",
+  "orphan": "The account holds a container that is not the one on your store.",
+  "fbc_missing": "Meta reports a missing click ID (fbc) on your events.",
+  "chart_sales_by_tool": "Sales as each tool counts them",
+  "shopify_orders": "Shopify orders",
+  "tool_item": "{tool} {n}",
+  "shop_item": "Shopify {n} orders",
+  "meta_vs_ga": "Meta's count is {x} times Google Analytics's count.",
+  "cod_n": "{n} of {total} orders are cash on delivery.",
+  "unsent_old": "{old} of the {unsent} are more than 3 days old.",
+  "part_unsent": "{n} of the unsent orders are part-paid.",
+  "chart_part_paid": "Part-paid orders each month",
+  "of_n": "{a} of {b} part-paid",
+  "chart_return_by_courier": "Share of parcels returned, by courier",
+  "chart_return_by_state": "Share of parcels returned, by state",
+  "ndr_amount": "Cash on delivery value of those orders: {amt}.",
+  "ndr_open_line": "Orders that a courier tried and failed to deliver.",
+  "ndr_reasons": "Reasons given: {list}.",
+  "chart_ndr": "Failed deliveries by reason",
+  "w_verification": "cash on delivery verification",
+  "w_prediction": "return prediction",
+  "w_cod": "cash on delivery",
+  "state_item": "{name} is {state}",
+  "not_remitted": "{amt} of delivered cash on delivery value has not been paid out.",
+  "disputed_amount": "Disputed amount: {amt}.",
+  "disputes_line": "Weight disputes your courier raised.",
+  "chart_funnel": "Shoppers at each step",
+  "chart_per_100": "Purchases per 100 visits, by device",
+  "product_pages_not_indexed": "Of {pt} product pages, {pn} are not indexed.",
+  "index_reasons": "Reasons Search Console gives: {list}.",
+  "chart_indexed": "Pages in Google search and not",
+  "indexed": "indexed",
+  "not_indexed": "not indexed",
+  "out_of_stock": "{n} products are out of stock.",
+  "chart_advertised": "Products advertised on Google and not",
+  "advertised": "advertised",
+  "not_advertised": "not advertised",
+  "feed_disapproved": "{n} products disapproved in Google",
+  "feed_out_of_stock": "{n} products out of stock in Google",
+  "feed_meta_errors": "{n} catalogue errors in Meta",
+  "feed_issue": "{n} items: {issue}",
+  "chart_repeat": "Customers who bought once and again",
+  "bought_once": "bought once",
+  "bought_again": "bought again",
+  "google_lists": "{n} Google customer lists were read, {stale} not refreshed in over 24 hours.",
+  "g_small": "Google audience lists too small to serve: {n}.",
+  "g_stale": "Google lists not refreshed in over 24 hours: {n}.",
+  "m_terms": "Meta audiences that ask you to accept terms: {n}.",
+  "m_small": "Meta audiences small after matching: {n}.",
+  "g_lists": "Google audience lists read: {n}.",
+  "m_lists": "Meta audiences read: {n}."
+ }
+}

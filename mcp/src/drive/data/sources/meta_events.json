@@ -1,0 +1,400 @@
+{
+ "schema": 1,
+ "source": "meta_events",
+ "label": "Meta Events Manager",
+ "status": "built-by-C",
+ "notes": "Screen only. V: datasets table, events table (status, integration, EMQ with its rating text, total, last received), domain Verified. A: the purchase detail page, deduplication warning, Aggregated Event Measurement state, catalogue counts, the 28-day label. Owner figures are asked once, on the first page read: read purchase_detail first for dedup_warning; catalog counts are owner only if the catalog page is read first (engine rule, open item for A).",
+ "account": {
+  "label": "Meta data source"
+ },
+ "enums": {
+  "integration": [
+   "Conversions API and Meta pixel",
+   "Meta pixel",
+   "Conversions API",
+   "No integrations"
+  ],
+  "ev_status": [
+   "Active",
+   "No recent activity",
+   "Inactive"
+  ],
+  "ev_source": [
+   "Multiple",
+   "Meta pixel",
+   "Conversions API"
+  ],
+  "ev_rating": [
+   "Update recommended",
+   "Good",
+   "Great",
+   "Ok",
+   "Poor"
+  ],
+  "aem_state": [
+   "Configured",
+   "Not configured",
+   "Not shown"
+  ],
+  "diag_issue": [
+   "Missing click identifier",
+   "Missing browser identifier",
+   "Duplicate events",
+   "Events arriving late",
+   "Events not matched to people",
+   "Missing purchase value",
+   "Missing currency",
+   "Other"
+  ],
+  "severity": [
+   "Error",
+   "Warning",
+   "Info"
+  ],
+  "cc_status": [
+   "Active",
+   "Inactive",
+   "Other"
+  ],
+  "partner_kind": [
+   "Shopify",
+   "Conversions API gateway",
+   "Tag Manager",
+   "Marketing partner",
+   "Other"
+  ],
+  "cat_issue": [
+   "Missing price",
+   "Missing availability",
+   "Missing image",
+   "Missing or invalid identifier",
+   "Policy problem",
+   "Other"
+  ]
+ },
+ "pages": {
+  "datasets": {
+   "kind": "list",
+   "window": "shown",
+   "window_labels": [
+    "Last 28 days"
+   ],
+   "total": {
+    "label": "Data sources",
+    "required": true
+   },
+   "fields": {
+    "dataset": {
+     "type": "id",
+     "readable": true
+    },
+    "integration": {
+     "type": "enum",
+     "enum": "integration"
+    },
+    "events_28d": {
+     "type": "count",
+     "rounded_ok": true
+    },
+    "warning": {
+     "type": "flag",
+     "optional": true
+    }
+   }
+  },
+  "events": {
+   "kind": "list",
+   "window": "shown",
+   "window_labels": [
+    "Last 28 days"
+   ],
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "event": {
+     "type": "id",
+     "readable": true
+    },
+    "status": {
+     "type": "enum",
+     "enum": "ev_status"
+    },
+    "source": {
+     "type": "enum",
+     "enum": "ev_source"
+    },
+    "emq": {
+     "type": "score10",
+     "optional": true
+    },
+    "rating": {
+     "type": "enum",
+     "enum": "ev_rating",
+     "optional": true
+    },
+    "received": {
+     "type": "count",
+     "rounded_ok": true
+    },
+    "last_received": {
+     "type": "age"
+    },
+    "dedup_percent": {
+     "type": "percent",
+     "optional": true
+    }
+   },
+   "feeds": [
+    "n_pixel_capi",
+    "n_match_quality"
+   ]
+  },
+  "purchase_detail": {
+   "kind": "figures",
+   "window": "shown",
+   "window_labels": [
+    "Last 28 days"
+   ],
+   "figures": {
+    "purchase_emq": {
+     "type": "score10",
+     "second_read": {
+      "kind": "same_as",
+      "page": "purchase_detail",
+      "figure": "purchase_emq_events"
+     }
+    },
+    "purchase_emq_events": {
+     "type": "score10",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "dedup_warning": {
+     "type": "flag",
+     "second_read": {
+      "kind": "owner"
+     }
+    },
+    "dedup_percent": {
+     "type": "percent",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "browser_share": {
+     "type": "percent",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "server_share": {
+     "type": "percent",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "fbc_missing": {
+     "type": "flag",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "shop_capi_on": {
+     "type": "flag",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    },
+    "shop_pixel_on": {
+     "type": "flag",
+     "second_read": {
+      "kind": "seen_once"
+     }
+    }
+   },
+   "feeds": [
+    "n_dedup",
+    "n_match_quality"
+   ]
+  },
+  "domains": {
+   "kind": "list",
+   "window": "none",
+   "total": {
+    "label": "Domains",
+    "required": true
+   },
+   "fields": {
+    "domain": {
+     "type": "domain"
+    },
+    "verified": {
+     "type": "flag"
+    },
+    "aem": {
+     "type": "enum",
+     "enum": "aem_state",
+     "optional": true
+    }
+   },
+   "feeds": [
+    "n_domain_aem"
+   ]
+  },
+  "catalog": {
+   "kind": "figures",
+   "window": "none",
+   "figures": {
+    "catalog_items": {
+     "type": "count",
+     "second_read": {
+      "kind": "owner"
+     }
+    },
+    "catalog_errors": {
+     "type": "count",
+     "second_read": {
+      "kind": "owner"
+     }
+    }
+   },
+   "feeds": [
+    "n_catalog"
+   ]
+  },
+  "event_days": {
+   "kind": "list",
+   "window": "shown",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "date": {
+     "type": "day"
+    },
+    "page_view": {
+     "type": "count",
+     "optional": true,
+     "rounded_ok": true
+    },
+    "view_content": {
+     "type": "count",
+     "optional": true,
+     "rounded_ok": true
+    },
+    "add_to_cart": {
+     "type": "count",
+     "optional": true,
+     "rounded_ok": true
+    },
+    "initiate_checkout": {
+     "type": "count",
+     "optional": true,
+     "rounded_ok": true
+    },
+    "purchase": {
+     "type": "count",
+     "optional": true,
+     "rounded_ok": true
+    }
+   },
+   "window_labels": [
+    "Last 28 days"
+   ],
+   "note": "Per-day counts from the Overview graph. Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "diagnostics": {
+   "kind": "list",
+   "window": "none",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "issue": {
+     "type": "enum",
+     "enum": "diag_issue"
+    },
+    "severity": {
+     "type": "enum",
+     "enum": "severity"
+    },
+    "events_affected": {
+     "type": "count",
+     "optional": true
+    }
+   },
+   "note": "Diagnostics tab. Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "custom_conversions": {
+   "kind": "list",
+   "window": "shown",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "name": {
+     "type": "id",
+     "readable": true
+    },
+    "status": {
+     "type": "enum",
+     "enum": "cc_status"
+    },
+    "received": {
+     "type": "count",
+     "optional": true,
+     "rounded_ok": true
+    }
+   },
+   "window_labels": [
+    "Last 28 days"
+   ],
+   "note": "Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "partners": {
+   "kind": "list",
+   "window": "none",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "partner": {
+     "type": "id"
+    },
+    "kind": {
+     "type": "enum",
+     "enum": "partner_kind"
+    }
+   },
+   "note": "Connected partners (Dataset settings). Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "catalog_issues": {
+   "kind": "list",
+   "window": "none",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "issue": {
+     "type": "enum",
+     "enum": "cat_issue"
+    },
+    "items": {
+     "type": "count"
+    }
+   },
+   "note": "Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  }
+ },
+ "headline": {
+  "figure": "purchase_emq"
+ }
+}

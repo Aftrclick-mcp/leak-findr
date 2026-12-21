@@ -1,0 +1,6 @@
+{
+ "proposed": true,
+ "id": "n_courier",
+ "note": "PROPOSED wording, hers to approve (H2(e)). Not served while data/checks-flags.json has served:false.",
+ "fired": "Some of your parcels came back, and they came with particular couriers."
+}

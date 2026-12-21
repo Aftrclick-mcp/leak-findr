@@ -1,0 +1,389 @@
+{
+ "schema": 1,
+ "source": "meta_ads",
+ "label": "Meta Ads",
+ "status": "built-by-B",
+ "notes": "Builder B, 21 Dec 2026. Campaigns export shape V (the 20 Dec sample: Reporting starts, Reporting ends, Campaign name, Campaign delivery, Amount spent, Attribution setting, Purchases, Purchases conversion value). Screen labels and the ad set pages are A. L149: a Day column is filtered to the window, otherwise the range is accepted and labelled; dates never refuse a file.",
+ "account": {
+  "label": "Meta ad account"
+ },
+ "enums": {
+  "delivery": [
+   "Active",
+   "Inactive",
+   "Off",
+   "Not delivering",
+   "Learning",
+   "Learning limited",
+   "In review",
+   "Rejected",
+   "Scheduled",
+   "Completed",
+   "Archived",
+   "Error",
+   "Other"
+  ],
+  "attribution": [
+   "7-day click, 1-day view or 1-day engaged view",
+   "7-day click and 1-day view",
+   "7-day click",
+   "1-day click, 1-day view or 1-day engaged view",
+   "1-day click and 1-day view",
+   "1-day click",
+   "28-day click and 1-day view",
+   "Other"
+  ],
+  "objective": [
+   "Awareness",
+   "Traffic",
+   "Engagement",
+   "Leads",
+   "App promotion",
+   "Sales",
+   "Other"
+  ],
+  "optimisation": [
+   "Purchases",
+   "Value of purchases",
+   "Add to cart",
+   "Initiate checkout",
+   "Landing page views",
+   "Link clicks",
+   "Impressions",
+   "Reach",
+   "Post engagement",
+   "Leads",
+   "Content views",
+   "Complete registration",
+   "Other"
+  ],
+  "audience": [
+   "Cold",
+   "Warm retargeting",
+   "Catalogue retargeting",
+   "Repurchase",
+   "Lookalike",
+   "Mixed",
+   "Other"
+  ],
+  "learning": [
+   "Active",
+   "Learning",
+   "Learning limited",
+   "Not delivering",
+   "Other"
+  ],
+  "activity": [
+   "Budget changed",
+   "Campaign turned on",
+   "Campaign turned off",
+   "Audience changed",
+   "Bid or goal changed",
+   "Payment issue",
+   "Ad rejected",
+   "Other"
+  ],
+  "audience_type": [
+   "Custom",
+   "Lookalike",
+   "Saved",
+   "Website visitors",
+   "Customer list",
+   "Other"
+  ],
+  "audience_status": [
+   "Ready",
+   "Too small",
+   "Updating",
+   "Error",
+   "Other"
+  ]
+ },
+ "pages": {
+  "campaigns": {
+   "kind": "list",
+   "window": "asked",
+   "total": {
+    "label": "Campaigns",
+    "required": true
+   },
+   "fields": {
+    "name": {
+     "type": "id"
+    },
+    "delivery": {
+     "type": "enum",
+     "enum": "delivery"
+    },
+    "spend": {
+     "type": "money"
+    },
+    "purchases": {
+     "type": "num2"
+    },
+    "purchase_value": {
+     "type": "money"
+    },
+    "attribution": {
+     "type": "enum",
+     "enum": "attribution"
+    },
+    "audience": {
+     "type": "enum",
+     "enum": "audience",
+     "optional": true,
+     "infer_from_name": true
+    },
+    "frequency": {
+     "type": "num2",
+     "optional": true
+    },
+    "clicks": {
+     "type": "count",
+     "optional": true
+    },
+    "impressions": {
+     "type": "count",
+     "optional": true
+    }
+   },
+   "sum_equals": {
+    "field": "purchases",
+    "figure": "meta_purchases"
+   },
+   "feeds": [
+    "n_meta_vs_orders"
+   ],
+   "note": "Run 3 (21 Dec): audience is sent only as the owner's screen shows it (an audience or a label column); when it is not sent, code reads it from the campaign name and marks the row 'from the campaign name'. A name that points two ways stays not labelled."
+  },
+  "adsets": {
+   "kind": "list",
+   "window": "asked",
+   "total": {
+    "label": "Ad sets",
+    "required": true
+   },
+   "fields": {
+    "name": {
+     "type": "id"
+    },
+    "objective": {
+     "type": "enum",
+     "enum": "objective",
+     "optional": true
+    },
+    "optimisation": {
+     "type": "enum",
+     "enum": "optimisation",
+     "optional": true
+    },
+    "attribution": {
+     "type": "enum",
+     "enum": "attribution",
+     "optional": true
+    },
+    "delivery": {
+     "type": "enum",
+     "enum": "delivery"
+    },
+    "learning": {
+     "type": "enum",
+     "enum": "learning",
+     "optional": true
+    },
+    "has_exclusions": {
+     "type": "flag",
+     "optional": true
+    },
+    "frequency": {
+     "type": "num2",
+     "optional": true
+    },
+    "spend": {
+     "type": "money",
+     "optional": true
+    },
+    "audience": {
+     "type": "enum",
+     "enum": "audience",
+     "optional": true,
+     "infer_from_name": true
+    }
+   },
+   "feeds": [
+    "n_optimise_not_purchase"
+   ],
+   "note": "Run 3 (21 Dec): objective, optimisation and attribution are sent only when a column of the table shows them; a missing one is kept as not shown, never guessed. audience is read from the ad set name by code when not sent."
+  },
+  "daily": {
+   "kind": "list",
+   "window": "asked",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "date": {
+     "type": "day"
+    },
+    "spend": {
+     "type": "money",
+     "optional": true
+    },
+    "purchases": {
+     "type": "num2",
+     "optional": true
+    },
+    "impressions": {
+     "type": "count",
+     "optional": true
+    }
+   },
+   "note": "Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "regions": {
+   "kind": "list",
+   "window": "asked",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "region": {
+     "type": "id"
+    },
+    "spend": {
+     "type": "money",
+     "optional": true
+    },
+    "purchases": {
+     "type": "num2",
+     "optional": true
+    }
+   },
+   "note": "Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "activity": {
+   "kind": "list",
+   "window": "asked",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "kind": {
+     "type": "enum",
+     "enum": "activity"
+    },
+    "events": {
+     "type": "count"
+    },
+    "last_date": {
+     "type": "day",
+     "optional": true
+    }
+   },
+   "note": "Account activity counted by kind (Account history). Step 1 (21 Dec): kept for What we saw and the problem joins; feeds no check yet. To confirm on screen."
+  },
+  "activity_log": {
+   "kind": "list",
+   "window": "asked",
+   "total": {
+    "label": "No on-screen total",
+    "required": false
+   },
+   "fields": {
+    "n": {
+     "type": "count"
+    },
+    "date": {
+     "type": "day"
+    },
+    "kind": {
+     "type": "enum",
+     "enum": "activity"
+    }
+   },
+   "note": "Every dated entry in Account history for the window, one row each (n counts 1, 2, 3 in the order shown). Round 2 (21 Dec): for the problem analysis; no names, no people. To confirm on screen."
+  },
+  "audiences": {
+   "kind": "list",
+   "window": "none",
+   "total": {
+    "label": "Audiences",
+    "required": false
+   },
+   "fields": {
+    "audience_name": {
+     "type": "id"
+    },
+    "audience_type": {
+     "type": "enum",
+     "enum": "audience_type"
+    },
+    "size": {
+     "type": "count",
+     "optional": true
+    },
+    "status": {
+     "type": "enum",
+     "enum": "audience_status"
+    }
+   },
+   "note": "Audiences list in Ads Manager (Audiences): name as shown, type, size, status. Names and counts only; no member data. Round 2 (21 Dec). To confirm on screen."
+  }
+ },
+ "file": {
+  "kind": "meta_campaigns_export",
+  "figures": {
+   "meta_purchases": {
+    "type": "num2"
+   },
+   "meta_spend": {
+    "type": "money"
+   },
+   "meta_purchase_value": {
+    "type": "money"
+   }
+  },
+  "columns": {
+   "start": [
+    "Reporting starts"
+   ],
+   "end": [
+    "Reporting ends"
+   ],
+   "day": [
+    "Day"
+   ],
+   "name": [
+    "Campaign name"
+   ],
+   "delivery": [
+    "Campaign delivery",
+    "Delivery"
+   ],
+   "spend": [
+    "Amount spent (INR)",
+    "Amount spent"
+   ],
+   "attribution": [
+    "Attribution setting"
+   ],
+   "purchases": [
+    "Purchases",
+    "Website purchases"
+   ],
+   "purchase_value": [
+    "Purchases conversion value",
+    "Website purchases conversion value"
+   ],
+   "account": [
+    "Account name"
+   ]
+  }
+ },
+ "headline": {
+  "list": "campaigns"
+ }
+}

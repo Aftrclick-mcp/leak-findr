@@ -7,6 +7,10 @@ import { runChecks, confirm, canonStatus } from '../vendor/checks.js';
 import { joinOrders } from '../vendor/overlap.js';
 import { findings as engineFindings } from '../vendor/findings.js';
 import { findPersonal } from '../vendor/lib/scrubber.js';
+import { loadThresholds, loadFlags } from './drive/engine/flags.js';
+import { runModule } from './drive/registry/contract.js';
+import { loadCheckModules } from './drive/engine/checks.js';
+import { SOURCES } from './drive/registry/index.js';
 import { fill, Gap, inr, range, addDays, isoDay, daysBetween, dayMonth } from './money.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -33,8 +37,8 @@ export function platformState(d) {
   return { metaSeen, googleSeen, metaFound, googleFound, metaCancelFound, metaRead: !!metaEntry, googleRead: !!googleEntry };
 }
 
-export function buildAccounts(d, st) {
-  const a = { window: st.store?.window || { from: '', to: '' } };
+export function buildAccounts(d, st, thresholds = loadThresholds()) {
+  const a = { window: st.store?.window || { from: '', to: '' }, thresholds };      // each vendored check gets its numbers from data/thresholds.json
   if (d.shopifyAcct) a.shopify = d.shopifyAcct;
   if (d.ga4) a.ga4 = d.ga4;
   if (d.meta) a.meta = d.meta;
@@ -56,7 +60,12 @@ const OTHER_GOAL = '(a goal you named)';
 const goalName = v => GOALS[norm(v)] || OTHER_GOAL;
 const proofOf = p => (p === 'proven' ? 'proven' : 'partly');
 
-export function analyse(st, now) {
+const CHECK_MODULES = await loadCheckModules();      // the new check modules, found inside the package; none runs unless the flag file says served:true
+const NO_INPUT = () => ({ contract: 'registry-v1', window: null, thresholds: loadThresholds(), cod: { partly_paid_counts: null, host_prompt: false, counts_as_cod: [] },
+  sources: Object.fromEntries(SOURCES.map(x => [x.id, { state: 'not_started', reason: 'not_started', route: null, passes: false, account: null, figures: {}, lists: {} }])) });
+
+export function analyse(st, nowArg, { thresholds = loadThresholds(), checkInput = null, modules = CHECK_MODULES, flags = loadFlags() } = {}) {
+  const now = typeof nowArg === 'function' ? nowArg : () => nowArg;      // a clock function, or a fixed time in milliseconds
   const d = st.data;
   const today = isoDay(now());
   const win = st.store?.window?.from ? range(st.store.window.from, st.store.window.to) : null;
@@ -101,14 +110,14 @@ export function analyse(st, now) {
   }
 
   // ---- engine accounts checks
-  const accounts = buildAccounts(d, st);
+  const accounts = buildAccounts(d, st, thresholds);
   let leaks = [];
   if (Object.keys(accounts).length > 1) { try { leaks = engineFindings({ accounts }).leaks; } catch { leaks = []; } }
   const L = id => leaks.find(l => l.id === id);
   const has13 = id => results[id].state === 'not_run';
 
   // check 3
-  if (sh && d.meta?.purchase) {
+  if (sh && sh.paymentKnown !== false && d.meta?.purchase) {      // payment method not seen: this check stays not_run (Not checked)
     const l = L('meta_counts_refused_cod');
     if (l && !ps.metaCancelFound) {
       const f = l.facts;
@@ -117,7 +126,7 @@ export function analyse(st, now) {
     } else if (!l || ps.metaCancelFound) { if (d.meta.purchase.browser + d.meta.purchase.server > 0 || ps.metaCancelFound) clean('meta_counts_refused_cod'); }
   }
   // check 2 (new): outcome events never reach the platforms
-  if (sh && (ship.length || d.meta || d.gads)) {
+  if (sh && sh.paymentKnown !== false && (ship.length || d.meta || d.gads)) {      // reads cash-on-delivery cancellations: not checked when payment is not seen
     const gate = returned + (sh.codCancelled || 0);
     if (ps.metaFound || ps.googleFound || gate < 10) clean('outcome_event_missing');
     else {
@@ -202,9 +211,15 @@ export function analyse(st, now) {
       proofClass: lead.proof === 'partly' ? 1 : hasNumber ? 0 : 2 });
   }
   const chain = i => PLACES.chain.indexOf(i);
-  list.sort((a, b) => a.proofClass - b.proofClass || chain(a.link) - chain(b.link) || PLACES.owners.indexOf(a.owner) - PLACES.owners.indexOf(b.owner)
+  // addendum 3 section 3.4: when the owner confirmed a Google Analytics read (the drive reader sets the cleaned property name on its source) and check 9 fires, the report opens with it
+  const gaFirst = !!st.sources?.google_analytics?.property;
+  const lead9 = f => (gaFirst && f.id === 'google_purchase_unseen' ? 0 : 1);
+  list.sort((a, b) => lead9(a) - lead9(b) || a.proofClass - b.proofClass || chain(a.link) - chain(b.link) || PLACES.owners.indexOf(a.owner) - PLACES.owners.indexOf(b.owner)
     || a.priority.localeCompare(b.priority) || (a.id < b.id ? -1 : 1));
-  return { results, list, ps, win, tool, returned, today, hasShipping: ship.length > 0 };
+  // ---- the NEW cross-source checks (addendum 4, section 6): absent from every report unless data/checks-flags.json has served:true and the check is not in `off`. Not rendered here: their wording is PROPOSED (H2).
+  const newChecks = [];
+  if (flags.served === true) for (const m of modules) { const r = runModule(m, checkInput ? checkInput() : NO_INPUT(), flags); if (r) newChecks.push(r); }
+  return { results, list, ps, win, tool, returned, today, hasShipping: ship.length > 0, newChecks };
 }
 
 // ---- sentences for one check result (wording.json only)

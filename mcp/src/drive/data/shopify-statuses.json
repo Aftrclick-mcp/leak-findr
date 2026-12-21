@@ -1,0 +1,35 @@
+{
+ "_note": "Shopify's own badge names on the Orders list, a closed list. One edit here fixes a wrong name; no code change. Seen on the dev store 20 Dec 2026: Paid, Payment pending, Unfulfilled. The rest are Shopify's other names, not yet seen in a run (VERIFY).",
+ "payment": [
+  "Paid",
+  "Payment pending",
+  "Authorized",
+  "Partially paid",
+  "Refunded",
+  "Partially refunded",
+  "Voided",
+  "Unpaid",
+  "Expired",
+  "Pending",
+  "Failed"
+ ],
+ "fulfilment": [
+  "Unfulfilled",
+  "Fulfilled",
+  "Partially fulfilled",
+  "Scheduled",
+  "On hold",
+  "Returned",
+  "In progress",
+  "Request declined",
+  "Pending fulfillment",
+  "Fulfillment not required",
+  "Return in progress",
+  "Return requested",
+  "Return declined",
+  "Return failed",
+  "Restocked",
+  "Open",
+  "Closed"
+ ]
+}

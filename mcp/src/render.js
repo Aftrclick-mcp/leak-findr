@@ -136,7 +136,7 @@ function placesLines(model, gapRows) {
   return lines;
 }
 
-function youSaid(problems, fl, st) {
+export function youSaid(problems, fl, st) {
   const fit = new Map(), nofit = [];
   for (const id of problems || []) {
     const ids = WORDING.you_said_fits[id] || [];
@@ -172,7 +172,7 @@ export function buildModel(st0, now) {
 }
 
 const labelOf = f => (f.lead.proof === 'partly' ? T.label_partly : !f.t.number ? T.label_setting : null);
-function head(f, n) {
+export function head(f, n) {
   const why = ['Why: ' + [`${f.t.from} → ${f.t.to}`, f.t.cause, f.t.number, labelOf(f)].filter(Boolean).join(' · ')];
   return [`${n}. ${f.t.opening}`, ...why, ...(f.limit ? [f.limit] : [])];
 }

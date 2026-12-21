@@ -190,7 +190,7 @@
    "read": [
     "{googleHeard} purchases in Google Analytics, {orders} orders in Shopify ({window})."
    ],
-   "not_read": "the purchase tag: Google Tag Manager, Tags",
+   "not_read": "Tag Manager tags",
    "affects": null,
    "number": "{googleHeard} of {orders} orders heard (cancelled orders included), {window}"
   },

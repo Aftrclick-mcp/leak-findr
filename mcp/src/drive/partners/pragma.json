@@ -1,0 +1,87 @@
+{
+ "partner": "pragma",
+ "label": "Pragma",
+ "status": "headings from the pragma-ndr recipe export.columns; no other fields mapped (NDR report only)",
+ "detect": {
+  "all": [
+   "order_id",
+   "status"
+  ],
+  "any": [
+   "ndr"
+  ],
+  "marker_headings": [
+   "Action Taken",
+   "Attempts"
+  ]
+ },
+ "columns": {
+  "order_id": [
+   "Order ID"
+  ],
+  "status": [
+   "NDR Status",
+   "Status"
+  ],
+  "courier_name": [
+   "Courier"
+  ],
+  "created": [
+   "NDR Date",
+   "Created At"
+  ],
+  "ndr": [
+   "NDR Status"
+  ]
+ },
+ "never_read": [
+  "Customer Name",
+  "Phone",
+  "Mobile",
+  "Address",
+  "Email"
+ ],
+ "status_order": [
+  "rto",
+  "delivered",
+  "ndr",
+  "in_transit"
+ ],
+ "status_map": {
+  "rto": [
+   "rto",
+   "return to origin"
+  ],
+  "delivered": [
+   "delivered"
+  ],
+  "ndr": [
+   "ndr",
+   "pending",
+   "open",
+   "undelivered",
+   "re attempt",
+   "reattempt"
+  ],
+  "in_transit": [
+   "in transit"
+  ]
+ },
+ "payment_map": {
+  "cod": [
+   "cod",
+   "cash on delivery"
+  ],
+  "prepaid": [
+   "prepaid"
+  ]
+ },
+ "ndr_open": [
+  "ndr",
+  "pending",
+  "open",
+  "undelivered",
+  "re attempt",
+  "reattempt"
+ ]
+}

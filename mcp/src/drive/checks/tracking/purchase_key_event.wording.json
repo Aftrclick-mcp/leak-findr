@@ -1,0 +1,6 @@
+{
+ "proposed": true,
+ "id": "n_purchase_key_event",
+ "fired": "Google Analytics does not mark a purchase as a key event.",
+ "note": "PROPOSED wording (H2(e)): hers to approve. Not served while checks-flags.json has served:false."
+}

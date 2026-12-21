@@ -1,0 +1,6 @@
+{
+ "proposed": true,
+ "id": "n_conversion_status",
+ "fired": "Google Ads says a purchase it counts is not set up right.",
+ "note": "PROPOSED wording (H2(e)): hers to approve. Not served while checks-flags.json has served:false."
+}
