@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Aftrclick-mcp/leak-findr",
   "title": "Leak Findr by aftrclick",
-  "description": "Finds where a D2C store's ad, analytics and shipping tools stop talking, inside your AI app.",
+  "description": "Leak Findr by aftrclick finds where a D2C store's ad, analytics and shipping tools stop talking.",
   "version": "0.5.2",
   "websiteUrl": "https://aftrclick.com",
   "repository": {
