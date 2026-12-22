@@ -51,11 +51,13 @@ Claude Code: add this to `.mcp.json` in your project, or in `~/.claude.json`.
   "mcpServers": {
     "leak-findr": {
       "command": "npx",
-      "args": ["-y", "github:Aftrclick-mcp/leak-findr"]
+      "args": ["-y", "leak-findr-mcp@0.5.1"]
     }
   }
 }
 ```
+
+This installs Leak Findr from npm (package `leak-findr-mcp`). To install straight from this repository instead, use `"args": ["-y", "github:Aftrclick-mcp/leak-findr"]`.
 
 Claude Desktop: add the same block to `claude_desktop_config.json` (Settings, Developer, Edit Config), then restart Claude Desktop.
 

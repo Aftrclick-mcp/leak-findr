@@ -110,14 +110,14 @@
  "missing_heading": "{name}: not checked. A column this check needs is missing from the file.",
  "held_reply": "Shipping is held for your privacy word, so nothing was read. Tell the owner it is not checked and move on.",
  "export": {
-  "shopify": "In Shopify, open Orders, choose Export, then Orders by date, set your dates, choose CSV for Excel, Numbers, or other spreadsheet programs, and choose Export orders. Shopify emails you the file: download it and give it to your AI tool.",
-  "meta_ads": "In Meta Ads Manager, open Campaigns, then Columns, then Performance (it must show Amount spent, Purchases and Purchase conversion value). Choose Export, Export table data, CSV, Export, and give the downloaded file to your AI tool.",
-  "meta_events": "This one has no file to export. Ask your AI tool to read Events Manager on screen: the events list, the last 28 days, and the purchase event page.",
-  "google_ads": "In Google Ads, open Goals, Conversions, Summary, download the table as a CSV file (Download, then .csv), and give the file to your AI tool. For campaigns, bidding and audiences there is no export: ask your AI tool to read those pages on screen.",
-  "google_analytics": "In Google Analytics, open Reports, Engagement, Events, then Share, Download file, CSV, for your dates, and give the file to your AI tool.",
+  "shopify": "In Shopify, open Orders, choose Export, then Orders by date, set your dates, choose CSV for Excel, Numbers, or other spreadsheet programs, and choose Export orders. Shopify downloads the file or emails you a link to it: save it and give it to your AI tool.",
+  "meta_ads": "In Meta Ads Manager, open Campaigns, click Breakdown and tick Day under Popular, then Columns, then Performance (it must show Amount spent, Purchases and Purchases conversion value). Click the small arrow beside the download icon, choose Export as .csv, and give the downloaded file to your AI tool.",
+  "meta_events": "This one has no file to export. Open Events Manager, then Datasets, your dataset and its Overview tab, set the last 28 days, and have the events list read on screen (an AI tool can read it for you).",
+  "google_ads": "This one has no file to download. Open Google Ads, then Goals, Conversions, All conversions (not Summary), set your dates, and have the conversions table read on screen (an AI tool can read it for you). For campaigns, bidding and audiences there is no export either: ask your AI tool to read those pages on screen.",
+  "google_analytics": "In Google Analytics, open Reports, then Business objectives, View user engagement & retention, Events (some properties show Engagement, Events), then Share this report, Download File, Download CSV, for your dates, and give the file to your AI tool.",
   "tag_manager": "In Google Tag Manager, open Admin, then Export Container, download the JSON file, and give it to your AI tool.",
   "search_console": "In Search Console, open the Pages report, choose Export, download the file, and give it to your AI tool.",
-  "shipping": "In your shipping tool, open Reports and download the orders, shipments, returns, cash-on-delivery and weight reports, and give the files to your AI tool."
+  "shipping": "In Shiprocket, open Orders, then the All tab, set the dates (the last 30 days if it offers no more), and click the download icon at the top right. The file may arrive by email and is also under Reports; if it is Excel, open it and save it as CSV. Give the file to your AI tool. In another shipping tool, download its orders report."
  },
  "source_not_export": "{label}: not checked. {reason}To check it: {export}",
  "source_partial": "{label}: only partly read ({what}). To read all of it: {export}",

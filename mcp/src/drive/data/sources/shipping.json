@@ -146,6 +146,10 @@
     },
     "days_total": {
      "type": "count"
+    },
+    "days_parcels": {
+     "type": "count",
+     "optional": true
     }
    },
    "feeds": [

@@ -1,6 +1,6 @@
 {
   "name": "leak-findr-mcp",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Leak Findr by aftrclick: a free audit of your D2C store, run by your own AI app. Finds where your store and your ad, analytics and shipping tools stop talking to each other.",
   "author": {
     "name": "aftrclick",

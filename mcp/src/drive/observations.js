@@ -59,7 +59,7 @@ export function shopifyLines(memory, view) {
       S.say(fmt(W.weeks, { list: items.join(', ') }), item);
       const st = count(live, 'financial'); S.say(fmt(W.status, { list: [...st].map(([k, v]) => `${human(k)} ${v}`).join(', ') }), item);
       const cod = live.filter(r => r.payment === 'cod').length, pre = live.filter(r => r.payment === 'prepaid').length, unk = live.length - cod - pre;
-      if (cod + pre > 0) S.say(fmt(W.pay, { cod: n0(cod), prepaid: n0(pre), unknown: unk ? fmt(W.pay_unknown, { n: unk }) : '' }), item);
+       if (cod + pre > 0) { S.say(fmt(W.pay, { cod: n0(cod), prepaid: n0(pre), unknown: unk ? fmt(W.pay_unknown, { n: unk }) : '' }), item); S.used.add('f:file_cod_orders'); S.used.add('f:file_prepaid_orders'); }      // same facts as the file's own counts: said once
       const rto = live.filter(r => r.rto_tag === true).length; if (rows.some(r => 'rto_tag' in r)) S.say(fmt(W.rto, { n: rto }), item);
       const unsent = live.filter(r => r.fulfillment === 'unfulfilled').length; S.say(fmt(W.unsent, { n: unsent }), item);
       const total = sum(live, 'total'); if (total > 0) S.say(fmt(W.value, { amount: money(total) }), item);
@@ -262,22 +262,95 @@ function storeWalkLines(view, _win, ctx = {}) {
 
 const SPECIFIC = { store_walk: storeWalkLines, meta_events: metaEventsLines, tag_manager: tagManagerLines, meta_ads: metaAdsLines, google_ads: googleAdsLines, google_analytics: googleAnalyticsLines, search_console: searchConsoleLines };
 
-// The generic lines: whatever a reader kept that no specific line used still prints (every figure by name, every list by size and its number columns).
-function rest(S, defOf) {
-  const G = OW.generic;
-  for (const [n, f] of Object.entries(S.view.figures)) if (!S.used.has('f:' + n)) S.say(fmt(G.figure, { name: human(n), value: typeof f.value === 'boolean' ? (f.value ? OW.yes : OW.no) : f.value }), f);
-  for (const [pid, l] of Object.entries(S.view.lists)) if (!S.used.has('l:' + pid)) {
-    const def = defOf?.pages?.[pid], fields = Object.entries(def?.fields || {});
-    let t = fmt(G.list, { n: l.rows.length, name: human(pid) });
-    // up to 15 rows are listed in full (a campaign name or an ID-like name is never printed); longer lists are added up by their number columns
-    if (l.rows.length <= 15) {
-      const show = fields.filter(([k]) => k !== 'name');
-      t += ' ' + l.rows.map(r => show.filter(([k]) => k in r).map(([k, fd]) => `${human(k)} ${typeof r[k] === 'boolean' ? (r[k] ? OW.yes : OW.no) : (fd.type === 'money' ? money(r[k]) : r[k])}`).join(', ')).join('; ') + '.';
+// The plain lines (0.5.1, ledger L175): whatever a reader kept that no specific line used is told in the owner's words, from `figures` and `lists` in observations.wording.json (one entry per key, by source).
+// A key with no entry prints NOTHING (never the raw key); tests/mcp-plain-report-lines.test.js fails when a declared key has neither a specific line nor an entry. An entry may be a sentence with {v},
+// a {yes, no} pair for a flag, or {hide: true}. A list entry has `text` with {rows}, `row`, optional `many` (more than 15 rows), or is count-only (`text` with {n}, {sum_<field>}, {kinds}).
+// Fields of type id or order_no are never printed (names, places, pages, order numbers); the one exception an entry may name in `allow` is the last four characters of a tracking ID.
+const MAX_ROWS = 15;
+const NEVER_PRINT = new Set(['id', 'order_no']);
+const typeOfFigure = (def, k) => { for (const p of Object.values(def?.pages || {})) if (p.figures && p.figures[k]) return p.figures[k].type; return def?.file?.figures?.[k]?.type; };
+function showValue(type, v) {
+  if (typeof v === 'boolean') return v ? OW.yes : OW.no;
+  if (type === 'count') return n0(v);
+  if (type === 'num2') return n1(v);
+  if (type === 'money') return money(v);
+  if (type === 'day') return dayMonth(v);
+  if (type === 'enum') return String(v).toLowerCase();
+  return String(v);
+}
+// "|" in a list template separates clauses. A clause whose value is missing is left out (never "not read" in the middle of a sentence); a missing first clause drops the whole text.
+function clauses(t, vars) {
+  const parts = String(t).split('|'), out = [];
+  for (let i = 0; i < parts.length; i++) {
+    const ok = !/\{\w+\}/.test(parts[i].replace(/\{(\w+)\}/g, (m, k) => (k in vars ? '' : m)));
+    if (!ok) { if (i === 0) return ''; continue; }
+    out.push(fmt(parts[i], vars));
+  }
+  return out.join('').replace(/:,\s*/g, ': ').replace(/\s+([.,])/g, '$1');
+}
+// A count of one reads as one ("1 parcel was ...", "1 trigger fires ...").
+const SING = { parcels: 'parcel', orders: 'order', ads: 'ad', triggers: 'trigger', sitelinks: 'sitelink', products: 'product', checkouts: 'checkout', customers: 'customer', buyers: 'buyer', visits: 'visit', pages: 'page', audiences: 'audience', conversions: 'conversion', partners: 'partner', apps: 'app', IDs: 'ID', versions: 'version', payouts: 'payout', days: 'day', weeks: 'week', reasons: 'reason', issues: 'issue', kinds: 'kind', channels: 'channel', couriers: 'courier', states: 'state', regions: 'region', places: 'place', purchases: 'purchase', clicks: 'click', views: 'view', events: 'event', items: 'item', 'device types': 'device type', changes: 'change', disputes: 'dispute' };
+const MID_RE = new RegExp('(?<![\\d.,\\u20b9])\\b1 (' + Object.keys(SING).sort((a, b) => b.length - a.length).join('|') + ')\\b', 'g');
+const NOUN_RE = new RegExp('\\b(' + Object.keys(SING).sort((a, b) => b.length - a.length).join('|') + ')\\b');
+const VERB = { were: 'was', are: 'is', have: 'has', fire: 'fires', sit: 'sits' };
+function agree(t) {
+  let x = String(t);
+  if (/^1 /.test(x)) {
+    if (!/^1 of /.test(x)) x = x.replace(NOUN_RE, w => SING[w]);
+    x = x.replace(/\b(were|are|have|fire|sit)\b/, v => VERB[v]);
+  }
+  return x.replace(MID_RE, (m, w) => '1 ' + SING[w]);
+}
+function listLine(e, l, def, pid) {
+  const rows = l.rows || [], fields = def?.pages?.[pid]?.fields || {};
+  if (!rows.length || !e || e.hide) return '';
+  if (e.row && rows.length > MAX_ROWS && !e.many) return '';      // never show a cut-off list as if it were whole
+  const allow = new Set(e.allow || []);
+  const printable = k => !!fields[k] && (!NEVER_PRINT.has(fields[k].type) || allow.has(k));
+  const cell = (r, k) => (k in r && printable(k) ? (fields[k].type === 'enum' ? String(r[k]) : showValue(fields[k].type, r[k])) : null);      // a word from a closed list reads as the list has it, in a row
+  const rowText = r => {
+    const vars = {};
+    for (const k of Object.keys(fields)) { const c = cell(r, k); if (c !== null) vars[k] = c; }
+    if (e.special === 'courier') {
+      if (vars.courier === 'Other') vars.courier = 'Other couriers';
+      // an average is told only when the days cover exactly the parcels it is divided by (days_parcels: delivered parcels that had both dates)
+      vars.avg_clause = num(r.days_parcels) > 0 && r.days_total !== undefined ? fmt(e.avg_clause, { avg: n1(num(r.days_total) / num(r.days_parcels)) }) : '';
     }
-    else for (const [k, fd] of fields) if (['count', 'num2', 'money'].includes(fd.type) && l.rows.some(r => k in r)) t += fmt(G.list_sum, { field: human(k), total: n1(sum(l.rows, k)) });
-    S.say(t, l);
+    return clauses(e.row, vars);
+  };
+  const vars = { n: n0(rows.length) };
+  for (const [k, fd] of Object.entries(fields)) {
+    if (!['count', 'num2', 'money'].includes(fd.type)) continue;
+    const have = rows.filter(r => k in r);
+    if (!have.length) continue;
+    vars['sum_' + k] = (have.length < rows.length ? 'at least ' : '') + showValue(fd.type, sum(have, k));      // rows that did not carry a value are never counted as 0
+  }
+  if (e.kinds) { const m = new Map(); for (const r of rows) if (r[e.kinds] !== undefined) m.set(String(r[e.kinds]).toLowerCase(), (m.get(String(r[e.kinds]).toLowerCase()) || 0) + 1); vars.kinds = [...m].map(([k, v]) => `${k} ${v}`).join(', '); }
+  if (e.special === 'versions') { const d = rows.map(r => r.published).filter(Boolean).sort(); if (d.length) vars.last = dayMonth(d[d.length - 1]); }
+  const long = !!e.many && rows.length > MAX_ROWS, t = long ? e.many : e.text;
+  if (e.row && !long) { const shown = rows.slice(0, MAX_ROWS).map(rowText).filter(Boolean); if (!shown.length) return ''; vars.rows = shown.join('; '); }
+  return agree(clauses(t, vars));
+}
+function rest(S, defOf, sid) {
+  const FW = OW.figures?.[sid] || {}, LW = OW.lists?.[sid] || {};
+  for (const [n, f] of Object.entries(S.view.figures)) {
+    if (S.used.has('f:' + n)) continue;
+    const e = FW[n]; if (!e || e.hide) continue;
+    const type = typeOfFigure(defOf, n);
+    let text;
+    if (typeof e === 'object' && 'yes' in e) text = f.value ? e.yes : e.no;
+    else { const t = typeof e === 'string' ? e : e.text; let v = showValue(type, f.value); if (e.map && e.map[String(f.value)] !== undefined) v = e.map[String(f.value)]; text = fmt(t, { v }); }
+    S.say(typeOfFigure(defOf, n) === 'count' || typeOfFigure(defOf, n) === 'num2' ? agree(text) : text, f);
+  }
+  for (const [pid, l] of Object.entries(S.view.lists)) {
+    if (S.used.has('l:' + pid)) continue;
+    const text = listLine(LW[pid], l, defOf, pid);
+    if (text) S.say(text, l);
   }
 }
+
+// For the test: the plain lines for one source's view, as rest() tells them when no specific line used anything.
+export function plainLines(id, view, def) { if (!OW) return []; const S = make(view); rest(S, def, id); return S.out; }
 
 // readers: { id: reader|null }, defs: { id: def }, labels: { id: 'Meta Ads' }. Returns [{ id, label, state, lines }] for every source that has anything to show. Null where the wording file is not in the package.
 export function observations({ readers, defs = {}, memory, labels, logo = null, answers = [] }) {
@@ -291,7 +364,7 @@ export function observations({ readers, defs = {}, memory, labels, logo = null, 
     const shopRead = id === 'shopify' && memory?.sources?.shopify?.state === 'read';
     if (view.state === 'none' && !shopRead) { if (mine) res.push({ id, label: labels?.[id] || id, state: 'owner_answer', lines: mine.lines.map(t => fmt(OW.line, { text: t, label: OW.label.owner_answer })), partial: [] }); continue; }
     const S = id === 'shopify' ? shopifyLines(memory, view) : (SPECIFIC[id] || (v => make(v)))(view, memory?.store?.window, { logo });
-    rest(S, defs[id]);
+    rest(S, defs[id], id);
     if (mine) S.out.unshift(...mine.lines.map(t => fmt(OW.line, { text: t, label: OW.label.owner_answer })));
     if (!S.out.length) continue;
     const partial = Object.entries(view.lists).filter(([, l]) => l.label === 'partial').map(([pid, l]) => ({ page: pid, n: l.n, of: l.of }));

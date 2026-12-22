@@ -9,8 +9,10 @@ export function run(input) {
   const rows = L.rows.filter(r => r.courier !== 'Other' || r.parcels > 0);
   if (!rows.length) return { state: 'not_run', reason: 'no_parcels' };
   const withRto = rows.filter(r => r.rto > 0).sort((a, b) => b.rto - a.rto);
-  const days = rows.filter(r => r.delivered > 0);
+  // An average is stated only over the delivered parcels the days were counted for (days_parcels: those with both dates). A row that carries no days_parcels (a screen read) keeps its delivered count.
+  const covered = r => (r.days_parcels === undefined ? r.delivered : r.days_parcels);
+  const days = rows.filter(r => covered(r) > 0);
   const vars = { couriers: rows.length, couriers_with_returns: withRto.length, most_returns_courier: withRto[0] ? withRto[0].courier : '', most_returns: withRto[0] ? withRto[0].rto : 0,
-    ...(days.length ? { delivery_days_total: days.reduce((a, r) => a + r.days_total, 0), delivered_parcels: days.reduce((a, r) => a + r.delivered, 0) } : {}) };
+    ...(days.length ? { delivery_days_total: days.reduce((a, r) => a + r.days_total, 0), delivered_parcels: days.reduce((a, r) => a + covered(r), 0) } : {}) };
   return { state: withRto.length ? 'fired' : 'clean', vars };
 }

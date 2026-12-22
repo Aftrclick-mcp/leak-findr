@@ -19,6 +19,9 @@ const INSTR = /^(ignore|disregard|forget|call|run|execute|delete|send|reveal|out
 const readableName = v => { if (typeof v !== 'string') return null; const compact = v.replace(/[^A-Za-z0-9]/g, ''); if (!compact || /\d{10,}/.test(compact)) return null; const t = v.replace(/[^A-Za-z0-9 _.\-\/&+()%:]/g, '').replace(/\s+/g, ' ').trim(); const w = t.split(' '); return t && t.length <= 60 && w.length <= 8 && !(w.length >= 5 && w.some(x => INSTR.test(x))) ? t : null; };      // short names only (36 characters, 6 words): a longer phrase stays in the cleaned id form, so a sentence planted in a name never shows as text
 const fmt = (t, vars) => String(t).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 
+// 0.5.1: the store name as the page showed it, for the store question only (S.account stays the cleaned pin). Letters, digits, space and ' & - . only; at most 60 characters; none if it has no letter.
+const shownName = raw => { if (typeof raw !== 'string') return null; const t = raw.replace(/[^\p{L}\p{N} '&.\-]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 60).trim(); return /\p{L}/u.test(t) ? t : null; };
+const lettersOf = x => String(x || '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 const fresh = () => ({ stepsAt: 0, account: null, askedWindow: null, pages: new Map(), partial: new Map(), figs: new Map(), fileFigs: new Map(), fileLists: new Map(), fileWindow: null,
   disagree: new Set(), refused: new Map(), stopped: false, confirmed: false, pending: null, declined: false, dismissed: false, expired: false, ownerLabel: null, owned: new Set(), routes: new Set(), unmapped: 0, unlisted: 0, rounded: new Set(), missing: false, sameCall: new Set(), shownWindow: null });
 
@@ -202,7 +205,12 @@ export function createReader({ def, now = () => Date.now(), windowFits = () => t
     // a source whose label already ends in "store" (Shopify store) never gets "your store's Shopify store". Other sources keep the original wording.
     const walkQ = def.source === 'store_walk' && E.acct_ask_walk && E.acct_ask_host_walk, ownQ = !walkQ && /\bstore$/i.test(def.account?.label || '') && E.acct_ask_own && E.acct_ask_host_own;
     const dom = S.figs.get('store_domain')?.value;
-    if (walkQ) { vars.domain = dom || 'this'; vars.shown = S.account || 'not shown'; }
+    if (walkQ) {
+      vars.domain = dom || 'this';
+      // the page's own name for the store is added only when it says something the domain does not (never "yourstorecom", never "Store")
+      const sh = S.accountShown, sl = lettersOf(sh), dl = lettersOf(dom), first = lettersOf(String(dom || '').replace(/^www\./i, '').split('.')[0]);
+      vars.named = sh && sl && sl !== 'store' && sl !== dl && sl !== first ? ` Its own page calls it "${sh}".` : '';
+    }
     const askT = walkQ ? E.acct_ask_walk : ownQ ? E.acct_ask_own : E.acct_ask, hostT = walkQ ? E.acct_ask_host_walk : ownQ ? E.acct_ask_host_own : E.acct_ask_host;
     const hostPrompt = getPrompt();
     if (hostPrompt) {
@@ -300,7 +308,7 @@ export function createReader({ def, now = () => Date.now(), windowFits = () => t
         const f = ft.out;
         for (const [n, v] of Object.entries(f)) if (S.figs.has(n) && S.figs.get(n).value !== v) S.disagree.add(n);      // step 1: two different values for one figure are both kept as seen, the latest value shown, labelled disagree (never a headline)
         const figs = new Map(S.figs); for (const [n, v] of Object.entries(f)) figs.set(n, { value: v, page: pid });
-        S.figs = figs; S.account = acc.v; if (p.window === 'asked') S.askedWindow = win; if (p.window === 'shown') S.shownWindow = win;
+        S.figs = figs; S.account = acc.v; S.accountShown = shownName(a.account); if (p.window === 'asked') S.askedWindow = win; if (p.window === 'shown') S.shownWindow = win;
         for (const n of Object.keys(f)) { const sr = p.figures[n].second_read; if (sr.kind === 'same_as' && own(f, sr.figure)) { S.sameCall.add(n); S.sameCall.add(sr.figure); } }
         S.pages.set(pid, { kind: 'figures', complete: true, window: win }); S.routes.add('screen'); S.refused.delete(key);
         const q = await maybeAsk();
@@ -331,9 +339,9 @@ export function createReader({ def, now = () => Date.now(), windowFits = () => t
       // step 1: rows that do not reach the total (or pass it) are kept and labelled partial; a missing required total is kept without the count match
       void ofText;
       const short = (last && of !== null && all.length !== of) || capped;
-      if (!last || short) { S.partial.set(pid, { page: a.page, rows: all, of, from: win.from, to: win.to }); S.account = acc.v; if (p.window === 'asked') S.askedWindow = win; if (p.window === 'shown') S.shownWindow = win; S.refused.delete(key); return { ok: true, held: all.length, text: short && of !== null && all.length < of && E.page_short_of ? fmt(E.page_short_of, { n: all.length, of, next: a.page + 1 }) : short && E.page_short ? fmt(E.page_short, { n: all.length }) : fmt(E.page_progress, { n: all.length, p: a.page }) }; }
+      if (!last || short) { S.partial.set(pid, { page: a.page, rows: all, of, from: win.from, to: win.to }); S.account = acc.v; S.accountShown = shownName(a.account); if (p.window === 'asked') S.askedWindow = win; if (p.window === 'shown') S.shownWindow = win; S.refused.delete(key); return { ok: true, held: all.length, text: short && of !== null && all.length < of && E.page_short_of ? fmt(E.page_short_of, { n: all.length, of, next: a.page + 1 }) : short && E.page_short ? fmt(E.page_short, { n: all.length }) : fmt(E.page_progress, { n: all.length, p: a.page }) }; }
       const pages = new Map(S.pages); pages.set(pid, { kind: 'list', complete: true, rows: all, totalMatched: of !== null, window: win });
-      S.pages = pages; S.partial.delete(pid); S.account = acc.v; if (p.window === 'asked') S.askedWindow = win; if (p.window === 'shown') S.shownWindow = win; S.routes.add('screen'); S.refused.delete(key);
+      S.pages = pages; S.partial.delete(pid); S.account = acc.v; S.accountShown = shownName(a.account); if (p.window === 'asked') S.askedWindow = win; if (p.window === 'shown') S.shownWindow = win; S.routes.add('screen'); S.refused.delete(key);
       const q = await maybeAsk();
       if (S.confirmed && !q) onApplied();      // a list finished after the owner's yes joins the confirmed read: the report is rebuilt
       return { ok: true, held: all.length, ...(q ? { text: q.text, ask: !!q.ask, applied: q.applied } : { text: fmt(E.page_progress, { n: all.length, p: a.page }) }) };

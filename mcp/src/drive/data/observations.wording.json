@@ -161,9 +161,292 @@
   "logo_failed": "The store's logo could not be taken for the top of this report, so the first letter of the store name is shown: {why}.",
   "logo": "The store logo is served from {host}."
  },
- "generic": {
-  "figure": "{name}: {value}.",
-  "list": "{n} rows read from {name}.",
-  "list_sum": " Added up, {field} is {total}."
+ "_plain_note": "0.5.1 (ledger L175, spec lf-plain-report-lines-0.5.1): `figures` and `lists`, by source id and key, replace the old generic block. An entry is a sentence with {v}, a {yes, no} pair for a flag, or {hide: true}. A key with no entry prints nothing. The test tests/mcp-plain-report-lines.test.js fails if a declared key has neither a specific line nor an entry.",
+ "figures": {
+  "shipping": {
+   "shipments": "{v} parcels in your file.",
+   "shipments_not_cancelled": "{v} parcels in your file were not cancelled.",
+   "file_cod_parcels": "{v} parcels were cash on delivery.",
+   "file_prepaid_parcels": "{v} parcels were paid online.",
+   "file_delivered_cod": "{v} cash on delivery parcels were delivered.",
+   "file_delivered_prepaid": "{v} parcels paid online were delivered.",
+   "file_rto_cod": "{v} cash on delivery parcels were sent back or are on their way back.",
+   "file_rto_prepaid": "{v} parcels paid online were sent back or are on their way back.",
+   "file_ndr_open": "{v} parcels have a failed delivery attempt that is still open.",
+   "file_cod_delivered_amount": "Delivered cash on delivery parcels were worth {v}.",
+   "file_cod_remitted_amount": "The courier has paid you {v} of the cash it collected.",
+   "file_weight_disputes": "{v} parcels were charged by the courier for a weight difference.",
+   "file_weight_disputed_amount": "The courier's weight-difference charges come to {v}.",
+   "ndr_open": "{v} parcels have a failed delivery attempt that is still open.",
+   "ndr_filter_count": "The courier's filter shows {v} parcels with a failed delivery attempt.",
+   "ndr_cod_amount": "Cash on delivery parcels with a failed delivery attempt are worth {v}.",
+   "rto_cod": "{v} cash on delivery parcels were sent back or are on their way back.",
+   "rto_prepaid": "{v} parcels paid online were sent back or are on their way back.",
+   "pending_amount": "{v} of cash on delivery money is still to be paid out to you.",
+   "disputes_open": "{v} weight disputes are open.",
+   "disputed_amount": "Open weight disputes come to {v}.",
+   "cod_verification_on": {
+    "yes": "Cash on delivery verification is on in your courier tool.",
+    "no": "Cash on delivery verification is off in your courier tool."
+   },
+   "return_prediction_on": {
+    "yes": "Return prediction is on in your courier tool.",
+    "no": "Return prediction is off in your courier tool."
+   },
+   "return_freight_amount": "Your courier dashboard shows {v} for return freight.",
+   "cod_delivered_amount": "Your courier dashboard shows {v} of cash on delivery delivered.",
+   "dispatch_days_delivered": "Parcels that were delivered took {v} days on average from order to dispatch.",
+   "dispatch_days_returned": "Parcels that came back took {v} days on average from order to dispatch."
+  },
+  "shopify": {
+   "file_cod_orders": "{v} orders in your file were paid on delivery.",
+   "file_prepaid_orders": "{v} orders in your file were paid online.",
+   "file_partly_paid_orders": "{v} orders in your file were only part paid.",
+   "product_count": "Your store has {v} products.",
+   "customer_count": "{v} customers in your store.",
+   "filter_cod_count": "Shopify's orders list shows {v} paid on delivery.",
+   "filter_prepaid_count": "Shopify's orders list shows {v} paid online.",
+   "filter_partly_paid_count": "Shopify's orders list shows {v} part paid.",
+   "partly_paid_cod_count": "{v} of the part-paid orders are cash on delivery.",
+   "partly_paid_prepaid_count": "{v} of the part-paid orders were paid online.",
+   "cod_enabled": {
+    "yes": "Cash on delivery is on in your store settings.",
+    "no": "Cash on delivery is off in your store settings."
+   },
+   "cod_fee": "Your cash on delivery fee is {v}.",
+   "abandoned_checkouts": "{v} checkouts were started and not finished.",
+   "repeat_buyers": "{v} buyers have ordered more than once.",
+   "cancelled_orders": "{v} orders were cancelled.",
+   "refunded_orders": "{v} orders were refunded.",
+   "orders_waiting_to_ship": "{v} orders are waiting to be sent.",
+   "sessions_total": "Shopify counts {v} visits to your store.",
+   "sessions_added_to_cart": "{v} visits added something to the cart.",
+   "sessions_reached_checkout": "{v} visits reached checkout.",
+   "sessions_completed": "{v} visits ended in an order.",
+   "dispatch_days_average": "Orders take {v} days on average to be sent.",
+   "dispatch_days_slowest": "The slowest order took {v} days to be sent."
+  },
+  "meta_ads": {},
+  "meta_events": {
+   "shop_capi_on": {
+    "yes": "Your store's own settings show Meta's Conversions API as on.",
+    "no": "Your store's own settings show Meta's Conversions API as off."
+   },
+   "shop_pixel_on": {
+    "yes": "Your store's own settings show the Meta pixel as on.",
+    "no": "Your store's own settings show the Meta pixel as off."
+   }
+  },
+  "google_ads": {
+   "billing_state": {
+    "text": "Billing shows as {v}.",
+    "map": {
+     "Other": "a state we could not name"
+    }
+   },
+   "merchant_disapproved": "{v} products are disapproved in Google Merchant Center.",
+   "ads_disapproved": "{v} ads are disapproved.",
+   "ads_limited": "{v} ads are limited.",
+   "sitelinks_disapproved": "{v} sitelinks are disapproved."
+  },
+  "google_analytics": {
+   "funnel_sessions": "Analytics counts {v} visits.",
+   "funnel_view_item": "Analytics counts {v} product views.",
+   "funnel_add_to_cart": "Analytics counts {v} add to cart.",
+   "funnel_begin_checkout": "Analytics counts {v} checkouts started.",
+   "funnel_purchase": "Analytics counts {v} purchases.",
+   "enhanced_measurement_on": {
+    "yes": "Enhanced measurement is on in your Analytics data stream.",
+    "no": "Enhanced measurement is off in your Analytics data stream."
+   },
+   "google_signals_on": {
+    "yes": "Google signals are on in Analytics.",
+    "no": "Google signals are off in Analytics."
+   },
+   "internal_traffic_filter": "Analytics' internal traffic filter is {v}."
+  },
+  "search_console": {
+   "product_pages_indexed": "{v} product pages are in Google.",
+   "product_pages_not_indexed_screen": "{v} product pages are not in Google.",
+   "mobile_good_urls": "Google's speed rating is good on phones for {v} pages.",
+   "mobile_needs_improvement_urls": "Google's speed rating needs improvement on phones for {v} pages.",
+   "mobile_poor_urls": "Google's speed rating is poor on phones for {v} pages."
+  },
+  "tag_manager": {
+   "trigger_cart": "{v} triggers fire on add to cart.",
+   "trigger_checkout": "{v} triggers fire at the start of checkout.",
+   "trigger_purchase": "{v} triggers fire on purchase."
+  },
+  "store_walk": {
+   "platform": {
+    "text": "Your store runs on {v}.",
+    "map": {
+     "Shopify": "Shopify",
+     "Other": "another platform"
+    }
+   },
+   "payment_step_reached": {
+    "yes": "The walk reached the payment step.",
+    "no": "The walk did not reach the payment step."
+   },
+   "store_domain": "The walk was done on {v}.",
+   "reviews_on_product": {
+    "yes": "The product page shows reviews.",
+    "no": "The product page shows no reviews."
+   },
+   "currency": {
+    "text": "Prices are shown in {v}.",
+    "map": {
+     "INR": "rupees",
+     "USD": "US dollars",
+     "Other": "a currency we could not name"
+    }
+   }
+  }
+ },
+ "lists": {
+  "shipping": {
+   "courier_summary": {
+    "special": "courier",
+    "text": "By courier: {rows}.",
+    "row": "{courier}|, {parcels} parcels|, {delivered} delivered|, {rto} sent back or on the way back|{avg_clause}",
+    "avg_clause": ", {avg} days on average to deliver",
+    "many": "{n} couriers read:| {sum_parcels} parcels|, {sum_delivered} delivered|, {sum_rto} sent back or on the way back|."
+   },
+   "returns_by_state": {
+    "text": "{n} states read:| {sum_returned} parcels were sent back or are on their way back|, and {sum_delivered} were delivered|."
+   },
+   "ndr_reasons": {
+    "text": "Failed delivery attempts by reason: {rows}.",
+    "row": "{reason}| {parcels}",
+    "many": "{n} reasons read:| {sum_parcels} failed delivery attempts|."
+   },
+   "remittances": {
+    "text": "Cash payouts to you: {rows}.",
+    "row": "{date}| {amount}",
+    "many": "{n} payouts read|, {sum_amount} in all|."
+   }
+  },
+  "shopify": {
+   "orders": {
+    "hide": true,
+    "why": "the orders line from the orders read already reports them, and order numbers must never print"
+   },
+   "orders_by_state": {
+    "text": "Orders come from {n} states."
+   },
+   "installed_apps": {
+    "text": "{n} apps are installed: {kinds}.",
+    "kinds": "kind"
+   }
+  },
+  "meta_ads": {
+   "audiences": {
+    "text": "{n} saved audiences, by type: {kinds}.",
+    "kinds": "audience_type"
+   },
+   "daily": {
+    "text": "Day by day: {rows}.",
+    "row": "{date}| {spend} spent|, {purchases} purchases|, {impressions} views",
+    "many": "{n} days read:| {sum_spend} spent|, {sum_purchases} purchases|, {sum_impressions} views|."
+   },
+   "regions": {
+    "text": "{n} regions read:| {sum_spend} spent|, {sum_purchases} purchases|."
+   },
+   "activity": {
+    "text": "Changes made in the ad account, by kind: {rows}.",
+    "row": "{kind}| {events}|, last on {last_date}",
+    "many": "{n} kinds of change read|, {sum_events} changes in all|."
+   },
+   "activity_log": {
+    "hide": true,
+    "why": "the activity line gives the same counts by kind; the rows exist for the problem analysis only"
+   }
+  },
+  "meta_events": {
+   "diagnostics": {
+    "text": "Meta lists these issues with your data: {rows}.",
+    "row": "{issue}| ({events_affected} events)",
+    "many": "{n} issues listed|, affecting {sum_events_affected} events|."
+   },
+   "catalog_issues": {
+    "text": "Your Meta catalogue shows: {rows}.",
+    "row": "{issue}|, {items} items",
+    "many": "{n} catalogue issues read|, {sum_items} items|."
+   },
+   "custom_conversions": {
+    "text": "{n} custom conversions are set up."
+   },
+   "partners": {
+    "text": "{n} partners are connected: {kinds}.",
+    "kinds": "kind"
+   }
+  },
+  "google_ads": {
+   "daily": {
+    "text": "Day by day: {rows}.",
+    "row": "{date}| {spend} spent|, {clicks} clicks|, {conversions} conversions",
+    "many": "{n} days read:| {sum_spend} spent|, {sum_clicks} clicks|, {sum_conversions} conversions|."
+   },
+   "locations": {
+    "text": "{n} places read:| {sum_spend} spent|, {sum_clicks} clicks|, {sum_conversions} conversions|."
+   },
+   "changes": {
+    "text": "Changes made in the account, by kind: {rows}.",
+    "row": "{kind}| {changes}|, last on {last_date}",
+    "many": "{n} kinds of change read|, {sum_changes} changes in all|."
+   },
+   "search_terms": {
+    "text": "Searches that brought clicks, by kind: {rows}.",
+    "row": "{kind}| {clicks} clicks|, {spend} spent",
+    "many": "{n} kinds of search read:| {sum_clicks} clicks|, {sum_spend} spent|."
+   },
+   "change_log": {
+    "hide": true,
+    "why": "the changes line gives the same counts by kind; the rows exist for the problem analysis only"
+   }
+  },
+  "google_analytics": {
+   "purchases_by_channel": {
+    "text": "Purchases by channel: {rows}.",
+    "row": "{channel}| {purchases} from {sessions} visits|, {revenue}",
+    "many": "{n} channels read:| {sum_purchases} purchases from {sum_sessions} visits|."
+   },
+   "by_device": {
+    "text": "Purchases by device: {rows}.",
+    "row": "{device}| {purchases} from {sessions} visits|, {revenue}",
+    "many": "{n} device types read:| {sum_purchases} purchases from {sum_sessions} visits|."
+   },
+   "landing_pages": {
+    "text": "{n} landing pages read:| {sum_sessions} visits|, {sum_purchases} purchases|."
+   }
+  },
+  "search_console": {
+   "brand_clicks": {
+    "text": "Clicks from searches for your brand name, week by week: {rows}.",
+    "row": "{week}| {clicks}",
+    "many": "{n} weeks read:| {sum_clicks} clicks from brand searches|."
+   },
+   "merchant_issues": {
+    "text": "Google Merchant Center shows: {rows}.",
+    "row": "{issue}|, {items} items",
+    "many": "{n} issues read|, {sum_items} items|."
+   }
+  },
+  "tag_manager": {
+   "versions": {
+    "special": "versions",
+    "text": "{n} saved versions|, the latest published on {last}|."
+   },
+   "ids_in_html": {
+    "allow": [
+     "id_tail"
+    ],
+    "text": "{n} tracking IDs sit inside custom code tags: {rows}.",
+    "row": "{kind}| ending {id_tail}",
+    "many": "{n} tracking IDs sit inside custom code tags."
+   }
+  },
+  "store_walk": {}
  }
 }

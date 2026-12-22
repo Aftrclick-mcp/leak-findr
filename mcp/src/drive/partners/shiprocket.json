@@ -1,7 +1,7 @@
 {
  "partner": "shiprocket",
  "label": "Shiprocket",
- "status": "headings A: confirm against a real export; no Shiprocket capture exists (recipe notes)",
+ "status": "headings A: confirm against a real export; no Shiprocket file has been seen (research 22 Dec 2026, no sign-in). SELF FULFILLED seen on the real Orders record.",
  "detect": {
   "all": [
    "order_id",
@@ -43,30 +43,47 @@
   "created": [
    "Channel Created At",
    "Created At",
-   "Order Date"
+   "Order Date",
+   "Shiprocket Created At",
+   "Order Created Date"
   ],
   "courier_name": [
    "Courier Company",
    "Courier Name",
-   "Courier"
+   "Courier",
+   "Last Mile Courier Name"
+  ],
+  "awb": [
+   "AWB Code",
+   "AWB"
   ],
   "delivered": [
-   "Delivered Date"
+   "Order Delivered Date",
+   "Delivered Date",
+   "Delivered At"
   ],
   "rto_initiated": [
-   "RTO Initiated Date"
+   "RTO Initiated Date",
+   "RTO Initiated"
   ],
   "rto_delivered": [
-   "RTO Delivered Date"
+   "RTO Delivered Date",
+   "RTO Delivered"
   ],
   "ndr": [
    "NDR Status"
   ],
   "cod_remittance": [
-   "COD Remitted Amount"
+   "COD Remitted Amount",
+   "Remitted Amount",
+   "COD Remittance",
+   "Remittance Amount"
   ],
   "weight_discrepancy": [
-   "Weight Discrepancy"
+   "Weight Discrepancy",
+   "Charged Weight Amount",
+   "Weight Discrepancy Amount",
+   "Excess Weight Charges"
   ]
  },
  "never_read": [
@@ -88,6 +105,7 @@
   "lost",
   "delivered",
   "ndr",
+  "self_fulfilled",
   "new",
   "in_transit"
  ],
@@ -135,6 +153,9 @@
    "picked up",
    "reached destination hub",
    "dispatched"
+  ],
+  "self_fulfilled": [
+   "self fulfilled"
   ]
  },
  "payment_map": {
