@@ -51,7 +51,7 @@ Claude Code: add this to `.mcp.json` in your project, or in `~/.claude.json`.
   "mcpServers": {
     "leak-findr": {
       "command": "npx",
-      "args": ["-y", "leak-findr-mcp@0.5.1"]
+      "args": ["-y", "leak-findr-mcp@0.5.2"]
     }
   }
 }

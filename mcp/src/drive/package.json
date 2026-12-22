@@ -1,7 +1,7 @@
 {
   "name": "leak-findr-mcp",
   "displayName": "Leak Findr by aftrclick",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Leak Findr by aftrclick: your AI drives your Chrome, reads your store's tools and reports what is broken between them.",
   "author": { "name": "aftrclick", "url": "https://aftrclick.com" },
   "type": "module",

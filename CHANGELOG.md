@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.2
+
+Listing metadata for the MCP Registry and Glama. No change to what Leak Findr reads or reports.
+
 ## 0.5.1
 
 The report's "What we saw" now reads in plain words.
