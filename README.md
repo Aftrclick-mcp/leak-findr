@@ -78,6 +78,80 @@ Then say to your AI app:
 
 > Audit my store with Leak Findr
 
+## Hosted edition
+
+Add one link to your AI app and run the audit there. There is nothing to install on your computer, no account with us and nothing to pay.
+
+Leak Findr checks the ad health of a D2C store from inside your AI app. It looks for the places where your ads, analytics, store and shipping tool stop passing sales data to each other, and reports what is broken and where.
+
+The Privacy, What you need and Install sections above are for the local edition. This section is for the hosted one.
+
+The link:
+
+```
+https://mcp.aftrclick.com/mcp
+```
+
+### How it works
+
+1. Add the link to your AI app (see below). A Connect page opens. Tap Connect.
+2. Give your store address. Leak Findr reads a few of the store's public pages.
+3. It guides you one file at a time: Shopify orders, shipping report, Meta Ads, Google Ads, Google Analytics and Tag Manager. Add each file to the chat, or skip it. Search Console can be added too, if you mention it.
+4. Pick the problems that apply to you, one or several.
+5. The report comes back in your chat.
+
+It does not connect to your Meta, Google or Shopify accounts. You hand it exports.
+
+### Add it to your AI app
+
+**Claude:** open the Connectors directory at claude.ai/customize/connectors, select Add, then Add custom connector, and paste the link. On Team and Enterprise plans an Owner adds it under Organization settings > Connectors, and members then Connect.
+
+Any AI app that accepts a remote MCP link with OAuth can add it; check the app's own help.
+
+### Example prompts
+
+> Check the ad health of my store, mystore.com, with Leak Findr.
+
+> My Meta ads show more sales than my Shopify orders. Use Leak Findr to find out why.
+
+> Many of my cash on delivery orders come back. Use Leak Findr to see where the data breaks.
+
+### Tools
+
+Five tools, all marked read-only:
+
+- `leak_findr_start`: Start a Leak Findr audit
+- `leak_findr_steps`: Ask about one tool and get its steps
+- `leak_findr_read_file`: Read one file
+- `leak_findr_skip`: Leave one tool out
+- `leak_findr_report`: Get the report
+
+### Your data
+
+Full page: https://aftrclick.com/leak-findr/privacy/
+
+- **What passes through.** Your files, your store address and a few of its public pages. A file arrives whole and may hold your customers' names, phone numbers, emails and addresses.
+- **Why.** Only to make your report.
+- **Who gets it.** Our server and your AI app, which may keep what it reads.
+- **How long.** We keep no files or pages. Of your audit we hold only a short summary, no customer details, gone after 60 minutes idle, or 3 hours at most.
+- **Delete or ask.** Ask your AI app to delete what it kept. Our summary goes by itself. Anything else: hello@aftrclick.com.
+- **Leak Findr only reads.** It changes nothing, never places an order, never asks for a password.
+
+### Limits
+
+- 120 calls a minute per address. Past that, the server answers "Too many requests; try again in a minute."
+- The orders file covers the last 60 days. A file with more than 1,000 orders is refused, and Leak Findr offers to leave Orders out.
+- The sign-in lasts 1 hour and has no refresh. After that, connect again.
+- A server restart ends open audits and sign-ins. Connect and start again.
+
+### Connection details
+
+Remote MCP over Streamable HTTP. OAuth 2.1 with dynamic client registration and PKCE.
+
+### Support
+
+gulshan@aftrclick.com
+
 ## What you get
 
 A report that opens on your computer:
